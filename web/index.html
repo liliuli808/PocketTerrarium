@@ -42,7 +42,7 @@
         <a href="#animals">小动物生态</a>
         <a href="#layers">三层立体世界</a>
         <a href="#gallery">实机画廊</a>
-        <a href="#systems">核心特色</a>
+        <a href="#download">安卓下载</a>
       </nav>
 
       <div class="nav-actions">
@@ -91,14 +91,17 @@
           </p>
 
           <div class="hero-cta-row">
-            <button id="heroPlaySoundBtn" class="btn-clay-primary" type="button">
-              <img src="assets/icons/clay_sparkle.svg" alt="" />
-              <span>开启原声观看实机片</span>
-            </button>
-            <a class="btn-clay-secondary" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
-              <img src="assets/icons/clay_codex.svg" alt="" />
-              <span>浏览开源仓库</span>
+            <a class="btn-clay-primary" href="https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk" download="PocketTerrarium-v1.0.0.apk">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                <path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>下载安卓 APK <small class="btn-sub-tag">v1.0.0 · 78.6 MB</small></span>
             </a>
+            <button id="heroPlaySoundBtn" class="btn-clay-secondary" type="button">
+              <img src="assets/icons/clay_sparkle.svg" alt="" />
+              <span>开启原声看实机片</span>
+            </button>
           </div>
 
           <div class="stat-chips">
@@ -385,8 +388,8 @@
       </div>
     </section>
 
-    <!-- 底部开源与运行指引 CTA -->
-    <section class="section">
+    <!-- 底部 Android 安装包下载与开源指引 CTA -->
+    <section class="section" id="download">
       <div class="container">
         <div class="cta-banner">
           <div class="cta-bottles" aria-hidden="true">
@@ -396,17 +399,38 @@
             <img src="assets/icons/clay_bottle_potion.svg" alt="" />
           </div>
           <h2>打开你的第一只掌中生态瓶</h2>
-          <p>完整 Godot 4.3 工程、3D 微缩粘土资产、数据驱动生态配方与自动化测试已全部开源在 GitHub。</p>
+          <p>直接安装 Android APK 即刻在手机体验 14 种自主互动小动物与三层立体微缩生态；完整 Godot 4.3 工程与资产也已全部开源。</p>
+
+          <div class="apk-meta-row" aria-label="安装包信息">
+            <span class="apk-meta-pill">版本 v1.0.0</span>
+            <span class="apk-meta-pill">Android arm64-v8a</span>
+            <span class="apk-meta-pill">体积 78.6 MB</span>
+            <span class="apk-meta-pill">无广告 · 纯本地离线存档</span>
+          </div>
+
           <div class="hero-cta-row center">
-            <a class="btn-clay-primary" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
-              <img src="assets/icons/clay_sparkle.svg" alt="" />
-              <span>前往 GitHub 获取源码</span>
+            <a class="btn-clay-primary" href="https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk" download="PocketTerrarium-v1.0.0.apk">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                <path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>直接下载 Android APK</span>
             </a>
-            <a class="btn-clay-secondary" href="#trailer">
-              <img src="assets/icons/clay_bottle_jar.svg" alt="" />
-              <span>回到顶部重温实机片</span>
+            <a class="btn-clay-secondary" href="https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.0" target="_blank" rel="noopener">
+              <img src="assets/icons/clay_gift.svg" alt="" />
+              <span>GitHub Releases 页面</span>
+            </a>
+            <a class="btn-clay-secondary" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
+              <img src="assets/icons/clay_codex.svg" alt="" />
+              <span>查看 Godot 开源源码</span>
             </a>
           </div>
+
+          <p class="apk-footnote">
+            安装提示：下载 <code>PocketTerrarium.apk</code> 后在手机文件管理中点击安装（首次安装需允许“安装未知来源应用”）。
+            <br />
+            SHA-256: <code>58bef5e220ce314583b2cd8394359d24de058aec9fd405b943428c5aa8b818f3</code>
+          </p>
         </div>
       </div>
     </section>

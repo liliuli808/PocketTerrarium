@@ -9,6 +9,11 @@
   <img src="web/assets/scene_night.png" alt="星空微雨夜光氛围" width="260" />
 </p>
 
+## 立即体验（Android 安装包）
+
+- **Android APK（v1.0.0 · arm64-v8a · 78.6 MB）**：[点击直接下载 PocketTerrarium.apk](https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk)（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.0)）
+- **SHA-256**：`58bef5e220ce314583b2cd8394359d24de058aec9fd405b943428c5aa8b818f3`
+
 ## 核心亮点
 
 - **隐藏网格自然融合**：逻辑采用六边形网格，画面常态完全隐藏网格线；1.06 倍无缝咬合草坡、同海拔连续水面桥与手工有机微偏移。
