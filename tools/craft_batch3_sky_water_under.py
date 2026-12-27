@@ -170,8 +170,10 @@ def build_sky_island():
     m_rock_b = mc.make_mat("IslandRockB", "#827A70", roughness=0.90)
     m_moss_a = mc.make_mat("IslandMossA", "#6EA74A", roughness=0.82)
     m_moss_b = mc.make_mat("IslandMossB", "#88BC5A", roughness=0.80)
-    m_drop = mc.make_mat("IslandDew", "#80D6FF", roughness=0.08, alpha=0.86, coat=0.80, emission_hex="#92E2FF", emission_strength=0.60)
-    m_gold = mc.make_mat("IslandAccent", "#E8C374", roughness=0.65)
+    m_drop = mc.make_mat("IslandDew", "#4AC8F8", roughness=0.10, alpha=0.88, coat=0.80, emission_hex="#46C8FA", emission_strength=0.75)
+    m_gold = mc.make_mat("IslandAccent", "#E8B84E", roughness=0.45)
+    m_star_crys = mc.make_mat("IslandStarCrys", "#64D8FF", roughness=0.14, coat=0.85, emission_hex="#54D2FF", emission_strength=0.95)
+    m_star_gold = mc.make_mat("IslandStarGold", "#FFD45A", roughness=0.16, coat=0.80, emission_hex="#FFCA46", emission_strength=1.05)
 
     # Organic craggy sculpted boulder cluster (flattened softly on top z≈0.36 so star_owl perches naturally!)
     boulders = [
@@ -196,10 +198,24 @@ def build_sky_island():
     for i, (pos, rad, scl, mat, sd) in enumerate(moss_spots):
         mc.add_sphere(f"MossCap_{i}", rad, pos, mat, scale=scl, segs=14, rings=10, wobble=0.012, seed=sd)
 
-    # Cute tiny sprouting grass leaf pair on left rim + warm golden mineral fleck
+    # Cute tiny sprouting grass leaf pair + gleaming SSR star crystals crowning the floating crag!
     mc.add_sphere("SproutL", 0.055, (-0.36, -0.02, 0.40), m_moss_b, scale=(1.4, 0.55, 0.35), rot=(0, -35, 10), segs=10, rings=6)
     mc.add_sphere("SproutR", 0.050, (0.36, 0.04, 0.39), m_moss_b, scale=(1.3, 0.52, 0.35), rot=(0, 32, -15), segs=10, rings=6)
     mc.add_ico("GoldFleck", 0.065, (-0.12, -0.26, 0.17), m_gold, scale=(1.1, 0.8, 0.8), subdiv=1, wobble=0.008, seed=9)
+    # 3 prismatic star-crystals on the floating sky island rim (true SSR 浮空星石!)
+    for ci, (cx, cy, cz, cr, ch, crot, cmat) in enumerate([
+        (-0.24, 0.14, 0.34, 0.068, 0.30, (-10, -18, 12), m_star_crys),
+        (0.26, 0.12, 0.35, 0.056, 0.24, (-12, 20, -15), m_star_gold),
+        (-0.14, 0.20, 0.33, 0.044, 0.19, (-18, -8, 28), m_star_crys),
+    ]):
+        c_prof = [(cr * 0.9, 0.0), (cr, ch * 0.18), (cr * 0.82, ch * 0.72), (0.006, ch)]
+        co = mc.add_lathe(f"Emissive_StarCrys_{ci}", c_prof, (cx, cy, cz), cmat, segs=6, cap_bottom=True, cap_top=True)
+        mc.set_smooth(co, False)
+        co.rotation_euler = Euler([math.radians(a) for a in crot], "XYZ")
+        bpy.context.view_layer.objects.active = co
+        co.select_set(True)
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        co.select_set(False)
 
     # 3 sparkling blue droplets dangling beneath the floating stone
     drop_prof = [(0.003, 0.0), (0.024, 0.012), (0.030, 0.035), (0.014, 0.082), (0.003, 0.10)]
@@ -292,9 +308,9 @@ def build_forest_lake():
 def build_underground_spring():
     """Magical luminous cyan subterranean geyser pool with vertical glowing spout, concentric ripples, river stones & cave flowers!"""
     mc.clean_scene_keep_mcp()
-    m_pool = mc.make_mat("SpringPool", "#42D8F2", roughness=0.08, emission_hex="#3EE4FF", emission_strength=1.55)
-    m_glow_core = mc.make_mat("SpringCore", "#BFFBFF", roughness=0.06, emission_hex="#AEF8FF", emission_strength=2.4)
-    m_spout = mc.make_mat("SpringSpout", "#64EAFF", roughness=0.08, alpha=0.88, emission_hex="#5CEAFF", emission_strength=1.95)
+    m_pool = mc.make_mat("SpringPool", "#20AEDB", roughness=0.10, emission_hex="#1DB6E8", emission_strength=0.95)
+    m_glow_core = mc.make_mat("SpringCore", "#6CE4FC", roughness=0.08, emission_hex="#56DCFA", emission_strength=1.25)
+    m_spout = mc.make_mat("SpringSpout", "#38C8F2", roughness=0.08, alpha=0.88, emission_hex="#2EC4F2", emission_strength=1.05)
     m_stone_a = mc.make_mat("CaveStoneA", "#8B8178", roughness=0.84)
     m_stone_b = mc.make_mat("CaveStoneB", "#6D655E", roughness=0.86)
     m_leaf = mc.make_mat("CaveLeaf", "#5FA84E", roughness=0.78)
@@ -368,8 +384,8 @@ def build_glow_crystal():
     mc.clean_scene_keep_mcp()
     m_base = mc.make_mat("CrystalRock", "#73647E", roughness=0.86)
     m_moss = mc.make_mat("CrystalMoss", "#6BA44B", roughness=0.82)
-    m_crys_a = mc.make_mat("CrystalViolet", "#C980F4", roughness=0.14, coat=0.85, emission_hex="#C474F5", emission_strength=1.15)
-    m_crys_b = mc.make_mat("CrystalLilac", "#E8B8FF", roughness=0.10, coat=0.90, emission_hex="#E5B0FF", emission_strength=1.55)
+    m_crys_a = mc.make_mat("CrystalViolet", "#8E44D8", roughness=0.18, coat=0.80, emission_hex="#8840D4", emission_strength=0.85)
+    m_crys_b = mc.make_mat("CrystalLilac", "#B86AF0", roughness=0.14, coat=0.85, emission_hex="#B462EE", emission_strength=1.00)
 
     mc.add_ico("GeodeBase", 0.38, (0.0, 0.0, 0.12), m_base, scale=(1.22, 1.12, 0.48), subdiv=2, wobble=0.022, seed=41)
     for mi, (mx, my, mr) in enumerate([(-0.28, -0.14, 0.11), (0.28, -0.10, 0.10), (0.04, 0.28, 0.11)]):
@@ -419,15 +435,19 @@ def build_glow_crystal():
 def build_root_burrow():
     """Cozy arched earth cave framed by twisting gnarled roots and warm glowing lantern orbs."""
     mc.clean_scene_keep_mcp()
-    m_earth = mc.make_mat("BurrowEarth", "#764E33", roughness=0.90)
-    m_dark = mc.make_mat("BurrowHole", "#2B1A10", roughness=0.96)
-    m_root = mc.make_mat("BurrowRoot", "#93633F", roughness=0.86)
-    m_pebble = mc.make_mat("BurrowPebble", "#9A8F84", roughness=0.84)
-    m_glow = mc.make_mat("BurrowOrb", "#FFE182", roughness=0.14, emission_hex="#FFD25A", emission_strength=2.5)
+    m_earth = mc.make_mat("BurrowEarth", "#7D5236", roughness=0.90)
+    m_dark = mc.make_mat("BurrowHole", "#4F2E1A", roughness=0.94)
+    m_warm_in = mc.make_mat("BurrowWarmGlow", "#FFB84D", roughness=0.20, emission_hex="#FFAA36", emission_strength=1.45)
+    m_root = mc.make_mat("BurrowRoot", "#9B6A44", roughness=0.86)
+    m_pebble = mc.make_mat("BurrowPebble", "#9E9388", roughness=0.84)
+    m_moss = mc.make_mat("BurrowMoss", "#6BA652", roughness=0.84)
+    m_glow = mc.make_mat("BurrowOrb", "#FFD966", roughness=0.16, emission_hex="#FFCC44", emission_strength=1.8)
 
-    # Cozy earth hill mound with arched dark tunnel recess facing -Y
+    # Cozy earth hill mound with warm glowing interior hobbit doorway & mossy cap
     mc.add_sphere("EarthDome", 0.48, (0.0, 0.10, 0.24), m_earth, scale=(1.22, 0.96, 0.88), segs=20, rings=14, wobble=0.02, seed=55)
+    mc.add_sphere("BurrowMossTop", 0.30, (0.0, 0.14, 0.56), m_moss, scale=(1.28, 1.05, 0.34), segs=14, rings=9, wobble=0.015, seed=56)
     mc.add_sphere("TunnelDark", 0.26, (0.0, -0.22, 0.22), m_dark, scale=(1.02, 0.65, 1.02), segs=16, rings=10)
+    mc.add_sphere("Emissive_WarmWindow", 0.14, (0.0, -0.27, 0.22), m_warm_in, scale=(1.05, 0.45, 0.92), segs=12, rings=8)
 
     # 3 twisting gnarled root arches hugging the cave entrance
     for ri, (s_off, r_arc, rad) in enumerate([(0.0, 0.34, 0.055), (-0.06, 0.38, 0.044), (0.05, 0.41, 0.038)]):
@@ -464,8 +484,9 @@ def build_flower_asset(filename, petal_hex, center_hex, icon_name=None, preview_
     m_stem = mc.make_mat("FlwStem", "#589A46", roughness=0.78)
     m_leaf = mc.make_mat("FlwLeaf", "#6CB052", roughness=0.76)
     m_moss = mc.make_mat("FlwMoss", "#72AA4E", roughness=0.84)
-    m_center = mc.make_mat("FlwCenter", center_hex, roughness=0.55, emission_hex=center_hex if emissive else None, emission_strength=1.5 if emissive else 0.0)
-    m_petal = mc.make_mat("FlwPetal", petal_hex, roughness=0.52 if not emissive else 0.22, emission_hex=petal_hex if emissive else None, emission_strength=1.25 if emissive else 0.0)
+    m_center = mc.make_mat("FlwCenter", center_hex, roughness=0.55, emission_hex=center_hex if emissive else None, emission_strength=1.15 if emissive else 0.0)
+    m_petal = mc.make_mat("FlwPetal", petal_hex, roughness=0.52 if not emissive else 0.34, emission_hex=petal_hex if emissive else None, emission_strength=0.75 if emissive else 0.0)
+    m_petal_outer = mc.make_mat("FlwPetalOuter", "#9450D4", roughness=0.45) if (rose and emissive) else m_petal
 
     # Soft leafy moss cushion base
     mc.add_sphere("BaseMoss", 0.28, (0.0, 0.0, 0.045), m_moss, scale=(1.32, 1.25, 0.32), segs=14, rings=9)
@@ -499,7 +520,7 @@ def build_flower_asset(filename, petal_hex, center_hex, icon_name=None, preview_
                 mc.add_sphere(f"{prefix}R1_{i}_{p}", 0.072 * sc, (hx + math.cos(a) * 0.082 * sc, hy + math.sin(a) * 0.082 * sc, hz + 0.035), m_petal, scale=(1.12, 0.72, 1.15), rot=(22, 0, math.degrees(a) + 90), segs=10, rings=6)
             for p in range(7):
                 a = (p / 7.0) * math.tau + 0.35 + i * 0.4
-                mc.add_sphere(f"{prefix}R2_{i}_{p}", 0.088 * sc, (hx + math.cos(a) * 0.145 * sc, hy + math.sin(a) * 0.145 * sc, hz + 0.005), m_petal, scale=(1.16, 0.68, 0.95), rot=(42, 0, math.degrees(a) + 90), segs=10, rings=6)
+                mc.add_sphere(f"R2_{i}_{p}", 0.088 * sc, (hx + math.cos(a) * 0.145 * sc, hy + math.sin(a) * 0.145 * sc, hz + 0.005), m_petal_outer, scale=(1.16, 0.68, 0.95), rot=(42, 0, math.degrees(a) + 90), segs=10, rings=6)
         else:
             mc.add_sphere(f"{prefix}Center_{i}", 0.070 * sc, (hx, hy, hz + 0.025), m_center, scale=(1.0, 1.0, 0.72), segs=12, rings=8)
             for p in range(5):
@@ -545,6 +566,6 @@ def run_batch3():
     res.append(build_flower_asset("flower_red.glb", "#E95E50", "#FFDB66", icon_name="icon_flower_red.png", preview_name="p3_flower_red.png"))
     res.append(build_flower_asset("flower_pink.glb", "#F8A2C6", "#FFE78C"))
     res.append(build_flower_asset("flower_white.glb", "#FCF8EC", "#F6C84C", icon_name="icon_flower_white.png"))
-    res.append(build_flower_asset("star_rose.glb", "#DCA8F8", "#FFF7B8", rose=True, emissive=True))
+    res.append(build_flower_asset("star_rose.glb", "#C27AF0", "#FFD452", rose=True, emissive=True))
     mc.clean_scene_keep_mcp()
     return res

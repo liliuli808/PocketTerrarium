@@ -103,6 +103,49 @@ func _ready() -> void:
 	_build_photo_hint()
 	update_mood_state(0)
 	update_game_mode(DraftManager.GameMode.EXPLORE)
+	_apply_safe_layout()
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_apply_safe_layout):
+		vp.size_changed.connect(_apply_safe_layout)
+
+
+func _apply_safe_layout() -> void:
+	var insets: Dictionary = UITheme.get_safe_insets(get_viewport())
+	var s_top: float = float(insets["top"])
+	var s_bot: float = float(insets["bottom"])
+	var s_left: float = float(insets["left"])
+	var s_right: float = float(insets["right"])
+
+	if _top_bar_root != null:
+		_top_bar_root.offset_left = 14.0 + s_left
+		_top_bar_root.offset_right = -14.0 - s_right
+		_top_bar_root.offset_top = 12.0 + s_top
+		_top_bar_root.offset_bottom = 68.0 + s_top
+	if _more_menu_panel != null:
+		_more_menu_panel.offset_right = -14.0 - s_right
+		_more_menu_panel.offset_left = -282.0 - s_right
+		_more_menu_panel.offset_top = 68.0 + s_top
+		_more_menu_panel.offset_bottom = 68.0 + s_top
+		_more_menu_panel.set_meta("v3_base_y", 68.0 + s_top)
+	if _ephemeral_toast != null:
+		_ephemeral_toast.offset_top = 128.0 + s_top
+		_ephemeral_toast.offset_bottom = 168.0 + s_top
+	if _gacha_button != null:
+		_gacha_button.offset_right = -16.0 - s_right
+		_gacha_button.offset_left = -160.0 - s_right
+		_gacha_button.offset_top = -224.0 - s_bot
+		_gacha_button.offset_bottom = -176.0 - s_bot
+	if _debug_expand_button != null:
+		_debug_expand_button.offset_right = -16.0 - s_right
+		_debug_expand_button.offset_left = -160.0 - s_right
+		_debug_expand_button.offset_top = -272.0 - s_bot
+		_debug_expand_button.offset_bottom = -234.0 - s_bot
+	if _rotate_hint_box != null:
+		_rotate_hint_box.offset_top = -256.0 - s_bot
+		_rotate_hint_box.offset_bottom = -188.0 - s_bot
+	if _photo_hint_panel != null:
+		_photo_hint_panel.offset_top = -86.0 - s_bot
+		_photo_hint_panel.offset_bottom = -40.0 - s_bot
 
 
 func update_mood_label(_short_label: String) -> void:
@@ -390,7 +433,7 @@ func _build_top_bar() -> void:
 	_vitality_button = Button.new()
 	_vitality_button.name = "Btn_VitalityBar"
 	_vitality_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_vitality_button.custom_minimum_size = Vector2(300.0, 50.0)
+	_vitality_button.custom_minimum_size = Vector2(220.0, 50.0)
 	_vitality_button.focus_mode = Control.FOCUS_NONE
 	_vitality_button.text = ""
 	_vitality_button.tooltip_text = "生态活力 · 点击查看详情"
@@ -959,26 +1002,51 @@ func _build_rotate_hint() -> void:
 	_rotate_hint_box = VBoxContainer.new()
 	_rotate_hint_box.name = "RotateHintBox"
 	_rotate_hint_box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_rotate_hint_box.offset_top = -268.0
-	_rotate_hint_box.offset_bottom = -200.0
+	_rotate_hint_box.offset_top = -256.0
+	_rotate_hint_box.offset_bottom = -188.0
 	_rotate_hint_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	_rotate_hint_box.add_theme_constant_override("separation", 4)
+	_rotate_hint_box.add_theme_constant_override("separation", 5)
 	_rotate_hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rotate_hint_box)
 
+	var pill_center := CenterContainer.new()
+	pill_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rotate_hint_box.add_child(pill_center)
+
+	var hint_pill := PanelContainer.new()
+	hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_pill.add_theme_stylebox_override(
+		"panel",
+		UITheme.style(Color(252.0 / 255.0, 245.0 / 255.0, 232.0 / 255.0, 0.72), Color(1.0, 250.0 / 255.0, 240.0 / 255.0, 0.70), 16, 1, 0, 6, 0.12, 2.0)
+	)
+	pill_center.add_child(hint_pill)
+
+	var h_pad := MarginContainer.new()
+	h_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h_pad.add_theme_constant_override("margin_left", 14)
+	h_pad.add_theme_constant_override("margin_right", 14)
+	h_pad.add_theme_constant_override("margin_top", 4)
+	h_pad.add_theme_constant_override("margin_bottom", 4)
+	hint_pill.add_child(h_pad)
+
+	var hint_row := HBoxContainer.new()
+	hint_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	hint_row.add_theme_constant_override("separation", 6)
+	hint_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h_pad.add_child(hint_row)
+
+	var hand_ic := UITheme.make_icon_rect("", Vector2(26.0, 19.0), "res://assets/icons/ui_hand_swipe.svg")
+	hand_ic.modulate = UITheme.V3_INK
+	hint_row.add_child(hand_ic)
+
 	var hint_lbl := Label.new()
 	hint_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hint_lbl.text = "单指旋转 · 双指缩放 · 右键平移"
+	hint_lbl.text = "单指旋转 · 双指缩放与平移"
 	hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_lbl.add_theme_font_override("font", _cjk_font)
-	hint_lbl.add_theme_font_size_override("font_size", 15)
-	hint_lbl.add_theme_color_override("font_color", Color(UITheme.V3_INK.r, UITheme.V3_INK.g, UITheme.V3_INK.b, 0.62))
-	_rotate_hint_box.add_child(hint_lbl)
-
-	var hand_center := CenterContainer.new()
-	hand_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rotate_hint_box.add_child(hand_center)
-	hand_center.add_child(UITheme.make_icon_rect("", Vector2(40.0, 28.0), "res://assets/icons/ui_hand_swipe.svg"))
+	hint_lbl.add_theme_font_size_override("font_size", 14)
+	hint_lbl.add_theme_color_override("font_color", Color(UITheme.V3_INK.r, UITheme.V3_INK.g, UITheme.V3_INK.b, 0.86))
+	hint_row.add_child(hint_lbl)
 
 
 func _build_reset_confirm_modal() -> void:
@@ -1123,7 +1191,7 @@ func _build_photo_hint() -> void:
 	add_child(_photo_hint_panel)
 
 	var lbl := Label.new()
-	lbl.text = "纯净拍照模式 · 轻点屏幕或按 ESC 退出"
+	lbl.text = "纯净拍照模式 · 轻点屏幕退出" if UITheme.is_mobile_touch() else "纯净拍照模式 · 轻点屏幕或按 ESC 退出"
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE

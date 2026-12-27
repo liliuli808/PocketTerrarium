@@ -12,10 +12,10 @@
 ## 线上主页与立即体验（Android 安装包）
 
 - **官方宣传主页（Cloudflare 全球部署）**：https://susie.one
-- **Android APK（v1.0.2 · 12 种小动物真实骨骼动画 + 开心奶龙 · arm64-v8a · 78.6 MB）**：
-  - 官网边缘加速直链：https://susie.one/download/PocketTerrarium-v1.0.2.apk
-  - GitHub Releases 备用直链：https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.2/PocketTerrarium.apk（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.2)）
-- **SHA-256**：`4af8083f0c26389e283c6ec402ddca8457a9ffa6609a7be729268cfff721a9a9`
+- **Android APK（v1.0.3 · 全面屏手机兼容 + 全模型精修 + 骨骼动画 + 开心奶龙 · arm64-v8a · 78.5 MB）**：
+  - 官网边缘加速直链：https://susie.one/download/PocketTerrarium-v1.0.3.apk
+  - GitHub Releases 备用直链：https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.3/PocketTerrarium.apk（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.3)）
+- **SHA-256**：`15eb9686ff25a9eae1a9c50ad8c7ac3a5f94f3cad0a8d3edb4530329ed8fbfe3`
 
 ## 核心亮点
 

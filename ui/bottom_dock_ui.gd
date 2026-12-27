@@ -76,6 +76,7 @@ var _active_snack_id: String = "snack_fish"
 var _snack_counts: Dictionary = {"snack_fish": 2, "snack_berry": 2}
 var _snack_highlighted: bool = false
 
+var _outer_margin: MarginContainer = null
 var _dock_panel: PanelContainer = null
 var _items_hbox: HBoxContainer = null
 var _item_buttons: Dictionary = {} # item_id -> Button
@@ -100,6 +101,26 @@ func _ready() -> void:
 	_bold_font = UITheme.font_bold()
 	_build_depleted_banner()
 	_build_shell()
+	_apply_safe_layout()
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_apply_safe_layout):
+		vp.size_changed.connect(_apply_safe_layout)
+
+
+func _apply_safe_layout() -> void:
+	var insets: Dictionary = UITheme.get_safe_insets(get_viewport())
+	var s_bot: float = float(insets["bottom"])
+	var s_left: float = float(insets["left"])
+	var s_right: float = float(insets["right"])
+	if _outer_margin != null:
+		_outer_margin.offset_top = -170.0 - s_bot
+		_outer_margin.offset_bottom = 0.0
+		_outer_margin.add_theme_constant_override("margin_left", 12 + int(round(s_left)))
+		_outer_margin.add_theme_constant_override("margin_right", 12 + int(round(s_right)))
+		_outer_margin.add_theme_constant_override("margin_bottom", 14 + int(round(s_bot)))
+	if _depleted_banner != null:
+		_depleted_banner.offset_top = -228.0 - s_bot
+		_depleted_banner.offset_bottom = -174.0 - s_bot
 
 
 ## 根据 ItemDatabase 中当前层 placeable = true 的列表动态生成底部奶油手账托盘
@@ -312,18 +333,18 @@ func _build_depleted_banner() -> void:
 
 
 func _build_shell() -> void:
-	var outer_margin := MarginContainer.new()
-	outer_margin.name = "OuterMargin"
-	outer_margin.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	outer_margin.offset_top = -172.0
-	outer_margin.offset_bottom = 0.0
-	outer_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	outer_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	outer_margin.add_theme_constant_override("margin_left", 14)
-	outer_margin.add_theme_constant_override("margin_right", 14)
-	outer_margin.add_theme_constant_override("margin_bottom", 16)
-	outer_margin.add_theme_constant_override("margin_top", 0)
-	add_child(outer_margin)
+	_outer_margin = MarginContainer.new()
+	_outer_margin.name = "OuterMargin"
+	_outer_margin.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_outer_margin.offset_top = -170.0
+	_outer_margin.offset_bottom = 0.0
+	_outer_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_outer_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_outer_margin.add_theme_constant_override("margin_left", 12)
+	_outer_margin.add_theme_constant_override("margin_right", 12)
+	_outer_margin.add_theme_constant_override("margin_bottom", 14)
+	_outer_margin.add_theme_constant_override("margin_top", 0)
+	add_child(_outer_margin)
 
 	_dock_panel = PanelContainer.new()
 	_dock_panel.name = "DockPanel"
@@ -332,7 +353,7 @@ func _build_shell() -> void:
 		"panel",
 		UITheme.v3_style(Color(252.0 / 255.0, 245.0 / 255.0, 232.0 / 255.0, 0.86), UITheme.V3_BORDER, 30, 2, 0, 16)
 	)
-	outer_margin.add_child(_dock_panel)
+	_outer_margin.add_child(_dock_panel)
 
 	var inner_margin := MarginContainer.new()
 	inner_margin.add_theme_constant_override("margin_left", 10)
@@ -385,10 +406,10 @@ func _build_shell() -> void:
 
 	var fade_grad := Gradient.new()
 	fade_grad.set_color(0, Color(252.0 / 255.0, 245.0 / 255.0, 232.0 / 255.0, 0.0))
-	fade_grad.set_color(1, Color(252.0 / 255.0, 245.0 / 255.0, 232.0 / 255.0, 0.96))
+	fade_grad.set_color(1, Color(252.0 / 255.0, 245.0 / 255.0, 232.0 / 255.0, 0.88))
 	var fade_tex := GradientTexture2D.new()
 	fade_tex.gradient = fade_grad
-	fade_tex.width = 32
+	fade_tex.width = 16
 	fade_tex.height = 8
 	fade_tex.fill_from = Vector2(0.0, 0.0)
 	fade_tex.fill_to = Vector2(1.0, 0.0)
@@ -402,7 +423,7 @@ func _build_shell() -> void:
 	fade.anchor_right = 1.0
 	fade.anchor_top = 0.0
 	fade.anchor_bottom = 1.0
-	fade.offset_left = -26.0
+	fade.offset_left = -12.0
 	fade.offset_right = 0.0
 	fade.offset_top = 0.0
 	fade.offset_bottom = 0.0
@@ -447,7 +468,7 @@ func _create_item_card_button(item_data: Dictionary) -> Dictionary:
 
 	var btn := Button.new()
 	btn.name = "Btn_%s" % item_id
-	btn.custom_minimum_size = Vector2(82.0, 110.0)
+	btn.custom_minimum_size = Vector2(88.0, 110.0)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn.text = ""
@@ -460,7 +481,7 @@ func _create_item_card_button(item_data: Dictionary) -> Dictionary:
 
 	var card := PanelContainer.new()
 	card.position = Vector2(1.0, 4.0)
-	card.custom_minimum_size = Vector2(80.0, 102.0)
+	card.custom_minimum_size = Vector2(86.0, 102.0)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_theme_stylebox_override("panel", _card_idle_style())
 	btn.add_child(card)
@@ -514,7 +535,7 @@ func _create_item_card_button(item_data: Dictionary) -> Dictionary:
 	# 右上角柔和豆沙绿数量小圆点
 	var badge := PanelContainer.new()
 	badge.name = "CountBadge"
-	badge.position = Vector2(57.0, 1.0)
+	badge.position = Vector2(63.0, 1.0)
 	badge.custom_minimum_size = Vector2(22.0, 22.0)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	badge.visible = false
@@ -620,7 +641,7 @@ func _create_potion_card_button() -> Dictionary:
 func _create_snack_card_button() -> Dictionary:
 	var btn := Button.new()
 	btn.name = "Btn_SnackSlot"
-	btn.custom_minimum_size = Vector2(96.0, 110.0)
+	btn.custom_minimum_size = Vector2(92.0, 110.0)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.text = ""
 	btn.tooltip_text = "投喂零食槽"
@@ -632,7 +653,7 @@ func _create_snack_card_button() -> Dictionary:
 
 	var card := PanelContainer.new()
 	card.position = Vector2(1.0, 4.0)
-	card.custom_minimum_size = Vector2(94.0, 102.0)
+	card.custom_minimum_size = Vector2(90.0, 102.0)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_theme_stylebox_override("panel", _card_idle_style())
 	btn.add_child(card)
@@ -676,7 +697,7 @@ func _create_snack_card_button() -> Dictionary:
 	# 右上角柔和琥珀数量小圆点
 	var badge := PanelContainer.new()
 	badge.name = "SnackCountBadge"
-	badge.position = Vector2(70.0, 1.0)
+	badge.position = Vector2(66.0, 1.0)
 	badge.custom_minimum_size = Vector2(22.0, 22.0)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	badge.add_theme_stylebox_override(

@@ -426,9 +426,9 @@ def build_lily_bell():
     m_leaf_a = mc.make_mat("LilyLeafA", "#4F9A5D", roughness=0.72)
     m_leaf_b = mc.make_mat("LilyLeafB", "#6BB46F", roughness=0.70)
     m_stem = mc.make_mat("LilyStem", "#5EA866", roughness=0.74)
-    m_bell = mc.make_mat("LilyBellGlow", "#E6FCFF", roughness=0.22, coat=0.55, emission_hex="#B4F5FF", emission_strength=1.55)
-    m_core = mc.make_mat("LilyStamen", "#FFF2A2", roughness=0.18, emission_hex="#FFE882", emission_strength=2.2)
-    m_mote = mc.make_mat("LilyMote", "#D4FCFF", roughness=0.12, emission_hex="#9EF6FF", emission_strength=2.4)
+    m_bell = mc.make_mat("LilyBellGlow", "#6CDDF0", roughness=0.28, coat=0.50, emission_hex="#5AD6EC", emission_strength=0.85)
+    m_core = mc.make_mat("LilyStamen", "#FFD64C", roughness=0.22, emission_hex="#FFCE3E", emission_strength=1.35)
+    m_mote = mc.make_mat("LilyMote", "#88ECFF", roughness=0.16, emission_hex="#74E4FF", emission_strength=1.45)
 
     mc.add_sphere("BaseMoss", 0.28, (0.0, 0.0, 0.048), m_moss, scale=(1.26, 1.18, 0.34), segs=14, rings=9, wobble=0.010, seed=621)
 

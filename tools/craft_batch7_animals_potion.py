@@ -57,24 +57,25 @@ def build_snail():
         segs=6,
     )
 
-    # Big iconic coiled spiral shell perched on back (sideways coil in Y-Z plane!)
+    # Big iconic coiled spiral shell perched cleanly on back (smooth flush swirl — zero floating rings!)
     shell_pts = []
-    n_pts = 26
+    n_pts = 24
     for i in range(n_pts):
         t = i / (n_pts - 1)
-        ang = t * math.tau * 1.95
-        r_coil = 0.025 + t * 0.195
+        ang = t * math.tau * 1.85
+        r_coil = 0.022 + t * 0.175
         sy = 0.06 + math.cos(ang) * r_coil
-        sz = 0.36 + math.sin(ang) * r_coil
-        rad = 0.032 + t * 0.132
-        sx = (1.0 - t) * 0.06
+        sz = 0.34 + math.sin(ang) * r_coil
+        rad = 0.036 + t * 0.128
+        sx = (1.0 - t) * 0.032
         shell_pts.append((Vector((sx, sy, sz)), rad))
     mc.add_tube("SpiralShell", shell_pts, m_shell, segs=14, cap_start=True, cap_end=True)
-    # Warm rim collar + decorative spiral accent bands cleanly visible on both flanks
+    # Smooth flush sculpted cheek bosses & subtle spiral stripes snugly seated into the shell flanks
     for side in (-1, 1):
-        mc.add_torus(f"ShellBand_{side}", 0.165, 0.022, (side * 0.135, 0.06, 0.36), m_stripe, maj_segs=20, min_segs=7, rot=(0, 90, 0))
-        mc.add_torus(f"ShellSwirlIn_{side}", 0.088, 0.016, (side * 0.155, 0.06, 0.36), m_stripe, maj_segs=16, min_segs=7, rot=(0, 90, 0))
-        mc.add_sphere(f"ShellSwirl_{side}", 0.052, (side * 0.160, 0.06, 0.36), m_rim, scale=(0.55, 1.0, 1.0), segs=10, rings=7)
+        mc.add_sphere(f"ShellCheek_{side}", 0.155, (side * 0.098, 0.06, 0.34), m_shell, scale=(0.48, 1.04, 1.04), segs=14, rings=9)
+        mc.add_sphere(f"ShellStripe_{side}", 0.118, (side * 0.145, 0.06, 0.34), m_stripe, scale=(0.30, 1.0, 1.0), segs=12, rings=8)
+        mc.add_sphere(f"ShellSwirl_{side}", 0.068, (side * 0.165, 0.06, 0.34), m_rim, scale=(0.28, 1.0, 1.0), segs=10, rings=7)
+        mc.add_sphere(f"ShellCore_{side}", 0.030, (side * 0.178, 0.06, 0.34), m_stripe, scale=(0.35, 1.0, 1.0), segs=8, rings=6)
 
     return mc.export_glb(
         "snail.glb",
@@ -100,52 +101,52 @@ def build_ladybug():
     mc.add_sphere("LeafPad", 0.38, (0.0, 0.0, 0.042), m_leaf, scale=(1.12, 1.42, 0.22), rot=(0, 0, 16), segs=18, rings=10)
     mc.add_tube("LeafVein", [(Vector((-0.08, -0.36, 0.088)), 0.015), (Vector((0.0, 0.0, 0.118)), 0.018), (Vector((0.10, 0.38, 0.082)), 0.012)], m_vein, segs=7)
 
-    # Super plump domed glossy coral-red ladybug shell perched on leaf
-    mc.add_sphere("BodyBase", 0.27, (0.0, 0.04, 0.17), m_dark, scale=(1.02, 1.15, 0.56), segs=18, rings=12)
-    mc.add_sphere("RedShell", 0.28, (0.0, 0.04, 0.22), m_shell, scale=(1.06, 1.18, 0.86), segs=22, rings=16)
-    # Clean dark wing seam line raised slightly so it never clips into the red shell
+    # Super plump domed glossy coral-red ladybug shell (clean polycount so spots stay silky smooth!)
+    mc.add_sphere("BodyBase", 0.26, (0.0, 0.04, 0.155), m_dark, scale=(1.00, 1.12, 0.50), segs=16, rings=10)
+    mc.add_sphere("RedShell", 0.275, (0.0, 0.04, 0.205), m_shell, scale=(1.05, 1.16, 0.85), segs=20, rings=14)
+    # Clean dark wing seam line hugging the red shell cleanly
     mc.add_tube(
         "WingSeam",
-        [(Vector((0.0, -0.18, 0.405)), 0.015), (Vector((0.0, 0.04, 0.468)), 0.016), (Vector((0.0, 0.28, 0.39)), 0.015), (Vector((0.0, 0.365, 0.24)), 0.013)],
+        [(Vector((0.0, -0.17, 0.390)), 0.013), (Vector((0.0, 0.04, 0.442)), 0.014), (Vector((0.0, 0.26, 0.375)), 0.013), (Vector((0.0, 0.345, 0.23)), 0.011)],
         m_dark,
-        segs=7,
+        segs=6,
     )
-    # 7 cute sculpted black polka dots across the red shell
+    # 7 smooth flush sculpted black polka dots aligned tangentially to the red shell dome
     dots = [
-        (-0.14, -0.06, 0.405, 0.064),
-        (0.14, -0.06, 0.405, 0.064),
-        (-0.18, 0.14, 0.368, 0.068),
-        (0.18, 0.14, 0.368, 0.068),
-        (-0.08, 0.26, 0.345, 0.056),
-        (0.08, 0.26, 0.345, 0.056),
-        (0.0, 0.06, 0.456, 0.052),
+        (-0.145, -0.05, 0.378, 0.062, (-12, -26, 0)),
+        (0.145, -0.05, 0.378, 0.062, (-12, 26, 0)),
+        (-0.195, 0.14, 0.332, 0.064, (14, -38, 0)),
+        (0.195, 0.14, 0.332, 0.064, (14, 38, 0)),
+        (-0.095, 0.26, 0.312, 0.052, (34, -18, 0)),
+        (0.095, 0.26, 0.312, 0.052, (34, 18, 0)),
+        (0.0, 0.05, 0.425, 0.050, (0, 0, 0)),
     ]
-    for di, (dx, dy, dz, dr) in enumerate(dots):
-        mc.add_sphere(f"Spot_{di}", dr, (dx, dy, dz), m_dark, scale=(1.0, 1.0, 0.48), segs=10, rings=7)
+    for di, (dx, dy, dz, dr, drot) in enumerate(dots):
+        mc.add_sphere(f"Spot_{di}", dr, (dx, dy, dz), m_dark, scale=(1.0, 1.0, 0.30), rot=drot, segs=10, rings=6)
 
-    # Adorable round head facing -Y + big glossy eyes + blush + tiny antennae
-    hx, hy, hz = 0.0, -0.26, 0.22
-    mc.add_sphere("Head", 0.165, (hx, hy, hz), m_dark, scale=(1.12, 0.96, 0.90), segs=18, rings=12)
+    # Adorable round head facing -Y + crisp forward-facing glossy eyes + blush + tiny antennae
+    hx, hy, hz = 0.0, -0.255, 0.205
+    mc.add_sphere("Head", 0.162, (hx, hy, hz), m_dark, scale=(1.10, 0.96, 0.90), segs=16, rings=11)
     for side in (-1, 1):
-        mc.add_sphere(f"EyeRing_{side}", 0.046, (side * 0.088, hy - 0.12, hz + 0.03), m_white, segs=10, rings=8)
-        mc.add_sphere(f"Pupil_{side}", 0.026, (side * 0.092, hy - 0.155, hz + 0.032), m_dark, segs=8, rings=6)
-        mc.add_sphere(f"Blush_{side}", 0.032, (side * 0.122, hy - 0.11, hz - 0.032), m_blush, scale=(1.1, 0.5, 0.72), segs=8, rings=6)
+        mc.add_sphere(f"EyeRing_{side}", 0.044, (side * 0.072, hy - 0.132, hz + 0.032), m_white, scale=(1.0, 0.72, 1.05), segs=10, rings=7)
+        mc.add_sphere(f"Pupil_{side}", 0.026, (side * 0.074, hy - 0.158, hz + 0.034), m_dark, scale=(1.0, 0.75, 1.0), segs=8, rings=6)
+        mc.add_sphere(f"Blush_{side}", 0.032, (side * 0.118, hy - 0.115, hz - 0.030), m_blush, scale=(1.1, 0.5, 0.72), segs=8, rings=5)
         mc.add_tube(
             f"Antenna_{side}",
-            [(Vector((side * 0.055, hy - 0.06, hz + 0.12)), 0.015), (Vector((side * 0.115, hy - 0.16, hz + 0.22)), 0.012)],
+            [(Vector((side * 0.052, hy - 0.05, hz + 0.115)), 0.014), (Vector((side * 0.112, hy - 0.15, hz + 0.215)), 0.011)],
             m_dark,
-            segs=7,
+            segs=6,
         )
-        mc.add_sphere(f"AntTip_{side}", 0.022, (side * 0.115, hy - 0.16, hz + 0.22), m_dark, segs=8, rings=6)
+        mc.add_sphere(f"AntTip_{side}", 0.022, (side * 0.112, hy - 0.15, hz + 0.215), m_dark, segs=8, rings=5)
 
-    # 6 stubby cute clay legs peeking from beneath shell
+    # 6 stubby cute clay legs tucked cleanly beneath the dark belly (zero shell clipping!)
     for side in (-1, 1):
         for ly in (-0.10, 0.06, 0.22):
             mc.add_tube(
                 f"Leg_{side}_{ly:+.2f}",
-                [(Vector((side * 0.22, ly, 0.15)), 0.024), (Vector((side * 0.31, ly - 0.02, 0.10)), 0.020)],
+                [(Vector((side * 0.19, ly, 0.115)), 0.022), (Vector((side * 0.285, ly - 0.015, 0.072)), 0.019)],
                 m_dark,
-                segs=7,
+                segs=6,
             )
 
     return mc.export_glb(
@@ -179,45 +180,50 @@ def build_sparrow():
         segs=9,
     )
 
-    # Adorable fluffy mochi-ball round sparrow body perched right on the twig!
-    mc.add_sphere("Body", 0.255, (0.0, 0.02, 0.33), m_cream, scale=(1.04, 1.08, 0.96), segs=22, rings=16, wobble=0.005, seed=821)
+    # Adorable fluffy mochi-ball round sparrow standing proudly on visible cute orange feet!
+    m_shine = mc.make_mat("SparrowShine", "#FFFFFF", roughness=0.05, emission_hex="#FFFFFF", emission_strength=1.4)
+    mc.add_sphere("Body", 0.245, (0.0, 0.02, 0.375), m_cream, scale=(1.04, 1.08, 0.96), segs=20, rings=14, wobble=0.004, seed=821)
     # Soft toasted-oat cap resting cleanly on upper crown/back (zero forehead clip!)
-    mc.add_sphere("CrownCap", 0.21, (0.0, 0.068, 0.448), m_oat, scale=(1.01, 1.04, 0.72), segs=18, rings=12)
+    mc.add_sphere("CrownCap", 0.205, (0.0, 0.072, 0.492), m_oat, scale=(1.02, 1.04, 0.70), segs=16, rings=11)
 
-    # Cute tucked plump wings on both flanks
+    # Cute tucked plump wings seated snugly into shoulders so flapping stays seamless
     for side in (-1, 1):
         mc.add_sphere(
             f"Wing_{side}",
             0.145,
-            (side * 0.215, 0.04, 0.32),
+            (side * 0.205, 0.04, 0.365),
             m_oat,
-            scale=(0.56, 1.24, 0.86),
-            rot=(12, side * -12, side * 14),
-            segs=14,
-            rings=10,
+            scale=(0.56, 1.24, 0.84),
+            rot=(10, side * -10, side * 12),
+            segs=13,
+            rings=9,
         )
         mc.add_sphere(
             f"WingTip_{side}",
-            0.095,
-            (side * 0.20, 0.14, 0.28),
+            0.092,
+            (side * 0.200, 0.14, 0.330),
             m_wing_dk,
-            scale=(0.52, 1.15, 0.65),
-            rot=(18, 0, side * 20),
-            segs=11,
-            rings=8,
+            scale=(0.50, 1.15, 0.62),
+            rot=(16, 0, side * 18),
+            segs=10,
+            rings=7,
         )
 
     # Pert little upturned tail feathers at back (+Y)
     for ti, (tx, rz) in enumerate([(-0.045, -14), (0.0, 0), (0.045, 14)]):
-        mc.add_sphere(f"Tail_{ti}", 0.072, (tx, 0.27, 0.31), m_wing_dk, scale=(0.68, 1.85, 0.38), rot=(-28, 0, rz), segs=10, rings=7)
+        mc.add_sphere(f"Tail_{ti}", 0.075, (tx, 0.275, 0.365), m_wing_dk, scale=(0.68, 1.92, 0.36), rot=(-28, 0, rz), segs=10, rings=6)
 
-    # Tiny triangular ochre beak, big glossy bead eyes, rosy cheeks facing -Y
-    mc.add_cyl("Beak", 0.056, 0.012, 0.088, (0.0, -0.255, 0.365), m_beak, segs=10, rot=(-94, 0, 0), bevel_w=0.008, bevel_segs=1)
+    # Tiny triangular ochre beak, big glossy bead eyes + sparkle shine, rosy cheeks facing -Y
+    mc.add_cyl("Beak", 0.056, 0.012, 0.090, (0.0, -0.255, 0.405), m_beak, segs=10, rot=(-94, 0, 0), bevel_w=0.008, bevel_segs=1)
     for side in (-1, 1):
-        mc.add_sphere(f"Eye_{side}", 0.038, (side * 0.105, -0.215, 0.405), m_eye, segs=10, rings=8)
-        mc.add_sphere(f"Blush_{side}", 0.042, (side * 0.145, -0.190, 0.345), m_blush, scale=(1.15, 0.50, 0.72), segs=9, rings=6)
-        # Cute little splayed feet gripping the twig
-        mc.add_sphere(f"Foot_{side}", 0.038, (side * 0.082, -0.025, 0.148), m_beak, scale=(0.95, 1.35, 0.52), segs=9, rings=6)
+        mc.add_sphere(f"Eye_{side}", 0.038, (side * 0.102, -0.212, 0.448), m_eye, segs=10, rings=7)
+        mc.add_sphere(f"Emissive_EyeShine_{side}", 0.012, (side * 0.102 + 0.012, -0.244, 0.460), m_shine, segs=6, rings=5)
+        mc.add_sphere(f"Blush_{side}", 0.042, (side * 0.142, -0.188, 0.388), m_blush, scale=(1.15, 0.50, 0.72), segs=8, rings=6)
+        # Clearly visible cute orange bird legs + splayed 3-toe feet grounded below the plump body!
+        mc.add_cyl(f"Leg_{side}", 0.018, 0.022, 0.125, (side * 0.082, 0.00, 0.140), m_beak, segs=8, bevel_w=0.004, bevel_segs=1)
+        mc.add_sphere(f"Foot_{side}", 0.042, (side * 0.082, -0.045, 0.078), m_beak, scale=(0.95, 1.55, 0.42), segs=9, rings=6)
+        for toe_dx, toe_ang in ((-0.026, 22), (0.026, -22)):
+            mc.add_sphere(f"FootToe_{side}_{toe_ang}", 0.022, (side * 0.082 + toe_dx, -0.092, 0.072), m_beak, scale=(0.65, 1.65, 0.48), rot=(0, 0, toe_ang), segs=7, rings=5)
 
     return mc.export_glb(
         "sparrow.glb",
@@ -258,36 +264,37 @@ def build_squirrel():
         mc.add_sphere(f"Eye_{side}", 0.036, (side * 0.095, hy - 0.168, hz + 0.030), m_eye, segs=10, rings=8)
         mc.add_sphere(f"Blush_{side}", 0.040, (side * 0.145, hy - 0.145, hz - 0.040), m_blush, scale=(1.15, 0.45, 0.72), segs=8, rings=6)
 
-    # Big chunky layered pinecone hugged tightly in front paws!
+    # Big chunky layered pinecone hugged tightly in front paws (clean low-poly scales so tail NEVER gets decimated!)
     cx, cy, cz = 0.0, -0.22, 0.24
-    mc.add_sphere("ConeCore", 0.105, (cx, cy, cz), m_cone, scale=(0.95, 0.95, 1.32), segs=12, rings=9)
-    for row, (dz, r_ring, n_sc) in enumerate([(-0.075, 0.068, 5), (-0.015, 0.088, 6), (0.048, 0.076, 5), (0.102, 0.046, 4)]):
+    mc.add_sphere("ConeCore", 0.102, (cx, cy, cz), m_cone, scale=(0.95, 0.95, 1.30), segs=10, rings=7)
+    for row, (dz, r_ring, n_sc) in enumerate([(-0.068, 0.068, 4), (-0.006, 0.086, 5), (0.056, 0.070, 4)]):
         for k in range(n_sc):
-            a = (k / n_sc) * math.tau + row * 0.55
+            a = (k / n_sc) * math.tau + row * 0.65
             mc.add_sphere(
                 f"ConeScale_{row}_{k}",
-                0.042,
+                0.044,
                 (cx + math.cos(a) * r_ring, cy + math.sin(a) * r_ring, cz + dz),
                 m_cone_lt if row % 2 == 0 else m_cone,
-                scale=(1.0, 0.68, 0.92),
-                rot=(25, 0, math.degrees(a) + 90),
-                segs=8,
-                rings=6,
+                scale=(1.0, 0.68, 0.90),
+                rot=(24, 0, math.degrees(a) + 90),
+                segs=6,
+                rings=5,
             )
     for side in (-1, 1):
-        mc.add_sphere(f"Paw_{side}", 0.062, (side * 0.115, -0.21, 0.27), m_fur, scale=(0.95, 1.25, 0.78), rot=(0, 0, side * -28), segs=10, rings=7)
+        mc.add_sphere(f"Paw_{side}", 0.062, (side * 0.115, -0.21, 0.27), m_fur, scale=(0.95, 1.25, 0.78), rot=(0, 0, side * -28), segs=9, rings=6)
 
-    # Iconic HUGE fluffy S-curved upturned bushy tail!
-    tail_pts = [
-        (Vector((0.0, 0.20, 0.14)), 0.095),
-        (Vector((0.0, 0.34, 0.24)), 0.135),
-        (Vector((0.0, 0.40, 0.44)), 0.165),
-        (Vector((0.0, 0.34, 0.66)), 0.170),
-        (Vector((0.0, 0.20, 0.78)), 0.140),
-        (Vector((0.0, 0.10, 0.72)), 0.092),
+    # Iconic lush ROUND velvety S-curved fluffy squirrel tail (built from plump smooth overlapping clay puffs — zero jagged shark-fin polygons!)
+    tail_puffs = [
+        ("FluffyTail_0", 0.110, (0.0, 0.21, 0.18), m_fur, (0.95, 1.05, 1.05)),
+        ("FluffyTail_1", 0.145, (0.0, 0.31, 0.30), m_fur, (1.00, 1.12, 1.15)),
+        ("FluffyTail_2", 0.172, (0.0, 0.36, 0.46), m_fur, (1.02, 1.08, 1.20)),
+        ("FluffyTail_3", 0.176, (0.0, 0.31, 0.63), m_fur, (1.04, 1.06, 1.12)),
+        ("FluffyTail_4", 0.152, (0.0, 0.20, 0.75), m_fur, (1.00, 1.12, 0.98)),
+        ("TailAccent",   0.112, (0.0, 0.11, 0.72), m_cream, (0.94, 1.02, 0.92)),
+        ("FluffyTail_Stripe", 0.142, (0.0, 0.34, 0.54), m_fur_dk, (1.04, 0.95, 0.72)),
     ]
-    mc.add_tube("FluffyTail", tail_pts, m_fur, segs=14, cap_start=True, cap_end=True)
-    mc.add_sphere("TailAccent", 0.13, (0.0, 0.35, 0.56), m_fur_dk, scale=(1.05, 0.95, 1.30), segs=12, rings=9)
+    for tname, trad, tpos, tmat, tscl in tail_puffs:
+        mc.add_sphere(tname, trad, tpos, tmat, scale=tscl, segs=13, rings=9)
 
     return mc.export_glb(
         "squirrel.glb",
@@ -301,99 +308,94 @@ def build_squirrel():
 
 
 def build_blue_butterfly():
+    """Crisp sculpted Miyazaki Morpho-Blue Butterfly — zero ground block, symmetric clean wings & cute dark-indigo body!"""
     mc.clean_scene_keep_mcp()
-    m_moss = mc.make_mat("FlyMoss", "#6BA856", roughness=0.84)
-    m_petal = mc.make_mat("FlyFlwPetal", "#FFF6E5", roughness=0.62)
-    m_fcore = mc.make_mat("FlyFlwCore", "#F8C84A", roughness=0.60)
-    m_body = mc.make_mat("FlyBody", "#2D365A", roughness=0.58)
-    m_wing_a = mc.make_mat("FlyWingMain", "#45C5F0", roughness=0.22, coat=0.65, emission_hex="#34B8F0", emission_strength=1.15)
-    m_wing_b = mc.make_mat("FlyWingGlow", "#9CEEFF", roughness=0.18, coat=0.75, emission_hex="#8AEAFF", emission_strength=1.65)
-    m_rim = mc.make_mat("FlyWingRim", "#245C92", roughness=0.42)
-    m_mote = mc.make_mat("FlyMote", "#D4FCFF", roughness=0.12, emission_hex="#92F4FF", emission_strength=2.2)
+    m_body = mc.make_mat("FlyBody", "#2A3256", roughness=0.58)
+    m_head_shine = mc.make_mat("FlyEye", "#FFFFFF", roughness=0.10, emission_hex="#FFFFFF", emission_strength=1.2)
+    m_wing_a = mc.make_mat("FlyWingMain", "#36B4EC", roughness=0.22, coat=0.65, emission_hex="#2AA8E8", emission_strength=0.95)
+    m_wing_b = mc.make_mat("FlyWingGlow", "#8CE8FF", roughness=0.18, coat=0.75, emission_hex="#7AE2FF", emission_strength=1.35)
+    m_rim = mc.make_mat("FlyWingRim", "#1D4A7E", roughness=0.45)
 
-    # Small mossy flower perch at y=0 so butterfly appears mid-hover right above it!
-    mc.add_sphere("BaseMoss", 0.24, (0.0, 0.0, 0.040), m_moss, scale=(1.22, 1.15, 0.30), segs=13, rings=8)
-    mc.add_sphere("FlwCore", 0.055, (0.0, -0.02, 0.14), m_fcore, segs=9, rings=6)
-    for k in range(5):
-        a = (k / 5.0) * math.tau
-        mc.add_sphere(f"FlwPet_{k}", 0.062, (math.cos(a) * 0.092, -0.02 + math.sin(a) * 0.092, 0.13), m_petal, scale=(1.25, 0.92, 0.42), rot=(0, 0, math.degrees(a)), segs=9, rings=6)
-
-    # Delicate sculpted indigo body hovering at z=0.46, tilted gracefully toward camera (-Y)
-    bx, by, bz = 0.0, 0.0, 0.46
-    mc.add_sphere("Thorax", 0.062, (bx, by, bz), m_body, scale=(0.82, 2.15, 0.82), rot=(-18, 0, 0), segs=12, rings=9)
-    mc.add_sphere("Head", 0.050, (bx, by - 0.13, bz + 0.045), m_body, segs=10, rings=8)
+    # Cute plump dark-indigo butterfly body centered horizontally at z=0.38 facing -Y (front)
+    bx, by, bz = 0.0, 0.0, 0.38
+    mc.add_sphere("Thorax", 0.068, (bx, by - 0.02, bz), m_body, scale=(0.86, 1.48, 0.86), segs=12, rings=9)
+    mc.add_sphere("Abdomen", 0.052, (bx, by + 0.13, bz - 0.015), m_body, scale=(0.76, 2.05, 0.78), segs=10, rings=8)
+    mc.add_sphere("Head", 0.062, (bx, by - 0.145, bz + 0.022), m_body, segs=12, rings=9)
     for side in (-1, 1):
+        mc.add_sphere(f"Eye_{side}", 0.018, (side * 0.036, by - 0.192, bz + 0.036), m_head_shine, segs=7, rings=5)
         mc.add_tube(
             f"Antenna_{side}",
-            [(Vector((side * 0.024, by - 0.15, bz + 0.08)), 0.010), (Vector((side * 0.095, by - 0.26, bz + 0.18)), 0.008)],
+            [
+                (Vector((side * 0.024, by - 0.175, bz + 0.058)), 0.011),
+                (Vector((side * 0.065, by - 0.255, bz + 0.135)), 0.009),
+                (Vector((side * 0.105, by - 0.310, bz + 0.165)), 0.008),
+            ],
             m_body,
             segs=6,
         )
-        mc.add_sphere(f"AntTip_{side}", 0.016, (side * 0.095, by - 0.26, bz + 0.18), m_body, segs=7, rings=5)
+        mc.add_sphere(f"AntTip_{side}", 0.018, (side * 0.105, by - 0.310, bz + 0.165), m_body, segs=8, rings=5)
 
-    # 4 iconic sculpted luminous morpho-blue butterfly wings (forewings & hindwings angled open in a gentle V!)
+    # 4 crisp symmetric layered butterfly wings in a clean horizontal wing plane (hinged cleanly at x = ±0.045!)
+    # No skewed multi-axis Euler rotations -> ZERO dark-taco clipping when flapping!
     for side in (-1, 1):
-        # Upper forewing
+        # Upper Forewing (larger teardrop fanning outward and slightly forward)
         mc.add_sphere(
             f"ForeRim_{side}",
-            0.22,
-            (side * 0.22, by - 0.06, bz + 0.12),
+            0.225,
+            (side * 0.255, by - 0.085, bz + 0.010),
             m_rim,
-            scale=(1.26, 0.96, 0.12),
-            rot=(-18, side * -28, side * 18),
-            segs=14,
+            scale=(1.22, 0.94, 0.085),
+            rot=(0, 0, side * -18),
+            segs=16,
             rings=8,
         )
         mc.add_sphere(
             f"Emissive_Fore_{side}",
-            0.195,
-            (side * 0.21, by - 0.062, bz + 0.126),
+            0.192,
+            (side * 0.245, by - 0.082, bz + 0.010),
             m_wing_a,
-            scale=(1.22, 0.92, 0.14),
-            rot=(-18, side * -28, side * 18),
-            segs=14,
+            scale=(1.18, 0.90, 0.118),
+            rot=(0, 0, side * -18),
+            segs=16,
             rings=8,
         )
         mc.add_sphere(
             f"Emissive_ForeSpot_{side}",
-            0.095,
-            (side * 0.23, by - 0.09, bz + 0.14),
+            0.102,
+            (side * 0.265, by - 0.105, bz + 0.010),
             m_wing_b,
-            scale=(1.15, 0.86, 0.18),
-            rot=(-18, side * -28, side * 18),
-            segs=10,
+            scale=(1.12, 0.84, 0.145),
+            rot=(0, 0, side * -18),
+            segs=12,
             rings=6,
         )
-        # Lower hindwing
+        # Lower Hindwing (rounded scalloped lower wing overlapping cleanly behind forewing)
         mc.add_sphere(
             f"HindRim_{side}",
-            0.16,
-            (side * 0.15, by + 0.12, bz - 0.01),
+            0.162,
+            (side * 0.185, by + 0.125, bz - 0.005),
             m_rim,
-            scale=(1.05, 1.15, 0.12),
-            rot=(-12, side * -22, side * -18),
-            segs=12,
+            scale=(1.02, 1.15, 0.085),
+            rot=(0, 0, side * 20),
+            segs=14,
             rings=8,
         )
         mc.add_sphere(
             f"Emissive_Hind_{side}",
-            0.14,
-            (side * 0.145, by + 0.118, bz - 0.005),
+            0.136,
+            (side * 0.178, by + 0.122, bz - 0.005),
             m_wing_a,
-            scale=(1.00, 1.10, 0.14),
-            rot=(-12, side * -22, side * -18),
-            segs=12,
+            scale=(0.98, 1.10, 0.118),
+            rot=(0, 0, side * 20),
+            segs=14,
             rings=8,
         )
 
-    for mi, (mx, my, mz) in enumerate([(-0.34, -0.06, 0.72), (0.36, -0.02, 0.68), (0.04, 0.14, 0.76)]):
-        mc.add_sphere(f"Emissive_Mote_{mi}", 0.024, (mx, my, mz), m_mote, segs=8, rings=6)
-
     return mc.export_glb(
         "blue_butterfly.glb",
-        ground_to_zero=True,
+        ground_to_zero=False,
         max_radius=0.58,
-        max_tris=5200,
+        max_tris=4200,
         preview_name="p7_blue_butterfly.png",
         preview_yaw=16.0,
         preview_pitch=22.0,
@@ -411,51 +413,52 @@ def build_hedgehog():
     m_berry = mc.make_mat("HogBerry", "#E04448", roughness=0.30, coat=0.65)
     m_leaf = mc.make_mat("HogLeaf", "#62A84C", roughness=0.72)
 
-    # Cozy plump hedgehog cream face & cute snout clearly uncovered in front (-Y)!
-    mc.add_sphere("Belly", 0.22, (0.0, 0.04, 0.16), m_belly, scale=(1.04, 1.18, 0.66), segs=18, rings=12)
-    mc.add_sphere("Head", 0.195, (0.0, -0.22, 0.205), m_face, scale=(1.08, 1.10, 0.90), segs=18, rings=12)
-    mc.add_sphere("Snout", 0.095, (0.0, -0.39, 0.17), m_face, scale=(0.94, 1.15, 0.78), segs=12, rings=9)
-    mc.add_sphere("Nose", 0.036, (0.0, -0.485, 0.185), m_dark, scale=(1.15, 0.85, 0.90), segs=10, rings=7)
+    # Cozy plump hedgehog cream face & cute snout clearly uncovered in front (-Y) + bright readable eyes!
+    m_shine = mc.make_mat("HogShine", "#FFFFFF", roughness=0.05, emission_hex="#FFFFFF", emission_strength=1.4)
+    mc.add_sphere("Belly", 0.215, (0.0, 0.04, 0.155), m_belly, scale=(1.04, 1.16, 0.66), segs=15, rings=10)
+    mc.add_sphere("Head", 0.192, (0.0, -0.21, 0.205), m_face, scale=(1.06, 1.06, 0.90), segs=16, rings=11)
+    mc.add_sphere("Snout", 0.092, (0.0, -0.375, 0.172), m_face, scale=(0.92, 1.12, 0.76), segs=11, rings=8)
+    mc.add_sphere("Nose", 0.038, (0.0, -0.472, 0.186), m_dark, scale=(1.18, 0.85, 0.92), segs=9, rings=6)
 
     for side in (-1, 1):
-        mc.add_sphere(f"Ear_{side}", 0.060, (side * 0.172, -0.18, 0.33), m_face, scale=(0.64, 0.82, 1.08), rot=(0, side * 18, 0), segs=10, rings=7)
-        mc.add_sphere(f"Eye_{side}", 0.034, (side * 0.104, -0.362, 0.242), m_dark, segs=10, rings=8)
-        mc.add_sphere(f"Blush_{side}", 0.040, (side * 0.150, -0.330, 0.182), m_blush, scale=(1.15, 0.48, 0.72), segs=8, rings=6)
-        mc.add_sphere(f"PawF_{side}", 0.058, (side * 0.14, -0.25, 0.042), m_face, scale=(0.95, 1.28, 0.58), segs=10, rings=7)
-        mc.add_sphere(f"PawB_{side}", 0.058, (side * 0.16, 0.16, 0.042), m_face, scale=(0.95, 1.22, 0.58), segs=10, rings=7)
+        mc.add_sphere(f"Ear_{side}", 0.062, (side * 0.170, -0.17, 0.332), m_face, scale=(0.64, 0.82, 1.08), rot=(0, side * 18, 0), segs=9, rings=6)
+        # Proud glossy bead eyes clearly resting ON the front cheek surface (never buried!) + sparkling eye shine
+        mc.add_sphere(f"Eye_{side}", 0.042, (side * 0.106, -0.365, 0.252), m_dark, segs=10, rings=7)
+        mc.add_sphere(f"Emissive_EyeShine_{side}", 0.013, (side * 0.106 + 0.012, -0.400, 0.266), m_shine, segs=6, rings=5)
+        mc.add_sphere(f"Blush_{side}", 0.042, (side * 0.155, -0.325, 0.184), m_blush, scale=(1.15, 0.48, 0.72), segs=8, rings=5)
+        mc.add_sphere(f"PawF_{side}", 0.058, (side * 0.14, -0.24, 0.044), m_face, scale=(0.95, 1.28, 0.58), segs=9, rings=6)
+        mc.add_sphere(f"PawB_{side}", 0.058, (side * 0.16, 0.16, 0.044), m_face, scale=(0.95, 1.22, 0.58), segs=9, rings=6)
 
-    # Plump dome mantle pushed back (+0.12 Y) with quills clearly radiating outward!
-    dc = Vector((0.0, 0.12, 0.25))
-    mc.add_sphere("QuillDome", 0.255, dc, m_quill_a, scale=(1.08, 1.12, 0.92), segs=18, rings=12)
-    rings_spec = [(0.18, 0.255, 10, 62), (0.31, 0.205, 9, 40), (0.43, 0.115, 5, 18)]
+    # Cozy rounded warm-cocoa quill coat with smooth plump teardrop clay spines (zero spiky pineapple crown!)
+    dc = Vector((0.0, 0.11, 0.255))
+    mc.add_sphere("QuillDome", 0.265, dc, m_quill_a, scale=(1.08, 1.14, 0.94), segs=16, rings=11)
+    rings_spec = [(0.19, 0.255, 8, 52), (0.31, 0.195, 7, 34), (0.41, 0.105, 4, 16)]
     qi = 0
     for z_off, r_xy, n_q, tilt in rings_spec:
         for k in range(n_q):
-            a = -0.20 + (k / max(1, n_q)) * math.tau
-            qx = math.cos(a) * r_xy * 1.06
-            qy = 0.12 + math.sin(a) * r_xy * 1.10
-            if qy < -0.06:
+            a = -0.15 + (k / max(1, n_q)) * math.tau
+            qx = math.cos(a) * r_xy * 1.02
+            qy = 0.11 + math.sin(a) * r_xy * 1.06
+            if qy < -0.04:
                 continue  # keep adorable cream face & ears completely uncovered!
             rot_x = math.sin(a) * tilt
             rot_y = -math.cos(a) * tilt
-            mc.add_cyl(
+            mc.add_sphere(
                 f"Quill_{qi}",
-                0.056,
-                0.012,
-                0.175,
-                (qx, qy, z_off + 0.075),
+                0.054,
+                (qx, qy, z_off + 0.045),
                 m_quill_b if qi % 2 == 0 else m_quill_a,
-                segs=8,
+                scale=(0.82, 0.82, 1.65),
                 rot=(rot_x, rot_y, 0),
-                bevel_w=0.006,
-                bevel_segs=1,
+                segs=7,
+                rings=5,
             )
             qi += 1
 
-    # 2 adorable glossy red forest berries + a green leaf perched cleanly atop the quills!
-    mc.add_sphere("BackBerry_0", 0.070, (-0.065, 0.13, 0.53), m_berry, segs=12, rings=9)
-    mc.add_sphere("BackBerry_1", 0.060, (0.068, 0.19, 0.51), m_berry, segs=12, rings=9)
-    mc.add_sphere("BackLeaf", 0.068, (0.0, 0.09, 0.565), m_leaf, scale=(1.55, 0.72, 0.28), rot=(14, -22, 24), segs=10, rings=6)
+    # 2 adorable glossy red forest berries + a green leaf perched cleanly atop the cozy quill mantle!
+    mc.add_sphere("BackBerry_0", 0.070, (-0.065, 0.12, 0.505), m_berry, segs=10, rings=7)
+    mc.add_sphere("BackBerry_1", 0.060, (0.068, 0.18, 0.490), m_berry, segs=10, rings=7)
+    mc.add_sphere("BackLeaf", 0.068, (0.0, 0.08, 0.535), m_leaf, scale=(1.55, 0.72, 0.28), rot=(14, -22, 24), segs=9, rings=5)
 
     return mc.export_glb(
         "hedgehog.glb",
@@ -474,9 +477,9 @@ def build_aurora_deer():
     m_lilac = mc.make_mat("DeerLilac", "#CFA9F4", roughness=0.70)
     m_hoof = mc.make_mat("DeerHoof", "#7A699C", roughness=0.45)
     m_antler = mc.make_mat("DeerAntler", "#FFF6E8", roughness=0.35, coat=0.45)
-    m_glow_aqua = mc.make_mat("DeerGlowAqua", "#9FF6FF", roughness=0.14, emission_hex="#7CEEFF", emission_strength=1.9)
-    m_glow_pink = mc.make_mat("DeerGlowPink", "#F5B8FF", roughness=0.14, emission_hex="#EEA0FF", emission_strength=1.8)
-    m_glow_gold = mc.make_mat("DeerGlowGold", "#FFF4A8", roughness=0.14, emission_hex="#FFEB82", emission_strength=2.2)
+    m_glow_aqua = mc.make_mat("DeerGlowAqua", "#3AD0F2", roughness=0.18, coat=0.55, emission_hex="#34C4EE", emission_strength=0.95)
+    m_glow_pink = mc.make_mat("DeerGlowPink", "#EA7CD8", roughness=0.18, coat=0.55, emission_hex="#E674D6", emission_strength=0.95)
+    m_glow_gold = mc.make_mat("DeerGlowGold", "#FFC842", roughness=0.18, coat=0.55, emission_hex="#FFC238", emission_strength=1.10)
     m_eye = mc.make_mat("DeerEye", "#2C2040", roughness=0.08, coat=0.88)
 
     # Graceful seated/standing celestial fawn silhouette!
@@ -537,13 +540,12 @@ def build_aurora_deer():
                     rings=5,
                 )
 
-    # Floating celestial aurora stardust orbs orbiting shoulders/antlers
+    # Delicate star-buds nestled gracefully right on the antler crown (no stray disconnected floating orbs!)
     for mi, (mx, my, mz, mat) in enumerate([
-        (-0.30, -0.10, 0.90, m_glow_gold),
-        (0.32, -0.14, 0.84, m_glow_aqua),
-        (0.0, 0.12, 1.38, m_glow_pink),
+        (-0.22, hy + 0.02, hz + 0.36, m_glow_gold),
+        (0.22, hy + 0.02, hz + 0.36, m_glow_aqua),
     ]):
-        mc.add_sphere(f"Emissive_Star_{mi}", 0.028, (mx, my, mz), mat, segs=8, rings=6)
+        mc.add_sphere(f"Emissive_Star_{mi}", 0.024, (mx, my, mz), mat, segs=8, rings=6)
 
     return mc.export_glb(
         "aurora_deer.glb",
@@ -558,9 +560,9 @@ def build_aurora_deer():
 
 def build_growth_potion():
     mc.clean_scene_keep_mcp()
-    m_glass = mc.make_mat("PotGlass", "#E6FCF2", roughness=0.06, coat=0.95, alpha=0.40)
-    m_elixir = mc.make_mat("PotElixir", "#6FF09C", roughness=0.14, coat=0.70, emission_hex="#5CEB8E", emission_strength=1.75)
-    m_bubble = mc.make_mat("PotBubble", "#DCFFE6", roughness=0.10, emission_hex="#C8FFDC", emission_strength=2.2)
+    m_glass = mc.make_mat("PotGlass", "#E6FCF2", roughness=0.06, coat=0.95, alpha=0.38)
+    m_elixir = mc.make_mat("PotElixir", "#28C76A", roughness=0.18, coat=0.65, emission_hex="#2AD672", emission_strength=1.05)
+    m_bubble = mc.make_mat("PotBubble", "#8CF5B8", roughness=0.14, emission_hex="#7AF0AA", emission_strength=1.35)
     m_cork = mc.make_mat("PotCork", "#C89564", roughness=0.88)
     m_twine = mc.make_mat("PotTwine", "#F4E2BE", roughness=0.84)
     m_gold = mc.make_mat("PotGold", "#E8BE5E", roughness=0.30, metallic=0.60)

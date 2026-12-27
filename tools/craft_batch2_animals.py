@@ -82,12 +82,12 @@ def build_cat():
         mc.add_sphere(f"Blush_{side}", 0.044, (side * 0.155, hy - 0.192, hz - 0.048), m_cheek, scale=(1.2, 0.45, 0.72), segs=10, rings=7)
 
     mc.add_sphere("Nose", 0.028, (0.0, hy - 0.246, hz - 0.028), m_pink, scale=(1.25, 0.85, 0.92), segs=10, rings=7)
-    # Cute tiny whiskers (2 per cheek)
+    # Cute delicate whiskers anchored cleanly into the cream cheeks (2 per cheek)
     for side in (-1, 1):
-        for wi, (dz, ang) in enumerate([(-0.040, 6), (-0.068, -8)]):
-            p0 = Vector((side * 0.14, hy - 0.205, hz + dz))
-            p1 = Vector((side * 0.27, hy - 0.195, hz + dz + math.sin(math.radians(ang)) * 0.10))
-            mc.add_tube(f"Whisker_{side}_{wi}", [(p0, 0.006), (p1, 0.004)], m_dark, segs=6)
+        for wi, (dz, ang) in enumerate([(-0.044, 5), (-0.068, -6)]):
+            p0 = Vector((side * 0.115, hy - 0.195, hz + dz))
+            p1 = Vector((side * 0.215, hy - 0.188, hz + dz + math.sin(math.radians(ang)) * 0.075))
+            mc.add_tube(f"Whisker_{side}_{wi}", [(p0, 0.0055), (p1, 0.0035)], m_dark, segs=6)
 
     # 3. Curled plump striped tail wrapping playfully upward on the right side!
     tail_pts = [
@@ -294,15 +294,15 @@ def build_frog():
         mc.add_sphere(f"Emissive_EyeShine_{side}", 0.020, (ex + 0.022, fy - 0.145, fz + 0.148), m_shine, segs=8, rings=6)
         mc.add_sphere(f"Blush_{side}", 0.045, (fx + side * 0.175, fy - 0.135, fz - 0.025), m_blush, scale=(1.1, 0.5, 0.65), segs=10, rings=7)
 
-    # Wide cheerful frog smile curve
+    # Smooth cheerful frog smile curve (zero polygon kink)
     smile_pts = [
-        (Vector((fx - 0.12, fy - 0.175, fz - 0.005)), 0.011),
-        (Vector((fx - 0.06, fy - 0.205, fz - 0.032)), 0.012),
-        (Vector((fx, fy - 0.214, fz - 0.040)), 0.012),
-        (Vector((fx + 0.06, fy - 0.205, fz - 0.032)), 0.012),
-        (Vector((fx + 0.12, fy - 0.175, fz - 0.005)), 0.011),
+        (Vector((fx - 0.115, fy - 0.172, fz - 0.008)), 0.011),
+        (Vector((fx - 0.058, fy - 0.202, fz - 0.030)), 0.012),
+        (Vector((fx, fy - 0.212, fz - 0.038)), 0.012),
+        (Vector((fx + 0.058, fy - 0.202, fz - 0.030)), 0.012),
+        (Vector((fx + 0.115, fy - 0.172, fz - 0.008)), 0.011),
     ]
-    mc.add_tube("FrogSmile", smile_pts, m_eye, segs=8)
+    mc.add_tube("FrogSmile", smile_pts, m_eye, segs=10)
 
     return mc.export_glb(
         "frog.glb",

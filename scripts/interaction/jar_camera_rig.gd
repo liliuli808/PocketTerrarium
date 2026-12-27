@@ -52,6 +52,9 @@ var _target_pan_offset: Vector3 = Vector3.ZERO
 var _layer_focus_y: float = 0.0
 var _target_layer_focus_y: float = 0.0
 var _pan_bound_scale: float = 1.0
+var _aspect_dist_mult: float = 1.0
+var _aspect_y_offset: float = 0.0
+var _base_fov: float = 34.0
 
 var _active_touches: Dictionary = {} # finger_index -> Vector2
 var _active_finger: int = -1
@@ -186,6 +189,7 @@ func _is_point_blocked_by_ui(screen_pos: Vector2) -> bool:
 func _ready() -> void:
 	_base_rig_position = position
 	if camera != null:
+		_base_fov = camera.fov
 		_current_distance = clampf(camera.position.z, min_zoom_distance, max_zoom_distance)
 		_target_distance = _current_distance
 	_yaw_rad = deg_to_rad(initial_yaw_deg)
@@ -194,6 +198,37 @@ func _ready() -> void:
 		deg_to_rad(min_pitch_deg),
 		deg_to_rad(max_pitch_deg)
 	)
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_update_viewport_framing):
+		vp.size_changed.connect(_update_viewport_framing)
+	_update_viewport_framing()
+	_apply_rig_transform()
+
+
+## 按屏幕宽高比自适应构图：
+## - 19.5:9 / 20:9 / 21:9 细长全面屏：略微拉远视距，避免玻璃瓶两侧被左右悬浮工具栏遮挡
+## - 折叠屏/平板等宽屏：切回 KEEP_HEIGHT 并保持等比垂直视角，防止瓶顶与底座被裁切
+func _update_viewport_framing() -> void:
+	if camera == null:
+		return
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	var sz: Vector2 = vp.get_visible_rect().size
+	if sz.x <= 1.0 or sz.y <= 1.0:
+		return
+	var aspect: float = sz.x / sz.y
+	if aspect > 0.62:
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		camera.fov = 56.0
+		_aspect_dist_mult = 1.0
+		_aspect_y_offset = 0.0
+	else:
+		camera.keep_aspect = Camera3D.KEEP_WIDTH
+		camera.fov = _base_fov
+		var extra_tall: float = clampf((0.5625 - aspect) / 0.14, 0.0, 1.0)
+		_aspect_dist_mult = 1.0 + 0.13 * extra_tall
+		_aspect_y_offset = -0.18 * extra_tall
 	_apply_rig_transform()
 
 
@@ -368,9 +403,9 @@ func _process(delta: float) -> void:
 
 
 func _apply_rig_transform() -> void:
-	position = _base_rig_position + Vector3(0.0, _layer_focus_y, 0.0) + _current_pan_offset
+	position = _base_rig_position + Vector3(0.0, _layer_focus_y + _aspect_y_offset, 0.0) + _current_pan_offset
 	rotation.y = _yaw_rad
 	if pitch_pivot != null:
 		pitch_pivot.rotation.x = _pitch_rad
 	if camera != null:
-		camera.position.z = _current_distance
+		camera.position.z = _current_distance * _aspect_dist_mult

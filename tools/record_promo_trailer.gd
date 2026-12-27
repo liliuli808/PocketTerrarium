@@ -283,19 +283,22 @@ func _run_trailer() -> void:
 	_caption_panel.visible = true
 
 	# ============================================================
-	# 场景 3 (9.0s - 15.0s): 近景特写 —— 14 种生动小动物与附近物件互动！
+	# 场景 3 (9.0s - 15.0s): 近景特写 —— 开心奶龙 + 14 种真实骨骼小动物互动！
 	# ============================================================
-	_set_caption("14 种自主小动物 · 会烤火、采蜜、互打招呼", "点一点还会开心蹦跳，与花草篝火亲密互动", false)
-	_cam_rig.set_recommended_distance(15.2, true)
-	_cam_rig._pitch_rad = deg_to_rad(-21.0)
+	_set_caption("开心奶龙 × 14 种骨骼动画萌宠", "会烤火、采蜜、互打招呼，点一下奶龙现场大笑", false)
+	_cam_rig.set_recommended_distance(14.6, true)
+	_cam_rig._pitch_rad = deg_to_rad(-20.5)
 
-	# 放置生动小动物群组并主动触发附近物件互动
+	# 放置开心奶龙在正前 C 位 (0, 1)，与真实骨骼小动物群组并主动触发互动！
+	var k_milk := HexMath.axial_to_3d(0, Vector2i(0, 1))
+	grid.clear_item_3d(k_milk, false, false, false, true)
+	grid.place_item_3d(k_milk, "milk_frog", true, true)
+
 	var k_cat := HexMath.axial_to_3d(0, Vector2i(1, -1))
 	grid.clear_item_3d(k_cat, false, false, false, true)
 	grid.place_item_3d(k_cat, "cat", true, true)
 
 	var k_bf := HexMath.axial_to_3d(0, Vector2i(0, 2))
-	# 把薰衣草放旁边，让蝴蝶在 (0, 2) 飞向 (1, 1) 星光玫瑰采蜜！
 	grid.clear_item_3d(k_bf, false, false, false, true)
 	grid.place_item_3d(k_bf, "blue_butterfly", true, true)
 
@@ -307,31 +310,40 @@ func _run_trailer() -> void:
 
 	var k_deer := HexMath.axial_to_3d(0, Vector2i(-2, 3))
 	var k_cap := HexMath.axial_to_3d(0, Vector2i(1, 2))
+	var k_sparrow := HexMath.axial_to_3d(0, Vector2i(-1, 3))
 	var k_frog := HexMath.axial_to_3d(0, Vector2i(2, -1))
 	grid.place_item_3d(k_deer, "aurora_deer", true, true)
 	grid.place_item_3d(k_cap, "capybara", true, true)
+	grid.place_item_3d(k_sparrow, "sparrow", true, true)
 	grid.add_overlay_3d(k_frog, "frog", true, true)
 
-	await _wait_frames(15, 0.25)
+	await _wait_frames(15, 0.22)
 
-	# 触发真实物件与伙伴互动！
-	for ak: Vector3i in [k_cat, k_bf, k_sq, k_cap, k_deer]:
+	# 触发开心奶龙大笑 + 周围小伙伴真实物件与骨骼互动！
+	var milk_vis: Node3D = grid.get_item_visual_3d(k_milk)
+	if milk_vis != null:
+		var mm: Node = milk_vis.get_node_or_null("AmbientMotion")
+		if mm is ItemAmbientMotion:
+			(mm as ItemAmbientMotion).trigger_laugh(2.2)
+
+	for ak: Vector3i in [k_cat, k_bf, k_sq, k_hg, k_cap, k_deer, k_sparrow]:
 		var vis: Node3D = grid.get_item_visual_3d(ak)
 		if vis != null:
 			var m: Node = vis.get_node_or_null("AmbientMotion")
 			if m is ItemAmbientMotion:
 				(m as ItemAmbientMotion).try_start_prop_interaction()
-	await _wait_frames(75, 0.30)
+	await _wait_frames(75, 0.26)
 
 	# 拍一张近景小动物互动高清静帧
 	_caption_panel.visible = false
 	await _save_shot("scene_animals.png")
 	_caption_panel.visible = true
 
-	# 轻抚互动：让小橘猫与水豚开心欢呼起跳 + 冒出小爱心！
+	# 轻抚互动：让奶龙、小橘猫与水豚开心欢呼起跳 + 冒出小爱心！
+	grid.interact_cell_3d(k_milk)
 	grid.interact_cell_3d(k_cat)
 	grid.interact_cell_3d(k_cap)
-	await _wait_frames(65, 0.26)
+	await _wait_frames(65, 0.24)
 
 	# ============================================================
 	# 场景 4 (15.0s - 19.5s): 纵向三层立体世界（地下秘境 -> 云端树冠）

@@ -238,13 +238,15 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 	var k_milk := HexMath.axial_to_3d(0, Vector2i(0, 1))
 	grid.place_item_3d(k_milk, "milk_frog", true, true)
 
-	# 周围陪伴小动物
+	# 周围陪伴小动物（全部装配真实骨骼动画：蝴蝶自由振翅、麻雀雀跃、松鼠挥尾、刺猬晃浆果、灵鹿轻跑）
 	var k_cat := HexMath.axial_to_3d(0, Vector2i(1, -1))
 	var k_bf := HexMath.axial_to_3d(0, Vector2i(0, 2))
 	var k_sq := HexMath.axial_to_3d(0, Vector2i(-1, 2))
 	var k_hg := HexMath.axial_to_3d(0, Vector2i(0, 3))
 	var k_deer := HexMath.axial_to_3d(0, Vector2i(-2, 3))
 	var k_cap := HexMath.axial_to_3d(0, Vector2i(1, 2))
+	var k_sparrow := HexMath.axial_to_3d(0, Vector2i(-1, 3))
+	var k_ladybug := HexMath.axial_to_3d(0, Vector2i(2, 2))
 	var k_frog := HexMath.axial_to_3d(0, Vector2i(2, -1))
 
 	grid.clear_item_3d(k_bf, false, false, false, true)
@@ -255,6 +257,8 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 	grid.place_item_3d(k_hg, "hedgehog", true, true)
 	grid.place_item_3d(k_deer, "aurora_deer", true, true)
 	grid.place_item_3d(k_cap, "capybara", true, true)
+	grid.place_item_3d(k_sparrow, "sparrow", true, true)
+	grid.place_item_3d(k_ladybug, "ladybug", true, true)
 	grid.add_overlay_3d(k_frog, "frog", true, true)
 
 	# 地下层 & 云端层
@@ -277,8 +281,10 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 		"cat": k_cat,
 		"bf": k_bf,
 		"sq": k_sq,
+		"hg": k_hg,
 		"cap": k_cap,
 		"deer": k_deer,
+		"sparrow": k_sparrow,
 		"frog": k_frog,
 	}
 
@@ -361,8 +367,8 @@ func _run_social_reel() -> void:
 	_cam_rig._yaw_rad = 0.12
 	_cam_rig._pitch_rad = deg_to_rad(-18.5)
 	_cam_rig.set_recommended_distance(12.2, true)
-	# 触发周围小伙伴互动（橘猫烤火、蓝蝶采蜜、松鼠扒树、水豚泡汤）
-	for ak: Variant in [animals["cat"], animals["bf"], animals["sq"], animals["cap"], animals["deer"]]:
+	# 触发周围小伙伴互动（橘猫烤火、蓝蝶振翅采蜜、松鼠扒树、刺猬嗅花、水豚泡汤、灵鹿轻跑、麻雀啄食）
+	for ak: Variant in [animals["cat"], animals["bf"], animals["sq"], animals["hg"], animals["cap"], animals["deer"], animals["sparrow"]]:
 		var vis: Node3D = grid.get_item_visual_3d(ak as Vector3i)
 		if vis != null:
 			var m: Node = vis.get_node_or_null("AmbientMotion")

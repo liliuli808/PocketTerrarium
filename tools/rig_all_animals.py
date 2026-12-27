@@ -356,14 +356,14 @@ def rig_cat():
         if name.startswith(("Paw_+", "PawToe_+")):
             return "Paw_R"
         if name == "TailTip" or name == "TailRing_2":
-            return "Tail_2"
+            return {"Tail_1": 0.15, "Tail_2": 0.85}
         if name == "TailRing_1":
-            return {"Tail_1": 0.45, "Tail_2": 0.55}
+            return {"Tail_1": 0.50, "Tail_2": 0.50}
         if name == "TailRing_0":
-            return "Tail_1"
+            return {"Tail_1": 0.88, "Tail_2": 0.12}
         if name == "Tail":
-            # Smooth gradient from base (co.z ~ 0.13) -> tip (co.z ~ 0.46)
-            t = max(0.0, min(1.0, (co.z - 0.16) / 0.24))
+            # Smooth continuous gradient from base (co.z ~ 0.14) -> tip (co.z ~ 0.46)
+            t = max(0.0, min(1.0, (co.z - 0.14) / 0.28))
             return {"Tail_1": 1.0 - t, "Tail_2": t}
         return "Body"
 
@@ -580,21 +580,21 @@ def rig_frog():
         add_nla_action(arm, "Idle", 61, idle)
 
         def walk(pose, end):
-            # True frog jump cycle: crouch -> spring up with hind legs kicked back -> land!
+            # True joyful frog leap: crouch -> kick hind legs back while arms reach gently forward -> land!
             for f, dz, bp, haunch_rx, arm_rx, scl_y in [
-                (1,  0.00,   6,   0,   0, 0.88),
-                (6, -0.02,  12, -16,  12, 0.80),
-                (14, 0.14, -22,  52, -36, 1.16),
-                (22, 0.09,  10,  26,  24, 1.06),
-                (27,-0.015,  8,  -8,   8, 0.84),
-                (31, 0.00,   6,   0,   0, 0.88),
+                (1,  0.00,   4,   0,   0, 0.90),
+                (6, -0.02,  10, -14,   8, 0.84),
+                (14, 0.12, -16, -42, -26, 1.12),
+                (22, 0.08,   6, -18,  14, 1.04),
+                (27,-0.015,  6,  -6,   6, 0.88),
+                (31, 0.00,   4,   0,   0, 0.90),
             ]:
                 pose("Body", f, loc=(0, 0, dz), rot_deg=(bp, 0, 0), scl=(1.0 / math.sqrt(scl_y), scl_y, 1.0 / math.sqrt(scl_y)))
                 pose("Head", f, rot_deg=(-bp * 0.45, 0, 0))
-                pose("Haunch_L", f, rot_deg=(haunch_rx, 0, -haunch_rx * 0.25))
-                pose("Haunch_R", f, rot_deg=(haunch_rx, 0, haunch_rx * 0.25))
-                pose("Arm_L", f, rot_deg=(arm_rx, 0, -arm_rx * 0.3))
-                pose("Arm_R", f, rot_deg=(arm_rx, 0, arm_rx * 0.3))
+                pose("Haunch_L", f, rot_deg=(haunch_rx, 0, 14 if dz > 0.05 else 0))
+                pose("Haunch_R", f, rot_deg=(haunch_rx, 0, -14 if dz > 0.05 else 0))
+                pose("Arm_L", f, rot_deg=(arm_rx, 0, 10 if dz > 0.05 else 0))
+                pose("Arm_R", f, rot_deg=(arm_rx, 0, -10 if dz > 0.05 else 0))
         add_nla_action(arm, "Walk", 31, walk)
 
         def interact(pose, end):
@@ -949,20 +949,20 @@ def rig_ladybug():
         add_nla_action(arm, "Idle", 61, idle)
 
         def walk(pose, end):
-            # Brisk alternating hexapod tripod scuttle!
+            # Brisk alternating hexapod tripod scuttle keeping all 6 legs cleanly below the red shell!
             for f, sw, dz in [
-                (1,  18, 0.00),
-                (8,   0, 0.02),
-                (16,-18, 0.00),
-                (23,  0, 0.02),
-                (31, 18, 0.00),
+                (1,  12, 0.00),
+                (8,   0, 0.015),
+                (16,-12, 0.00),
+                (23,  0, 0.015),
+                (31, 12, 0.00),
             ]:
-                pose("Body", f, loc=(0, 0, dz), rot_deg=(0, sw * 0.25, sw * 0.25))
-                pose("Legs_A", f, rot_deg=(sw * 0.6, sw, 0))
-                pose("Legs_B", f, rot_deg=(-sw * 0.6, -sw, 0))
-                pose("Head", f, rot_deg=(4, -sw * 0.3, 0))
-                pose("Ant_L", f, rot_deg=(sw * 0.8, 0, 8))
-                pose("Ant_R", f, rot_deg=(-sw * 0.8, 0, -8))
+                pose("Body", f, loc=(0, 0, dz), rot_deg=(0, sw * 0.20, sw * 0.22))
+                pose("Legs_A", f, loc=(0, sw * 0.0012, 0), rot_deg=(0, sw * 0.9, 0))
+                pose("Legs_B", f, loc=(0, -sw * 0.0012, 0), rot_deg=(0, -sw * 0.9, 0))
+                pose("Head", f, rot_deg=(3, -sw * 0.3, 0))
+                pose("Ant_L", f, rot_deg=(sw * 0.9, 0, 8))
+                pose("Ant_R", f, rot_deg=(-sw * 0.9, 0, -8))
         add_nla_action(arm, "Walk", 31, walk)
 
         def interact(pose, end):
@@ -1006,11 +1006,11 @@ def rig_ladybug():
 def rig_sparrow():
     bones = [
         ("Root",   None,   (0.0, 0.0, 0.0),      0.08),
-        ("Body",   "Root", (0.0, 0.0, 0.22),     0.22),
-        ("Wing_L", "Body", (-0.19, 0.04, 0.34),  0.14),
-        ("Wing_R", "Body", (0.19, 0.04, 0.34),   0.14),
-        ("Tail",   "Body", (0.0, 0.24, 0.30),    0.12),
-        ("Feet",   "Root", (0.0, -0.02, 0.14),   0.08),
+        ("Body",   "Root", (0.0, 0.02, 0.28),    0.22),
+        ("Wing_L", "Body", (-0.175, 0.03, 0.39), 0.14),
+        ("Wing_R", "Body", (0.175, 0.03, 0.39),  0.14),
+        ("Tail",   "Body", (0.0, 0.23, 0.35),    0.12),
+        ("Feet",   "Root", (0.0, -0.02, 0.10),   0.08),
     ]
 
     def weights(name, co):
@@ -1020,7 +1020,7 @@ def rig_sparrow():
             return "Wing_R"
         if name.startswith("Tail_"):
             return "Tail"
-        if name.startswith("Foot_"):
+        if name.startswith(("Leg_", "Foot_", "FootToe_")):
             return "Feet"
         return "Body"
 
@@ -1028,9 +1028,9 @@ def rig_sparrow():
         def idle(pose, end):
             for f, hy, hr, tr, wf in [
                 (1,    0,  0,   0,  0),
-                (12,  20,  8, -14, -8),
+                (12,  20,  8, -14, -6),
                 (28,  20,  8,   0,  0),
-                (40, -18, -7, -14, -8),
+                (40, -18, -7, -14, -6),
                 (61,   0,  0,   0,  0),
             ]:
                 pose("Body", f, rot_deg=(0, hy, hr))
@@ -1040,18 +1040,18 @@ def rig_sparrow():
         add_nla_action(arm, "Idle", 61, idle)
 
         def walk(pose, end):
-            # Brisk double bird hop with wing flutters!
+            # Brisk double bird hop with clean shoulder-anchored wing flutters!
             for f, dz, bp, flap, tail_rx in [
                 (1,  0.00,  4,   0,   0),
-                (8,  0.09, -8, -44, -22),
-                (16, 0.00,  6,   0,   8),
-                (23, 0.09, -8, -44, -22),
+                (8,  0.08, -7, -28, -18),
+                (16, 0.00,  5,   0,   8),
+                (23, 0.08, -7, -28, -18),
                 (31, 0.00,  4,   0,   0),
             ]:
                 pose("Body", f, loc=(0, 0, dz), rot_deg=(bp, 0, 0))
-                pose("Feet", f, loc=(0, 0, dz * 0.7), rot_deg=(dz * 220, 0, 0))
-                pose("Wing_L", f, rot_deg=(10, 0, flap))
-                pose("Wing_R", f, rot_deg=(10, 0, -flap))
+                pose("Feet", f, loc=(0, 0, dz * 0.8), rot_deg=(dz * 180, 0, 0))
+                pose("Wing_L", f, rot_deg=(6, 0, flap))
+                pose("Wing_R", f, rot_deg=(6, 0, -flap))
                 pose("Tail", f, rot_deg=(tail_rx, 0, 0))
         add_nla_action(arm, "Walk", 31, walk)
 
@@ -1077,17 +1077,17 @@ def rig_sparrow():
         def happy(pose, end):
             for f, dz, flap, hr in [
                 (1,  0.00,   0,  0),
-                (7,  0.11, -56, -12),
-                (13, 0.04,  10,  0),
-                (19, 0.12, -56, 12),
-                (25, 0.04,  10,  0),
-                (31, 0.09, -46, -8),
+                (7,  0.10, -38, -12),
+                (13, 0.04,   6,  0),
+                (19, 0.11, -38, 12),
+                (25, 0.04,   6,  0),
+                (31, 0.08, -32, -8),
                 (37, 0.00,   0,  0),
             ]:
                 pose("Body", f, loc=(0, 0, dz), rot_deg=(-6, 0, hr))
-                pose("Feet", f, loc=(0, 0, dz * 0.7))
-                pose("Wing_L", f, rot_deg=(12, 0, flap))
-                pose("Wing_R", f, rot_deg=(12, 0, -flap))
+                pose("Feet", f, loc=(0, 0, dz * 0.8))
+                pose("Wing_L", f, rot_deg=(8, 0, flap))
+                pose("Wing_R", f, rot_deg=(8, 0, -flap))
                 pose("Tail", f, rot_deg=(-flap * 0.4, 0, 0))
         add_nla_action(arm, "Happy", 37, happy)
 
@@ -1121,8 +1121,8 @@ def rig_squirrel():
             return "Paws_Cone"
         if name == "TailAccent":
             return "Tail_2"
-        if name == "FluffyTail":
-            t = max(0.0, min(1.0, (co.z - 0.24) / 0.32))
+        if name.startswith("FluffyTail"):
+            t = max(0.0, min(1.0, (co.z - 0.24) / 0.34))
             return {"Tail_1": 1.0 - t, "Tail_2": t}
         return "Body"
 
@@ -1204,12 +1204,12 @@ def rig_squirrel():
 # ===========================================================================
 def rig_blue_butterfly():
     bones = [
-        ("Root",   None,   (0.0, 0.0, 0.0),      0.08),
-        ("Body",   "Root", (0.0, 0.0, 0.46),     0.14),
-        ("Wing_L", "Body", (-0.04, 0.0, 0.48),   0.18),
-        ("Wing_R", "Body", (0.04, 0.0, 0.48),    0.18),
-        ("Ant_L",  "Body", (-0.024, -0.15, 0.54), 0.10),
-        ("Ant_R",  "Body", (0.024, -0.15, 0.54),  0.10),
+        ("Root",   None,   (0.0, 0.0, 0.0),       0.08),
+        ("Body",   "Root", (0.0, 0.0, 0.38),      0.14),
+        ("Wing_L", "Body", (-0.048, 0.0, 0.38),   0.18),
+        ("Wing_R", "Body", (0.048, 0.0, 0.38),    0.18),
+        ("Ant_L",  "Body", (-0.024, -0.17, 0.44), 0.10),
+        ("Ant_R",  "Body", (0.024, -0.17, 0.44),  0.10),
     ]
 
     def weights(name, co):
@@ -1225,64 +1225,64 @@ def rig_blue_butterfly():
 
     def anims(arm):
         def idle(pose, end):
-            # Graceful gentle butterfly wing breathing!
+            # Graceful symmetric butterfly wing breathing (V-open 12deg <-> 42deg)!
             for f, w_up, dz in [
-                (1,  -22,  0.00),
-                (16,  30,  0.04),
-                (31, -22,  0.00),
-                (46,  30,  0.04),
-                (61, -22,  0.00),
+                (1,   10,  0.00),
+                (16,  42,  0.03),
+                (31,  10,  0.00),
+                (46,  42,  0.03),
+                (61,  10,  0.00),
             ]:
-                pose("Body", f, loc=(0, 0, dz), rot_deg=(4 * math.sin(f * 0.1), 0, 0))
+                pose("Body", f, loc=(0, 0, dz), rot_deg=(6, 0, 0))
                 # Wing_L at -X: -rz lifts UP, +rz beats DOWN. Wing_R at +X: +rz lifts UP, -rz beats DOWN.
                 pose("Wing_L", f, rot_deg=(0, 0, -w_up))
                 pose("Wing_R", f, rot_deg=(0, 0, w_up))
-                pose("Ant_L", f, rot_deg=(w_up * 0.3, 0, 0))
-                pose("Ant_R", f, rot_deg=(w_up * 0.3, 0, 0))
+                pose("Ant_L", f, rot_deg=(w_up * 0.25, 0, 0))
+                pose("Ant_R", f, rot_deg=(w_up * 0.25, 0, 0))
         add_nla_action(arm, "Idle", 61, idle)
 
         def walk(pose, end):
-            # Silky full-amplitude butterfly flight flap!
+            # Silky full-amplitude symmetric butterfly flight flap!
             for f, w_up, dz, bp in [
-                (1,   46,  0.00,  8),
-                (8,  -36,  0.06, -4),
-                (16,  46,  0.00,  8),
-                (23, -36,  0.06, -4),
-                (31,  46,  0.00,  8),
+                (1,   54,  0.00,  10),
+                (8,  -22,  0.055,  2),
+                (16,  54,  0.00,  10),
+                (23, -22,  0.055,  2),
+                (31,  54,  0.00,  10),
             ]:
                 pose("Body", f, loc=(0, 0, dz), rot_deg=(bp, 0, 0))
                 pose("Wing_L", f, rot_deg=(0, 0, -w_up))
                 pose("Wing_R", f, rot_deg=(0, 0, w_up))
-                pose("Ant_L", f, rot_deg=(w_up * 0.2, 0, 0))
-                pose("Ant_R", f, rot_deg=(w_up * 0.2, 0, 0))
+                pose("Ant_L", f, rot_deg=(w_up * 0.18, 0, 0))
+                pose("Ant_R", f, rot_deg=(w_up * 0.18, 0, 0))
         add_nla_action(arm, "Walk", 31, walk)
 
         def interact(pose, end):
             # Rapid delicate hovering nectar-sipping flutter!
             for f in range(1, 50, 4):
-                w_up = 34 if ((f // 4) % 2 == 0) else -14
-                dip = -0.05 * math.sin((f - 1) / 48.0 * math.pi)
-                pose("Body", f, loc=(0, 0, dip), rot_deg=(14 if dip < -0.02 else 4, 0, 0))
+                w_up = 44 if ((f // 4) % 2 == 0) else 4
+                dip = -0.04 * math.sin((f - 1) / 48.0 * math.pi)
+                pose("Body", f, loc=(0, 0, dip), rot_deg=(14 if dip < -0.02 else 6, 0, 0))
                 pose("Wing_L", f, rot_deg=(0, 0, -w_up))
                 pose("Wing_R", f, rot_deg=(0, 0, w_up))
         add_nla_action(arm, "Interact", 49, interact)
 
         def happy(pose, end):
             for f, w_up, dz in [
-                (1,   54, 0.00),
-                (7,  -40, 0.09),
-                (13,  54, 0.03),
-                (19, -40, 0.11),
-                (25,  54, 0.03),
-                (31, -40, 0.09),
-                (37,  54, 0.00),
+                (1,   58, 0.00),
+                (7,  -26, 0.08),
+                (13,  58, 0.02),
+                (19, -26, 0.10),
+                (25,  58, 0.02),
+                (31, -26, 0.08),
+                (37,  58, 0.00),
             ]:
-                pose("Body", f, loc=(0, 0, dz), rot_deg=(-8, 0, 0))
+                pose("Body", f, loc=(0, 0, dz), rot_deg=(-4, 0, 0))
                 pose("Wing_L", f, rot_deg=(0, 0, -w_up))
                 pose("Wing_R", f, rot_deg=(0, 0, w_up))
         add_nla_action(arm, "Happy", 37, happy)
 
-    return run_rig_pipeline(b7.build_blue_butterfly, ("BaseMoss", "FlwCore", "FlwPet_"), bones, weights, anims, fallback_bone="Body")
+    return run_rig_pipeline(b7.build_blue_butterfly, None, bones, weights, anims, fallback_bone="Body")
 
 
 # ===========================================================================
@@ -1302,7 +1302,7 @@ def rig_hedgehog():
     ]
 
     def weights(name, co):
-        if name.startswith(("Head", "Snout", "Nose", "Ear_", "Eye_", "Blush_")):
+        if name.startswith(("Head", "Snout", "Nose", "Ear_", "Eye_", "Emissive_EyeShine_", "Blush_")):
             return "Head"
         if name == "PawF_-1":
             return "Paw_FL"

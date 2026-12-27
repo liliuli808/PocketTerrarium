@@ -144,10 +144,16 @@ func _build_ui() -> void:
 
 	var frame := PanelContainer.new()
 	frame.name = "ShelfHomeFrame"
-	frame.custom_minimum_size = Vector2(676.0, 1080.0)
+	frame.custom_minimum_size = UITheme.clamp_modal_size(get_viewport(), Vector2(676.0, 1020.0))
 	frame.mouse_filter = Control.MOUSE_FILTER_STOP
 	frame.add_theme_stylebox_override("panel", UITheme.v2_modal_panel(34))
 	center.add_child(frame)
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		vp.size_changed.connect(func() -> void:
+			if is_instance_valid(frame):
+				frame.custom_minimum_size = UITheme.clamp_modal_size(get_viewport(), Vector2(676.0, 1020.0))
+		)
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 20)

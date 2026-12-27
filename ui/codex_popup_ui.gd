@@ -287,10 +287,16 @@ func _build_modal_popup() -> void:
 
 	var card := PanelContainer.new()
 	card.name = "CodexCard"
-	card.custom_minimum_size = Vector2(672.0, 880.0)
+	card.custom_minimum_size = UITheme.clamp_modal_size(get_viewport(), Vector2(672.0, 880.0))
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.add_theme_stylebox_override("panel", UITheme.v2_modal_panel(34))
 	center.add_child(card)
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		vp.size_changed.connect(func() -> void:
+			if is_instance_valid(card):
+				card.custom_minimum_size = UITheme.clamp_modal_size(get_viewport(), Vector2(672.0, 880.0))
+		)
 
 	# 顶部纸胶带小装饰
 	var tape_center := CenterContainer.new()

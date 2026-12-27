@@ -34,6 +34,19 @@ func _ready() -> void:
 	_build_ui()
 	_build_name_bubble()
 	set_active_tool(ToolController.ToolType.NONE)
+	_apply_safe_layout()
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_apply_safe_layout):
+		vp.size_changed.connect(_apply_safe_layout)
+
+
+func _apply_safe_layout() -> void:
+	if _rail == null:
+		return
+	var insets: Dictionary = UITheme.get_safe_insets(get_viewport())
+	var s_left: float = float(insets["left"])
+	_rail.offset_left = 8.0 + s_left
+	_rail.offset_right = 60.0 + s_left
 
 
 func set_active_tool(tool_type: int) -> void:
@@ -124,14 +137,17 @@ func spawn_flying_dew(start_screen_pos: Vector2, target_screen_pos: Vector2, amo
 func _build_ui() -> void:
 	_rail = PanelContainer.new()
 	_rail.name = "LeftToolRail"
-	_rail.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	_rail.offset_left = 12.0
-	_rail.offset_right = 68.0
-	_rail.offset_top = -118.0
-	_rail.offset_bottom = 118.0
+	_rail.anchor_left = 0.0
+	_rail.anchor_right = 0.0
+	_rail.anchor_top = 0.45
+	_rail.anchor_bottom = 0.45
+	_rail.offset_left = 8.0
+	_rail.offset_right = 60.0
+	_rail.offset_top = -108.0
+	_rail.offset_bottom = 108.0
 	_rail.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_rail.mouse_filter = Control.MOUSE_FILTER_STOP
-	_rail.add_theme_stylebox_override("panel", UITheme.v3_panel(28, false, 12))
+	_rail.add_theme_stylebox_override("panel", UITheme.v3_panel(26, false, 12))
 	add_child(_rail)
 
 	var pad := MarginContainer.new()
@@ -153,7 +169,7 @@ func _build_ui() -> void:
 		var t_type: int = int(spec["type"])
 		var btn := Button.new()
 		btn.name = str(spec["name"])
-		btn.custom_minimum_size = Vector2(48.0, 50.0)
+		btn.custom_minimum_size = Vector2(44.0, 46.0)
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.text = ""
 		btn.tooltip_text = str(spec["label"])

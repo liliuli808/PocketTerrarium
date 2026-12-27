@@ -452,26 +452,32 @@ func _update_visual_emissive(visual_root: Node3D, night_factor: float) -> void:
 			day_energy = 0.14
 			night_energy = 1.85
 		"glow_mushroom":
-			day_energy = 0.36
+			day_energy = 0.16
 			night_energy = 1.45
 		"firefly":
-			day_energy = 0.75
+			day_energy = 0.55
 			night_energy = 2.05
 		"star_rose":
-			day_energy = 0.36
-			night_energy = 1.55
+			day_energy = 0.14
+			night_energy = 1.45
+		"lily_bell":
+			day_energy = 0.14
+			night_energy = 1.40
+		"aurora_deer", "blue_butterfly":
+			day_energy = 0.16
+			night_energy = 1.25
 		"spirit_treehouse":
 			day_energy = 0.22
 			night_energy = 1.72
 		"underground_spring":
-			day_energy = 0.22
-			night_energy = 0.62
-		"glow_crystal":
 			day_energy = 0.14
-			night_energy = 0.56
+			night_energy = 0.72
+		"glow_crystal":
+			day_energy = 0.10
+			night_energy = 0.62
 		"root_burrow", "mole", "mini_balloon", "sky_island", "star_owl":
-			day_energy = 0.32
-			night_energy = 1.55
+			day_energy = 0.18
+			night_energy = 1.45
 
 	var target_energy: float = lerpf(day_energy, night_energy, night_factor)
 	var restrict_to_marked: bool = _subtree_has_emissive_part(visual_root)

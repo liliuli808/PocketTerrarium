@@ -6,6 +6,7 @@ extends Node3D
 ## - 支持渐进扩圈平滑放大（19 -> 37 -> 61 格）、纵向三层拔高适配（地下/云端）与封瓶软木塞动画
 
 const GLASS_SHADER_PATH: String = "res://assets/materials/glass_fresnel.gdshader"
+const TABLETOP_SHADER_PATH: String = "res://assets/materials/studio_tabletop.gdshader"
 const GLASS_SEAT_Y: float = -0.40
 
 @export var radial_segments: int = 32
@@ -14,8 +15,10 @@ const GLASS_SEAT_Y: float = -0.40
 var _glass_material: ShaderMaterial = null
 var _glass_mesh_instance: MeshInstance3D = null
 var _base_group: Node3D = null
+var _tabletop_pivot: Node3D = null
 var _tabletop_node: MeshInstance3D = null
 var _tabletop_mat: StandardMaterial3D = null
+var _tabletop_shader_mat: ShaderMaterial = null
 var _sky_clouds_group: Node3D = null
 var _sky_clouds_mm: MultiMeshInstance3D = null
 var _sky_cloud_mat: StandardMaterial3D = null
@@ -63,14 +66,28 @@ func _process(delta: float) -> void:
 			var pulse: float = 0.65 + 0.35 * sin(t * 2.1)
 			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * pulse), pos))
 
+	# 让广角原木桌面与远景白云柔和跟随相机水平朝向（桌面木纹在世界空间采样，360° 旋转零穿帮且永不断层）
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		var cam: Camera3D = vp.get_camera_3d()
+		if cam != null:
+			var cam_xz := Vector2(cam.global_position.x, cam.global_position.z)
+			if cam_xz.length_squared() > 0.01:
+				var cam_yaw: float = atan2(cam_xz.x, cam_xz.y)
+				if _tabletop_pivot != null:
+					_tabletop_pivot.rotation.y = cam_yaw
+				if _sky_clouds_group != null:
+					_sky_clouds_group.rotation.y = cam_yaw
+
 	if _sky_clouds_mm != null and _sky_clouds_mm.multimesh != null and _sky_clouds_group != null and _sky_clouds_group.visible:
 		var cmm: MultiMesh = _sky_clouds_mm.multimesh
 		var idx: int = 0
+		var y_lift: float = (_expansion_scale_xz - 1.0) * 3.2
 		for cl: Dictionary in _sky_clouds:
 			var bp: Vector3 = cl["base_pos"] as Vector3
 			var sc: float = float(cl["scale"])
 			var ph: float = float(cl["phase"])
-			var drift := Vector3(sin(_dust_time * 0.22 + ph) * 0.55, sin(_dust_time * 0.35 + ph) * 0.18, 0.0)
+			var drift := Vector3(sin(_dust_time * 0.22 + ph) * 0.55, sin(_dust_time * 0.35 + ph) * 0.18 + y_lift, 0.0)
 			var center: Vector3 = bp + drift
 			for p_off: Array in cl["puffs"] as Array:
 				var lo: Vector3 = (p_off[0] as Vector3) * sc
@@ -105,6 +122,8 @@ func set_environment_atmosphere(cloud_tint: Color, cloud_alpha: float, _cloud_em
 		_sky_cloud_mat.albedo_color = Color(cloud_tint.r, cloud_tint.g, cloud_tint.b, 1.0)
 	if _tabletop_mat != null:
 		_tabletop_mat.albedo_color = table_tint
+	if _tabletop_shader_mat != null:
+		_tabletop_shader_mat.set_shader_parameter("table_tint", table_tint)
 
 
 ## 扩圈时平滑放大瓶身与木底座（保持瓶底玻璃唇精确嵌合木座卡槽，绝不穿模）
@@ -332,12 +351,17 @@ func _apply_jar_dimensions(animate: bool) -> void:
 	if _scale_tween != null and _scale_tween.is_valid():
 		_scale_tween.kill()
 
+	var table_target_y: float = seat_y - GLASS_SEAT_Y - 1.50
+	var table_target_z: float = 38.0 - 7.6 * sxz
+
 	if not animate:
 		if _base_group != null:
 			_base_group.position = base_target_pos
 			_base_group.scale = base_target_scale
+		if _tabletop_pivot != null:
+			_tabletop_pivot.position.y = table_target_y
 		if _tabletop_node != null:
-			_tabletop_node.position.y = seat_y - GLASS_SEAT_Y - 1.46
+			_tabletop_node.position.z = table_target_z
 		if _glass_mesh_instance != null:
 			_glass_mesh_instance.position = glass_target_pos
 			_glass_mesh_instance.scale = glass_target_scale
@@ -351,8 +375,10 @@ func _apply_jar_dimensions(animate: bool) -> void:
 	if _base_group != null:
 		_scale_tween.tween_property(_base_group, "position", base_target_pos, 0.58)
 		_scale_tween.tween_property(_base_group, "scale", base_target_scale, 0.58)
+	if _tabletop_pivot != null:
+		_scale_tween.tween_property(_tabletop_pivot, "position:y", table_target_y, 0.58)
 	if _tabletop_node != null:
-		_scale_tween.tween_property(_tabletop_node, "position:y", seat_y - GLASS_SEAT_Y - 1.46, 0.58)
+		_scale_tween.tween_property(_tabletop_node, "position:z", table_target_z, 0.58)
 	if _glass_mesh_instance != null:
 		_scale_tween.tween_property(_glass_mesh_instance, "position", glass_target_pos, 0.58)
 		_scale_tween.tween_property(_glass_mesh_instance, "scale", glass_target_scale, 0.58)
@@ -431,26 +457,41 @@ func _build_wooden_base() -> void:
 	_base_group.add_child(drop_shadow)
 
 
-## 阳光窗台暖原木桌面（采用轻量化平面 UV 木纹，免去占屏 20% 的三平面 3 次采样与法线开销，帧率更丝滑）
+## 阳光窗台广角暖原木桌面（世界坐标木纹 Shader + 跟随视角方向，彻底适配 20:9/21:9 全面屏与 61 格大瓶零断层）
 func _build_studio_tabletop() -> void:
-	var table_mat := _make_mat(Color("#E3C19F"), 0.56)
-	table_mat.albedo_texture = ClayMaterialUtils.get_wood_albedo_texture()
-	table_mat.uv1_scale = Vector3(2.4, 1.4, 1.0)
-	_tabletop_mat = table_mat
+	_tabletop_pivot = Node3D.new()
+	_tabletop_pivot.name = "WarmWoodTabletopPivot"
+	_tabletop_pivot.position = Vector3(0.0, -1.50, 0.0)
+	add_child(_tabletop_pivot)
+
+	var mat_override: Material = null
+	var sh_res: Resource = load(TABLETOP_SHADER_PATH)
+	if sh_res is Shader:
+		_tabletop_shader_mat = ShaderMaterial.new()
+		_tabletop_shader_mat.shader = sh_res as Shader
+		_tabletop_shader_mat.set_shader_parameter("wood_albedo", ClayMaterialUtils.get_wood_albedo_texture())
+		_tabletop_shader_mat.set_shader_parameter("table_tint", Color("#E3C19F"))
+		mat_override = _tabletop_shader_mat
+	else:
+		var table_mat := _make_mat(Color("#E3C19F"), 0.68)
+		table_mat.albedo_texture = ClayMaterialUtils.get_wood_albedo_texture()
+		table_mat.uv1_scale = Vector3(6.0, 5.0, 1.0)
+		_tabletop_mat = table_mat
+		mat_override = table_mat
 
 	var slab := BoxMesh.new()
-	slab.size = Vector3(36.0, 0.36, 9.6)
+	slab.size = Vector3(140.0, 0.44, 76.0)
 
 	_tabletop_node = MeshInstance3D.new()
 	_tabletop_node.name = "WarmWoodTabletop"
 	_tabletop_node.mesh = slab
-	_tabletop_node.position = Vector3(0.0, -1.46, 1.35)
-	_tabletop_node.material_override = table_mat
+	_tabletop_node.position = Vector3(0.0, 0.0, 30.4)
+	_tabletop_node.material_override = mat_override
 	_tabletop_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_tabletop_node)
+	_tabletop_pivot.add_child(_tabletop_node)
 
 
-## 远景柔和蓬松 3D 云朵（全部 20 团云朵合并为 1 个 GPU Instanced MultiMesh = 1 Draw Call！）
+## 远景柔和蓬松 3D 云朵（悬浮于玻璃瓶口上方天际，跟随视角朝向避免转瓶时云朵挡在镜头前）
 func _build_sky_clouds() -> void:
 	_sky_clouds_group = Node3D.new()
 	_sky_clouds_group.name = "BackdropFluffyClouds"
@@ -468,10 +509,10 @@ func _build_sky_clouds() -> void:
 	puff_mesh.rings = 6
 
 	var cloud_spots: Array[Dictionary] = [
-		{"pos": Vector3(-7.6, 8.6, -18.5), "scale": 1.15, "phase": 0.4},
-		{"pos": Vector3(7.8, 7.6, -19.5), "scale": 1.08, "phase": 2.1},
-		{"pos": Vector3(-8.4, 3.2, -22.0), "scale": 0.88, "phase": 3.7},
-		{"pos": Vector3(8.8, 2.2, -21.5), "scale": 0.82, "phase": 5.0},
+		{"pos": Vector3(-8.8, 12.6, -24.0), "scale": 1.25, "phase": 0.4},
+		{"pos": Vector3(9.4, 11.4, -25.5), "scale": 1.18, "phase": 2.1},
+		{"pos": Vector3(-11.2, 8.8, -28.0), "scale": 0.96, "phase": 3.7},
+		{"pos": Vector3(11.0, 8.2, -27.5), "scale": 0.90, "phase": 5.0},
 	]
 	var puff_layout: Array = [
 		[Vector3(0.0, 0.30, 0.0), Vector3(1.18, 0.78, 0.65)],

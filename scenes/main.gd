@@ -504,7 +504,7 @@ func _on_care_tool_changed(tool_type: int) -> void:
 			_set_status("【小铲子】点物件先清空、点空山坡降一层海拔")
 		ToolController.ToolType.NONE:
 			if bottom_dock_ui.get_active_mode() == BottomDockUI.ToolMode.INTERACT:
-				_set_status("【把玩观赏】单指旋转 / 双指缩放 / 右键平移")
+				_set_status("【把玩观赏】单指旋转 · 双指缩放与平移" if UITheme.is_mobile_touch() else "【把玩观赏】单指旋转 / 双指缩放 / 右键平移")
 
 
 func _on_dew_drop_visual_requested(world_pos: Vector3, amount: int) -> void:
@@ -1212,7 +1212,7 @@ func _on_tool_changed(mode: int, item_id: String) -> void:
 			grid_manager.set_placement_grid_visible(false, 0.20)
 			raycast_selector.fade_out_highlight(0.20)
 			if tool_controller.get_active_tool() == ToolController.ToolType.NONE:
-				_set_status("【把玩观赏】轻点物件互动，拖动旋转 / 滚轮缩放 / 右键平移")
+				_set_status("【把玩观赏】轻点物件互动，单指旋转 · 双指缩放与平移" if UITheme.is_mobile_touch() else "【把玩观赏】轻点物件互动，拖动旋转 / 滚轮缩放 / 右键平移")
 
 
 func _on_tile_selected_3d(key: Vector3i) -> void:

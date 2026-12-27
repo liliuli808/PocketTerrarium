@@ -754,3 +754,70 @@ static func v3_label(text: String, size: int = 14, col: Color = V3_INK, bold: bo
 	lbl.add_theme_font_size_override("font_size", size)
 	lbl.add_theme_color_override("font_color", col)
 	return lbl
+
+
+# ============================================================
+# 移动端全面屏 / 异形屏安全区与触摸平台适配工具
+# ============================================================
+
+static func is_mobile_touch() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
+
+
+## 计算 Android/iOS 刘海、挖孔状态栏与底部手势条映射到 CanvasLayer 逻辑坐标的安全边距
+static func get_safe_insets(viewport: Viewport) -> Dictionary:
+	var top_in: float = 0.0
+	var bottom_in: float = 0.0
+	var left_in: float = 0.0
+	var right_in: float = 0.0
+
+	var vp_size: Vector2 = Vector2(720.0, 1280.0)
+	if viewport != null:
+		vp_size = viewport.get_visible_rect().size
+		if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+			vp_size = Vector2(720.0, 1280.0)
+
+	if DisplayServer.get_name() != "headless":
+		var win_sz: Vector2i = DisplayServer.window_get_size()
+		var safe: Rect2i = DisplayServer.get_display_safe_area()
+		if win_sz.x > 0 and win_sz.y > 0 and safe.size.x > 0 and safe.size.y > 0:
+			var sx: float = vp_size.x / float(win_sz.x)
+			var sy: float = vp_size.y / float(win_sz.y)
+			left_in = maxf(0.0, float(safe.position.x) * sx)
+			top_in = maxf(0.0, float(safe.position.y) * sy)
+			right_in = maxf(0.0, float(win_sz.x - (safe.position.x + safe.size.x)) * sx)
+			bottom_in = maxf(0.0, float(win_sz.y - (safe.position.y + safe.size.y)) * sy)
+
+	var aspect: float = vp_size.x / maxf(1.0, vp_size.y)
+	# 真机移动端或 19.5:9 / 20:9 / 21:9 全面屏保底留出顶部状态栏/挖孔与底部圆角手势条呼吸空间
+	if is_mobile_touch():
+		top_in = maxf(top_in, 34.0)
+		bottom_in = maxf(bottom_in, 22.0)
+	elif aspect < 0.52:
+		top_in = maxf(top_in, 28.0)
+		bottom_in = maxf(bottom_in, 16.0)
+
+	# 防止异常设备返回极端值挤垮布局
+	top_in = clampf(top_in, 0.0, 96.0)
+	bottom_in = clampf(bottom_in, 0.0, 72.0)
+	left_in = clampf(left_in, 0.0, 48.0)
+	right_in = clampf(right_in, 0.0, 48.0)
+
+	return {
+		"top": top_in,
+		"bottom": bottom_in,
+		"left": left_in,
+		"right": right_in,
+	}
+
+
+## 按当前屏幕安全区收敛弹窗卡片最大尺寸，避免在窄屏/异形屏溢出
+static func clamp_modal_size(viewport: Viewport, ideal: Vector2) -> Vector2:
+	var vp_size: Vector2 = viewport.get_visible_rect().size if viewport != null else Vector2(720.0, 1280.0)
+	var insets: Dictionary = get_safe_insets(viewport)
+	var max_w: float = maxf(320.0, vp_size.x - float(insets["left"]) - float(insets["right"]) - 28.0)
+	var max_h: float = maxf(360.0, vp_size.y - float(insets["top"]) - float(insets["bottom"]) - 40.0)
+	return Vector2(
+		minf(ideal.x, max_w) if ideal.x > 0.0 else 0.0,
+		minf(ideal.y, max_h) if ideal.y > 0.0 else 0.0
+	)
