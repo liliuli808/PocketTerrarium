@@ -869,4 +869,33 @@ func _run_all_tests() -> void:
 	_assert(hg_m != null and str(hg_m.get_active_prop_interaction().get("act", "")) == "greet_friend",
 		"Adjacent hedgehog receives greeting and bows back in greet_friend state")
 
+	# 9.8 全部 12 种小动物真实 Skeleton3D 骨架与四态骨骼动画（Idle/Walk/Interact/Happy）验收
+	var all_rigged_ok: bool = true
+	var rigged_missing: Array[String] = []
+	for aid: String in ["cat", "capybara", "frog", "mole", "star_owl", "snail", "ladybug", "sparrow", "squirrel", "blue_butterfly", "hedgehog", "aurora_deer"]:
+		var item_d: Dictionary = item_db.get_item(aid)
+		var v_rig: Node3D = ItemVisualFactory.create_item_visual(item_d)
+		main.add_child(v_rig)
+		var m_rig: ItemAmbientMotion = v_rig.get_node_or_null("AmbientMotion") as ItemAmbientMotion
+		var skel_ok: bool = _has_skeleton3d(v_rig) and m_rig != null and m_rig.has_skeletal_rig()
+		if not skel_ok:
+			all_rigged_ok = false
+			rigged_missing.append(aid)
+		v_rig.queue_free()
+	_assert(all_rigged_ok, "All 12 animals have real Skeleton3D armature & AnimationPlayer rigs (missing=%s)" % str(rigged_missing))
+	# 验证状态切换自动切换对应骨骼动画剪辑
+	sq_m.trigger_excited(false)
+	sq_m._process(0.05)
+	_assert(sq_m.get_active_skeletal_clip() == "Happy",
+		"Skeletal rig switches smoothly to 'Happy' clip on EXCITED (got %s)" % sq_m.get_active_skeletal_clip())
+
 	_finish()
+
+
+func _has_skeleton3d(node: Node) -> bool:
+	if node is Skeleton3D:
+		return (node as Skeleton3D).get_bone_count() >= 5
+	for ch: Node in node.get_children():
+		if _has_skeleton3d(ch):
+			return true
+	return false

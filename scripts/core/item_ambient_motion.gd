@@ -108,6 +108,12 @@ var _flight_angle: float = 0.0
 var _flight_radius: float = 0.75
 var _flight_base_y: float = 0.55
 
+# 骨骼动画播放器（12 种立体小动物的真实 Armature Skeleton3D：Idle / Walk / Interact / Happy）
+var _skel_anim_player: AnimationPlayer = null
+var _has_skel_rig: bool = false
+var _active_skel_clip: String = ""
+var _skel_clips: Dictionary = {}
+
 # 附近物件互动数据（APPROACH_PROP -> INTERACT_PROP）
 var _prop_key: Vector3i = Vector3i(-999, 0, 0)
 var _prop_item_id: String = ""
@@ -139,6 +145,96 @@ func setup(target: Node3D, kind: String, mover: Node3D = null, shadow: Node3D = 
 	_state_duration = _rng.randf_range(0.45, 1.85)
 	if motion_kind == "campfire" and _target != null:
 		_collect_flames(_target)
+	elif ANIMAL_KINDS.has(motion_kind) and _target != null:
+		_init_skeletal_rig()
+
+
+func has_skeletal_rig() -> bool:
+	return _has_skel_rig
+
+
+func get_active_skeletal_clip() -> String:
+	return _active_skel_clip
+
+
+func _init_skeletal_rig() -> void:
+	_skel_anim_player = _find_animation_player(_target)
+	_has_skel_rig = false
+	_active_skel_clip = ""
+	_skel_clips.clear()
+	if _skel_anim_player == null:
+		return
+	var names: PackedStringArray = _skel_anim_player.get_animation_list()
+	for clip: String in ["Idle", "Walk", "Interact", "Happy"]:
+		if names.has(clip):
+			var anim: Animation = _skel_anim_player.get_animation(clip)
+			if anim != null:
+				anim.loop_mode = Animation.LOOP_LINEAR
+				_skel_clips[clip] = true
+	if _skel_clips.has("Idle"):
+		_has_skel_rig = true
+		_play_skeletal_clip("Idle", 0.0, 1.0)
+		var idle_anim: Animation = _skel_anim_player.get_animation("Idle")
+		if idle_anim != null and idle_anim.length > 0.05:
+			_skel_anim_player.seek(_rng.randf() * idle_anim.length, true)
+
+
+func _play_skeletal_clip(clip_name: String, blend_sec: float = 0.20, speed: float = 1.0) -> void:
+	if not _has_skel_rig or _skel_anim_player == null or not is_instance_valid(_skel_anim_player):
+		return
+	if not _skel_clips.has(clip_name):
+		clip_name = "Idle"
+	if _active_skel_clip != clip_name:
+		_active_skel_clip = clip_name
+		_skel_anim_player.play(clip_name, blend_sec)
+	_skel_anim_player.speed_scale = speed
+
+
+func _sync_skeletal_clip() -> void:
+	if not _has_skel_rig:
+		return
+	if _state == AnimalState.EXCITED:
+		_play_skeletal_clip("Happy", 0.12, 1.22 if _excited_big else 1.05)
+		return
+	if motion_kind == "animal_butterfly":
+		if _state == AnimalState.INTERACT_PROP:
+			_play_skeletal_clip("Interact", 0.16, 1.15)
+		elif _state == AnimalState.SPECIAL_ACT:
+			_play_skeletal_clip("Idle", 0.25, 1.0)
+		else:
+			_play_skeletal_clip("Walk", 0.18, 1.18)
+		return
+	if motion_kind == "animal_owl":
+		if _state == AnimalState.SPECIAL_ACT or _state == AnimalState.APPROACH_PROP:
+			_play_skeletal_clip("Walk", 0.16, 1.15)
+		elif _state == AnimalState.INTERACT_PROP:
+			_play_skeletal_clip("Interact", 0.20, 1.0)
+		else:
+			_play_skeletal_clip("Idle", 0.25, 1.0)
+		return
+	if motion_kind == "animal_mole":
+		if _state == AnimalState.SPECIAL_ACT or _state == AnimalState.INTERACT_PROP:
+			_play_skeletal_clip("Interact", 0.18, 1.0)
+		elif _state == AnimalState.APPROACH_PROP:
+			_play_skeletal_clip("Walk", 0.15, 1.1)
+		else:
+			_play_skeletal_clip("Idle", 0.24, 1.0)
+		return
+
+	match _state:
+		AnimalState.MOVE_TO_TARGET, AnimalState.APPROACH_PROP:
+			var spd: float = 1.05
+			if motion_kind in ["animal_frog", "animal_sparrow", "animal_squirrel"]:
+				spd = 1.18
+			elif motion_kind == "animal_snail":
+				spd = 0.88
+			elif motion_kind == "animal_ladybug":
+				spd = 1.25
+			_play_skeletal_clip("Walk", 0.16, spd)
+		AnimalState.SPECIAL_ACT, AnimalState.INTERACT_PROP:
+			_play_skeletal_clip("Interact", 0.20, 1.0)
+		_:
+			_play_skeletal_clip("Idle", 0.25, 1.0)
 
 
 ## 绑定到生态瓶网格坐标，开启邻格地形漫游与实时坐标同步
@@ -440,6 +536,7 @@ func _process_animal(delta: float, t: float) -> void:
 	_state_time += delta
 	if _prop_vfx_cooldown > 0.0:
 		_prop_vfx_cooldown = maxf(0.0, _prop_vfx_cooldown - delta)
+	_sync_skeletal_clip()
 
 	# 1. 专属开心互动状态（点击 / 喂食）
 	if _state == AnimalState.EXCITED:
@@ -503,6 +600,16 @@ func _enter_idle_look() -> void:
 
 
 func _tick_ground_idle(delta: float, t: float) -> void:
+	if _has_skel_rig:
+		_target.scale = _target.scale.lerp(Vector3.ONE, clampf(delta * 10.0, 0.0, 1.0))
+		_target.position = _target.position.lerp(_base_pos, clampf(delta * 10.0, 0.0, 1.0))
+		_target.rotation = _target.rotation.lerp(Vector3.ZERO, clampf(delta * 8.0, 0.0, 1.0))
+		if _mover != null and is_instance_valid(_mover) and _mover != _target:
+			_facing_yaw = lerp_angle(_facing_yaw, _target_yaw, clampf(delta * 4.5, 0.0, 1.0))
+			_mover.rotation.y = _facing_yaw
+		_update_shadow_for_height(0.0)
+		return
+
 	var breath_amp: float = 0.065
 	var breath_freq: float = 2.8
 	var tilt_amp: float = 0.08
@@ -571,6 +678,9 @@ func _start_ground_move() -> void:
 	if _mover == null or not is_instance_valid(_mover):
 		_enter_idle_look()
 		return
+	if motion_kind == "animal_capybara":
+		_start_ground_special()
+		return
 	var dest: Dictionary = _pick_roam_destination()
 	_move_from_local = _mover.position
 	_move_to_local = dest["local_pos"] as Vector3
@@ -633,6 +743,37 @@ func _tick_ground_move(delta: float, _t: float) -> void:
 		_mover.rotation.y = _facing_yaw
 
 	var hop_y: float = 0.0
+
+	if _has_skel_rig:
+		if motion_kind == "animal_frog":
+			if p < 0.22:
+				_mover.position = _move_from_local
+				hop_y = 0.0
+			elif p < 0.90:
+				var jp_r: float = (p - 0.22) / 0.68
+				var sub_r: float = fmod(jp_r * float(_move_hops), 1.0)
+				_mover.position = _move_from_local.lerp(_move_to_local, jp_r)
+				hop_y = sin(sub_r * PI) * _move_arc_height * 0.78
+			else:
+				_mover.position = _move_to_local
+				hop_y = 0.0
+		elif motion_kind == "animal_snail":
+			var cycles_r: float = float(_move_hops)
+			var eased_r: float = clampf(p + sin(p * cycles_r * TAU) / (cycles_r * TAU * 1.8), 0.0, 1.0)
+			_mover.position = _move_from_local.lerp(_move_to_local, eased_r)
+			hop_y = 0.0
+		elif motion_kind in ["animal_sparrow", "animal_squirrel", "animal_deer"]:
+			_mover.position = _move_from_local.lerp(_move_to_local, p)
+			var sub_r2: float = fmod(p * float(_move_hops), 1.0)
+			hop_y = sin(sub_r2 * PI) * (_move_arc_height * 0.65)
+		else:
+			_mover.position = _move_from_local.lerp(_move_to_local, p)
+			hop_y = 0.0
+		_target.position = _base_pos + Vector3(0.0, hop_y, 0.0)
+		_target.scale = Vector3.ONE
+		_target.rotation = Vector3.ZERO
+		_update_shadow_for_height(hop_y)
+		return
 
 	match motion_kind:
 		"animal_frog":
@@ -783,6 +924,22 @@ func _tick_ground_special(_delta: float, _t: float) -> void:
 	var p: float = clampf(_state_time / maxf(0.1, _state_duration), 0.0, 1.0)
 	var hop_y: float = 0.0
 
+	if _has_skel_rig:
+		if motion_kind == "animal_ladybug" and p >= 0.25 and p < 0.85:
+			var fp_r: float = (p - 0.25) / 0.60
+			hop_y = sin(fp_r * PI) * 0.34
+			if _mover != null and is_instance_valid(_mover) and _mover != _target:
+				_mover.position = _move_from_local + Vector3(sin(fp_r * TAU) * 0.22, 0.0, (1.0 - cos(fp_r * TAU)) * 0.22)
+				_mover.rotation.y = _excited_base_yaw + fp_r * TAU
+		elif motion_kind == "animal_ladybug" and p >= 0.85:
+			if _mover != null and is_instance_valid(_mover) and _mover != _target:
+				_mover.position = _move_from_local
+		_target.position = _base_pos + Vector3(0.0, hop_y, 0.0)
+		_target.scale = Vector3.ONE
+		_target.rotation = Vector3.ZERO
+		_update_shadow_for_height(hop_y)
+		return
+
 	match motion_kind:
 		"animal_cat":
 			if _special_variant == 0:
@@ -895,10 +1052,15 @@ func _tick_butterfly(delta: float, t: float) -> void:
 		# 短暂歇息（轻缓扑翼呼吸）
 		var rest_y: float = 0.06 + sin(t * 3.0) * 0.025
 		_target.position = _target.position.lerp(_base_pos + Vector3(0.0, rest_y, 0.0), clampf(delta * 5.0, 0.0, 1.0))
-		var flap: float = 1.0 + 0.12 * sin(t * 4.5)
-		_target.scale = Vector3(flap, 1.0, 1.0)
-		_target.rotation.x = lerpf(_target.rotation.x, -0.08, clampf(delta * 5.0, 0.0, 1.0))
-		_target.rotation.z = lerpf(_target.rotation.z, 0.0, clampf(delta * 5.0, 0.0, 1.0))
+		if _has_skel_rig:
+			_target.scale = Vector3.ONE
+			_target.rotation.x = lerpf(_target.rotation.x, 0.0, clampf(delta * 6.0, 0.0, 1.0))
+			_target.rotation.z = lerpf(_target.rotation.z, 0.0, clampf(delta * 6.0, 0.0, 1.0))
+		else:
+			var flap: float = 1.0 + 0.12 * sin(t * 4.5)
+			_target.scale = Vector3(flap, 1.0, 1.0)
+			_target.rotation.x = lerpf(_target.rotation.x, -0.08, clampf(delta * 5.0, 0.0, 1.0))
+			_target.rotation.z = lerpf(_target.rotation.z, 0.0, clampf(delta * 5.0, 0.0, 1.0))
 		_update_shadow_for_height(rest_y)
 		if _state_time >= _state_duration:
 			_state = AnimalState.IDLE_LOOK
@@ -921,11 +1083,16 @@ func _tick_butterfly(delta: float, t: float) -> void:
 		_mover.position = _mover.position.lerp(Vector3(fx, 0.0, fz), clampf(delta * 4.5, 0.0, 1.0))
 		_mover.rotation.y = lerp_angle(_mover.rotation.y, yaw, clampf(delta * 7.0, 0.0, 1.0))
 	_target.position = _target.position.lerp(_base_pos + Vector3(0.0, fy, 0.0), clampf(delta * 6.0, 0.0, 1.0))
-	# 高频扑翼缩放 + 过弯自然侧倾
-	var wing: float = sin(t * 22.0)
-	_target.scale = Vector3(1.0 + 0.22 * wing, 1.0 - 0.08 * wing, 1.0)
-	_target.rotation.z = -cos(_flight_angle * 2.0) * 0.28
-	_target.rotation.x = 0.14 + sin(_flight_angle * 2.4) * 0.10
+	if _has_skel_rig:
+		_target.scale = Vector3.ONE
+		_target.rotation.z = -cos(_flight_angle * 2.0) * 0.20
+		_target.rotation.x = 0.06 + sin(_flight_angle * 2.4) * 0.06
+	else:
+		# 高频扑翼缩放 + 过弯自然侧倾
+		var wing: float = sin(t * 22.0)
+		_target.scale = Vector3(1.0 + 0.22 * wing, 1.0 - 0.08 * wing, 1.0)
+		_target.rotation.z = -cos(_flight_angle * 2.0) * 0.28
+		_target.rotation.x = 0.14 + sin(_flight_angle * 2.4) * 0.10
 	_update_shadow_for_height(fy)
 
 	if _state_time >= _state_duration:
@@ -1003,10 +1170,15 @@ func _tick_owl(delta: float, t: float) -> void:
 			_mover.position = Vector3(sin(ang) * rad, 0.0, (1.0 - cos(ang)) * rad * 0.85)
 			_mover.rotation.y = _excited_base_yaw + ang
 		_target.position = _base_pos + Vector3(0.0, lift, 0.0)
-		var flap: float = sin(t * 14.0) * sin(p * PI)
-		_target.scale = Vector3(1.0 + 0.14 * flap, 1.0 - 0.06 * flap, 1.0)
-		_target.rotation.z = -0.22 * sin(p * PI)
-		_target.rotation.x = 0.14 * sin(p * PI)
+		if _has_skel_rig:
+			_target.scale = Vector3.ONE
+			_target.rotation.z = -0.16 * sin(p * PI)
+			_target.rotation.x = 0.08 * sin(p * PI)
+		else:
+			var flap: float = sin(t * 14.0) * sin(p * PI)
+			_target.scale = Vector3(1.0 + 0.14 * flap, 1.0 - 0.06 * flap, 1.0)
+			_target.rotation.z = -0.22 * sin(p * PI)
+			_target.rotation.x = 0.14 * sin(p * PI)
 		_update_shadow_for_height(lift)
 		if _state_time >= _state_duration:
 			if _mover != null and is_instance_valid(_mover) and _mover != _target:
@@ -1018,13 +1190,18 @@ func _tick_owl(delta: float, t: float) -> void:
 		return
 
 	# 栖息歪头杀（猫头鹰招牌好奇歪脖 + 大幅转头）
-	var hold_tilt: float = sin(_state_time * 1.4)
-	var target_z: float = 0.28 if hold_tilt > 0.35 else (-0.28 if hold_tilt < -0.35 else 0.0)
-	_target.rotation.z = lerpf(_target.rotation.z, target_z, clampf(delta * 9.0, 0.0, 1.0))
-	_target.rotation.x = lerpf(_target.rotation.x, 0.0, clampf(delta * 8.0, 0.0, 1.0))
-	var b: float = 1.0 + 0.06 * sin(t * 2.2)
-	_target.scale = Vector3(1.0 + (1.0 - b) * 0.4, b, 1.0 + (1.0 - b) * 0.4)
-	_target.position = _target.position.lerp(_base_pos, clampf(delta * 8.0, 0.0, 1.0))
+	if _has_skel_rig:
+		_target.scale = Vector3.ONE
+		_target.rotation = _target.rotation.lerp(Vector3.ZERO, clampf(delta * 8.0, 0.0, 1.0))
+		_target.position = _target.position.lerp(_base_pos, clampf(delta * 8.0, 0.0, 1.0))
+	else:
+		var hold_tilt: float = sin(_state_time * 1.4)
+		var target_z: float = 0.28 if hold_tilt > 0.35 else (-0.28 if hold_tilt < -0.35 else 0.0)
+		_target.rotation.z = lerpf(_target.rotation.z, target_z, clampf(delta * 9.0, 0.0, 1.0))
+		_target.rotation.x = lerpf(_target.rotation.x, 0.0, clampf(delta * 8.0, 0.0, 1.0))
+		var b: float = 1.0 + 0.06 * sin(t * 2.2)
+		_target.scale = Vector3(1.0 + (1.0 - b) * 0.4, b, 1.0 + (1.0 - b) * 0.4)
+		_target.position = _target.position.lerp(_base_pos, clampf(delta * 8.0, 0.0, 1.0))
 	if _mover != null and is_instance_valid(_mover) and _mover != _target:
 		_facing_yaw = lerp_angle(_facing_yaw, _target_yaw, clampf(delta * 7.5, 0.0, 1.0))
 		_mover.rotation.y = _facing_yaw
@@ -1071,7 +1248,26 @@ func _tick_excited(_delta: float) -> void:
 	var y_off: float = sin(sub * PI) * jump_h
 	var st: float = sin(sub * PI)
 
-	if motion_kind == "animal_snail":
+	if _has_skel_rig:
+		if motion_kind == "animal_butterfly" or motion_kind == "animal_owl":
+			y_off = 0.40 + sin(p * PI) * 0.42
+			_target.position = _base_pos + Vector3(0.0, y_off, 0.0)
+			if _mover != null and is_instance_valid(_mover) and _mover != _target:
+				_mover.rotation.y = _excited_base_yaw + p * TAU
+		elif motion_kind == "animal_capybara" or motion_kind == "animal_mole":
+			y_off = 0.0
+			_target.position = _base_pos
+		else:
+			y_off = sin(sub * PI) * (jump_h * 0.55)
+			_target.position = _base_pos + Vector3(0.0, y_off, 0.0)
+			if _mover != null and is_instance_valid(_mover) and _mover != _target:
+				if _excited_big or motion_kind in ["animal_frog", "animal_squirrel", "animal_ladybug", "animal_hedgehog"]:
+					_mover.rotation.y = _excited_base_yaw + p * TAU
+				else:
+					_mover.rotation.y = _excited_base_yaw + sin(p * TAU * 2.0) * 0.42
+		_target.scale = Vector3.ONE
+		_target.rotation = Vector3.ZERO
+	elif motion_kind == "animal_snail":
 		# 蜗牛害羞缩壳再弹起摇晃
 		if p < 0.35:
 			var sq: float = sin((p / 0.35) * PI)
@@ -1289,7 +1485,7 @@ func _begin_prop_approach(cand: Dictionary) -> void:
 		_prop_face_yaw = _facing_yaw
 
 	var dist: float = _move_from_local.distance_to(_move_to_local)
-	if dist < 0.08:
+	if dist < 0.08 or motion_kind == "animal_capybara" or motion_kind == "animal_mole":
 		_enter_prop_interact()
 		return
 
@@ -1329,10 +1525,15 @@ func _tick_prop_approach(delta: float, t: float) -> void:
 			_mover.rotation.y = _facing_yaw
 		var fly_y: float = lerpf(0.38, _prop_hover_y, smooth_p) + sin(p * PI) * 0.28
 		_target.position = _base_pos + Vector3(0.0, fly_y, 0.0)
-		var flap: float = sin(t * (22.0 if motion_kind == "animal_butterfly" else 14.0))
-		_target.scale = Vector3(1.0 + 0.18 * flap, 1.0 - 0.06 * flap, 1.0)
-		_target.rotation.z = -0.20 * sin(p * PI)
-		_target.rotation.x = 0.14
+		if _has_skel_rig:
+			_target.scale = Vector3.ONE
+			_target.rotation.z = -0.16 * sin(p * PI)
+			_target.rotation.x = 0.08
+		else:
+			var flap: float = sin(t * (22.0 if motion_kind == "animal_butterfly" else 14.0))
+			_target.scale = Vector3(1.0 + 0.18 * flap, 1.0 - 0.06 * flap, 1.0)
+			_target.rotation.z = -0.20 * sin(p * PI)
+			_target.rotation.x = 0.14
 		_update_shadow_for_height(fly_y)
 		if _state_time >= _state_duration:
 			_mover.position = _move_to_local
@@ -1400,6 +1601,19 @@ func _tick_prop_interact(delta: float, t: float) -> void:
 	var hop_y: float = _prop_hover_y
 	if p >= 0.34 and not _prop_nudge_fired:
 		_fire_prop_response_once()
+
+	if _has_skel_rig:
+		if _prop_act == "sniff_flower" and motion_kind == "animal_butterfly":
+			hop_y = _prop_hover_y - absf(sin(p * 2.5 * PI)) * 0.14
+		elif _prop_act == "play_cloud":
+			hop_y = _prop_hover_y + sin(p * PI) * 0.16
+		elif _prop_act == "greet_friend" and motion_kind not in ["animal_capybara", "animal_mole", "animal_snail"]:
+			hop_y = _prop_hover_y + sin(fmod(p * 2.0, 1.0) * PI) * 0.12
+		_target.position = _base_pos + Vector3(0.0, hop_y, 0.0)
+		_target.scale = Vector3.ONE
+		_target.rotation = Vector3.ZERO
+		_finish_prop_interact_tick(hop_y)
+		return
 
 	match _prop_act:
 		"warm_fire":
@@ -1527,6 +1741,10 @@ func _tick_prop_interact(delta: float, t: float) -> void:
 			_target.rotation.x = 0.14 * sin(sub_g * PI)
 			_target.scale = Vector3(1.0 - 0.08 * sin(sub_g * PI), 1.0 + 0.14 * sin(sub_g * PI), 1.0 - 0.08 * sin(sub_g * PI))
 
+	_finish_prop_interact_tick(hop_y)
+
+
+func _finish_prop_interact_tick(hop_y: float) -> void:
 	_update_shadow_for_height(maxf(0.0, hop_y))
 
 	if _state_time >= _state_duration:
