@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掌中生态瓶 Pocket Terrarium · susie.one</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    .clay-press {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background-color 0.25s ease;
+    }
+    .clay-press:active {
+      transform: scale(0.95);
+    }
+    .backdrop-clay {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-linen text-ink dark:bg-night-bg dark:text-night-ink font-sans transition-colors duration-300 selection:bg-honey-light selection:text-ink">
+
+  <div class="min-h-screen flex flex-col justify-between">
+
+    <!-- 1. Minimal Top Navigation Bar -->
+    <header class="w-full">
+      <nav class="max-w-6xl mx-auto px-10 py-8 flex items-center justify-between" aria-label="主导航">
+        <a href="#" class="inline-flex items-center gap-3 group clay-press">
+          <!-- Hand-crafted Clay Bottle SVG (zero emoji) -->
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="23" y="8" width="18" height="8" rx="3" fill="#C9A27E" stroke="#5B4231" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 16H42C45 19 49 23 49 32V47C49 52.5228 44.5228 57 39 57H25C19.4772 57 15 52.5228 15 47V32C15 23 19 19 22 16Z" fill="#FFF3DC" stroke="#5B4231" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 43C23 40 29 41 33 43C37 45 41 44 45 42V47C45 50.3137 42.3137 53 39 53H25C21.6863 53 19 50.3137 19 47V43Z" fill="#8CB37D" stroke="#5B4231" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="31" r="4.5" fill="#EBB356" stroke="#5B4231" stroke-width="2.4"/>
+            <path d="M23 25C22.2 27.5 22 30.5 22 34" stroke="#FFF8EB" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="text-lg font-bold tracking-tight text-ink dark:text-night-ink">掌中生态瓶</span>
+        </a>
+
+        <div class="flex items-center gap-8">
+          <a href="#gallery" class="text-sm font-medium text-ink-soft hover:text-ink dark:text-night-ink-soft dark:hover:text-night-ink transition-colors">实机画廊</a>
+          <a href="https://github.com/susie-one/pocket-terrarium" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink-soft hover:text-ink dark:text-night-ink-soft dark:hover:text-night-ink transition-colors">GitHub</a>
+
+          <!-- Compact 晴昼 / 星夜 Mood Toggle Pill -->
+          <button
+            id="mood-toggle"
+            type="button"
+            aria-pressed="false"
+            class="clay-press backdrop-clay inline-flex items-center gap-1.5 rounded-full bg-cream-panel dark:bg-night-panel border border-cream-border dark:border-night-border px-3.5 py-1.5 text-xs font-semibold text-ink dark:text-night-ink shadow-clay-sm dark:shadow-clay-night"
+          >
+            <svg id="icon-sun" class="w-4 h-4 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="13" fill="#EBB356" stroke="#5B4231" stroke-width="2.8"/>
+              <path d="M32 10V14M32 50V54M10 32H14M50 32H54M16.5 16.5L19.5 19.5M44.5 44.5L47.5 47.5M47.5 16.5L44.5 19.5M19.5 44.5L16.5 47.5" stroke="#5B4231" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M44 38.5C39.8 40.3 35 40 31 37.6C25.2 34.1 22.8 26.8 25.4 20.6C26.2 18.7 27.5 17 29.1 15.8C21.1 16.9 15 23.8 15 32.1C15 41.2 22.4 48.6 31.5 48.6C38.6 48.6 44.7 44 46.9 37.6C46 38 45 38.3 44 38.5Z" fill="#D6C6EA" stroke="#5B4231" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="mood-label" class="whitespace-nowrap">晴昼 / 星夜</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Stage (2-column airy layout, centered max-w-6xl) -->
+      <section class="max-w-6xl mx-auto px-10 pt-12 pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-7">
+            <!-- Understated moss/honey eyebrow pill -->
+            <div class="inline-flex items-center gap-2 rounded-full bg-moss-light/40 dark:bg-night-panel border border-moss/35 dark:border-night-border px-3.5 py-1.5 shadow-clay-sm">
+              <span class="w-2 h-2 rounded-full bg-moss inline-block" aria-hidden="true"></span>
+              <span class="text-xs font-semibold tracking-wide text-ink dark:text-night-ink-soft tabular-nums">Godot 4.3 · 开源免费 · 安卓即玩</span>
+            </div>
+
+            <!-- Poetic 2-line Chinese headline -->
+            <h1 class="text-4xl sm:text-5xl font-bold leading-snug tracking-tight text-ink dark:text-night-ink text-balance">
+              把一座会呼吸的<br>
+              小森林装进口袋
+            </h1>
+
+            <!-- Single short 1-sentence subtitle -->
+            <p class="text-base leading-relaxed text-ink-soft dark:text-night-ink-soft max-w-md text-pretty">
+              零压力微缩粘土生态瓶，14 种小动物会自己烤火、采蜜、互打招呼。
+            </p>
+
+            <!-- Clean CTA button pair -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#download"
+                class="clay-press inline-flex items-center gap-2.5 rounded-full bg-honey-cta hover:bg-honey border border-cream-border px-7 py-3.5 text-sm font-bold text-ink shadow-clay-honey tabular-nums"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 14V40M32 40L21 29M32 40L43 29" stroke="#5B4231" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 48H48" stroke="#5B4231" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+                <span>下载安卓 APK (v1.0.0 · 78.6 MB)</span>
+              </a>
+
+              <a
+                href="https://github.com/susie-one/pocket-terrarium"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="clay-press backdrop-clay inline-flex items-center gap-2 rounded-full bg-cream-panel dark:bg-night-panel hover:bg-cream-strong border border-cream-border dark:border-night-border px-6 py-3.5 text-sm font-semibold text-ink dark:text-night-ink shadow-clay-sm dark:shadow-clay-night"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M24 20L12 32L24 44M40 20L52 32L40 44M35 16L29 48" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>GitHub 源码</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Borderless 9:16 Vertical Phone Showcase Player -->
+          <div class="lg:col-span-6 flex flex-col items-center gap-4">
+
+            <!-- Subtle 2-tab pill directly above phone -->
+            <div
+              role="tablist"
+              aria-label="实机演示切换"
+              class="backdrop-clay inline-flex items-center gap-1 rounded-full bg-cream-panel dark:bg-night-panel border border-cream-border dark:border-night-border p-1 shadow-clay-sm dark:shadow-clay-night"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-tab="short"
+                class="showcase-tab clay-press rounded-full bg-cream-bright dark:bg-lilac/30 px-4 py-1.5 text-xs font-bold text-ink dark:text-night-ink shadow-sm tabular-nums"
+              >
+                小红书 / 抖音短视频 20s
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tab="full"
+                class="showcase-tab clay-press rounded-full px-4 py-1.5 text-xs font-medium text-ink-soft hover:text-ink dark:text-night-ink-soft dark:hover:text-night-ink tabular-nums"
+              >
+                完整实机演示 26s
+              </button>
+            </div>
+
+            <!-- Clean borderless 9:16 vertical phone showcase player (zero floating badges) -->
+            <div class="relative w-72 aspect-[9/16] rounded-3xl overflow-hidden shadow-clay dark:shadow-clay-night bg-cream-soft dark:bg-night-panel">
+              <img
+                id="hero-showcase-img"
+                src="../images/poster.png"
+                alt="掌中生态瓶 Pocket Terrarium 实机画面"
+                class="w-full h-full object-cover transition-opacity duration-300"
+              >
+              <button
+                id="play-toggle"
+                type="button"
+                aria-label="播放实机演示"
+                class="clay-press backdrop-clay absolute inset-0 m-auto w-14 h-14 rounded-full bg-cream-strong/85 dark:bg-night-panel/85 border border-cream-border dark:border-night-border shadow-clay flex items-center justify-center opacity-90 hover:opacity-100"
+              >
+                <svg id="play-icon" class="w-6 h-6 translate-x-0.5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M24 18L48 32L24 46V18Z" fill="#EBB356" stroke="#5B4231" stroke-width="2.8" stroke-linejoin="round"/>
+                </svg>
+                <svg id="pause-icon" class="w-6 h-6 hidden" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="21" y="18" width="8" height="28" rx="3" fill="#EBB356" stroke="#5B4231" stroke-width="2.8"/>
+                  <rect x="35" y="18" width="8" height="28" rx="3" fill="#EBB356" stroke="#5B4231" stroke-width="2.8"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Tiny understated bar underneath -->
+            <div class="flex items-center gap-3 text-xs text-ink-soft dark:text-night-ink-soft pt-1">
+              <button
+                id="sound-toggle"
+                type="button"
+                class="clay-press inline-flex items-center gap-1.5 hover:text-ink dark:hover:text-night-ink transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M16 26H25L37 16V48L25 38H16V26Z" fill="#FFF3DC" stroke="#5B4231" stroke-width="3" stroke-linejoin="round"/>
+                  <path id="sound-wave" d="M44 25C47 28 47 36 44 39" stroke="#5B4231" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span id="sound-label">开启原声</span>
+              </button>
+              <span aria-hidden="true">·</span>
+              <a
+                href="#download"
+                class="inline-flex items-center gap-1.5 hover:text-ink dark:hover:text-night-ink transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 14V40M32 40L22 30M32 40L42 30" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 49H48" stroke="#5B4231" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span>保存社媒原片 MP4</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Quiet Visual Triptych & Compact Download Bar -->
+      <section id="gallery" class="max-w-5xl mx-auto px-10 pt-8 pb-20 flex flex-col items-center gap-20">
+
+        <!-- 3 airy vertical 9:16 real screenshot cards side-by-side -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 w-full">
+
+          <figure class="flex flex-col items-center gap-4">
+            <div class="w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-clay dark:shadow-clay-night bg-cream-soft dark:bg-night-panel">
+              <img
+                src="../images/poster.png"
+                alt="指尖造景 · 隐藏网格实机截图"
+                class="w-full h-full object-cover"
+              >
+            </div>
+            <figcaption class="flex flex-col items-center text-center gap-1 pt-1">
+              <span class="text-sm font-bold text-ink dark:text-night-ink">指尖造景 · 隐藏网格</span>
+              <span class="text-xs text-ink-soft dark:text-night-ink-soft">六边形草坪自然生长，随心摆放一草一木</span>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col items-center gap-4">
+            <div class="w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-clay dark:shadow-clay-night bg-cream-soft dark:bg-night-panel">
+              <img
+                src="../images/scene_animals.png"
+                alt="会生活的小动物实机截图"
+                class="w-full h-full object-cover"
+              >
+            </div>
+            <figcaption class="flex flex-col items-center text-center gap-1 pt-1">
+              <span class="text-sm font-bold text-ink dark:text-night-ink">会生活的小动物</span>
+              <span class="text-xs text-ink-soft dark:text-night-ink-soft">烤火、采蜜、打盹，各有自己的小脾气</span>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col items-center gap-4">
+            <div class="w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-clay dark:shadow-clay-night bg-cream-soft dark:bg-night-panel">
+              <img
+                src="../images/scene_night.png"
+                alt="三层世界 · 昼夜微光实机截图"
+                class="w-full h-full object-cover"
+              >
+            </div>
+            <figcaption class="flex flex-col items-center text-center gap-1 pt-1">
+              <span class="text-sm font-bold text-ink dark:text-night-ink">三层世界 · 昼夜微光</span>
+              <span class="text-xs text-ink-soft dark:text-night-ink-soft">云端、地表与地下，随晨昏流转微光</span>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Single compact warm cream rounded download strip -->
+        <div
+          id="download"
+          class="backdrop-clay w-full max-w-4xl rounded-full bg-cream-strong dark:bg-night-panel border border-cream-border dark:border-night-border px-8 py-4 shadow-clay dark:shadow-clay-night flex flex-wrap items-center justify-between gap-4"
+        >
+          <p class="text-sm font-medium text-ink dark:text-night-ink tabular-nums">
+            Pocket Terrarium v1.0.0 · Android arm64 · 78.6 MB · 无广告离线存档
+          </p>
+
+          <div class="flex items-center gap-4">
+            <a
+              href="https://susie.one/pocket-terrarium/pocket-terrarium-v1.0.0.apk"
+              class="clay-press inline-flex items-center gap-2 rounded-full bg-honey-cta hover:bg-honey border border-cream-border px-5 py-2 text-xs font-bold text-ink shadow-clay-honey"
+            >
+              <span>下载安卓 APK</span>
+            </a>
+            <a
+              href="https://github.com/susie-one/pocket-terrarium/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-ink-soft hover:text-ink dark:text-night-ink-soft dark:hover:text-night-ink transition-colors"
+            >
+              GitHub 备用
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Single quiet footer line -->
+    <footer class="w-full py-10 text-center">
+      <p class="text-xs tracking-wider text-ink-soft dark:text-night-ink-soft">
+        掌中生态瓶 · susie.one
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const moodBtn = document.getElementById('mood-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const showcaseImg = document.getElementById('hero-showcase-img');
+      const tabs = document.querySelectorAll('.showcase-tab');
+      const playToggle = document.getElementById('play-toggle');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      const soundToggle = document.getElementById('sound-toggle');
+      const soundLabel = document.getElementById('sound-label');
+      const soundWave = document.getElementById('sound-wave');
+
+      let isNight = false;
+      let activeTab = 'short';
+      let isPlaying = false;
+      let isMuted = false;
+
+      function updateShowcaseImage() {
+        if (isNight) {
+          showcaseImg.src = '../images/scene_night.png';
+        } else if (activeTab === 'full') {
+          showcaseImg.src = '../images/scene_animals.png';
+        } else {
+          showcaseImg.src = '../images/poster.png';
+        }
+      }
+
+      moodBtn.addEventListener('click', function () {
+        isNight = !isNight;
+        root.classList.toggle('dark', isNight);
+        moodBtn.setAttribute('aria-pressed', String(isNight));
+        iconSun.classList.toggle('hidden', isNight);
+        iconMoon.classList.toggle('hidden', !isNight);
+        updateShowcaseImage();
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeTab = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.classList.toggle('bg-cream-bright', selected);
+            t.classList.toggle('dark:bg-lilac/30', selected);
+            t.classList.toggle('font-bold', selected);
+            t.classList.toggle('text-ink', selected);
+            t.classList.toggle('dark:text-night-ink', selected);
+            t.classList.toggle('shadow-sm', selected);
+            t.classList.toggle('font-medium', !selected);
+            t.classList.toggle('text-ink-soft', !selected);
+            t.classList.toggle('dark:text-night-ink-soft', !selected);
+          });
+          updateShowcaseImage();
+        });
+      });
+
+      playToggle.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        playIcon.classList.toggle('hidden', isPlaying);
+        pauseIcon.classList.toggle('hidden', !isPlaying);
+        playToggle.setAttribute('aria-label', isPlaying ? '暂停实机演示' : '播放实机演示');
+      });
+
+      soundToggle.addEventListener('click', function () {
+        isMuted = !isMuted;
+        soundLabel.textContent = isMuted ? '已静音' : '开启原声';
+        soundWave.style.opacity = isMuted ? '0.25' : '1';
+      });
+    })();
+  </script>
+</body>
+</html>

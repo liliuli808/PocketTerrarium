@@ -11,9 +11,9 @@
 
 ## 线上主页与立即体验（Android 安装包）
 
-- **官方宣传主页（Cloudflare 全球部署）**：https://pocket-terrarium.liliuli808.workers.dev
+- **官方宣传主页（Cloudflare 全球部署）**：https://susie.one
 - **Android APK（v1.0.0 · arm64-v8a · 78.6 MB）**：
-  - Cloudflare 边缘加速直链：https://pocket-terrarium.liliuli808.workers.dev/download/PocketTerrarium.apk
+  - 官网边缘加速直链：https://susie.one/download/PocketTerrarium.apk
   - GitHub Releases 备用直链：https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.0)）
 - **SHA-256**：`58bef5e220ce314583b2cd8394359d24de058aec9fd405b943428c5aa8b818f3`
 
