@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mn_body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5C8"/>
+      <stop offset="55%" stop-color="#F5CA62"/>
+      <stop offset="100%" stop-color="#D9983A"/>
+    </linearGradient>
+    <radialGradient id="mn_bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B7EB0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#6B7EB0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="54.5" rx="15" ry="3.5" fill="#5B6688" fill-opacity="0.16"/>
+  <circle cx="32" cy="31" r="22" fill="url(#mn_bg)"/>
+  <!-- Plump crescent moon -->
+  <path d="M35.5 11.5 C24.2 12.2 15.5 21.5 15.5 32.8 C15.5 44.6 25 53.5 36.8 53.5 C43.5 53.5 49.4 50.2 53 45 C49.8 46.2 46.2 46.4 42.5 45.2 C34.5 42.7 30 34.4 32.4 26.2 C33.7 21.6 36.8 17.9 40.8 15.8 C39.1 13.8 37.4 12.4 35.5 11.5 Z"
+        fill="url(#mn_body)" stroke="#5C4330" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Highlight on moon -->
+  <path d="M23.5 21.5 C21 25 20 29 20.5 33.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.72"/>
+  <!-- Sparkle stars -->
+  <path d="M46 14 L47.6 18.4 L52 20 L47.6 21.6 L46 26 L44.4 21.6 L40 20 L44.4 18.4 Z"
+        fill="#FFF3B8" stroke="#5C4330" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="52.5" cy="31" r="2.4" fill="#A6C8F0" stroke="#5C4330" stroke-width="1.5"/>
+  <circle cx="39" cy="11.5" r="1.8" fill="#FFF3B8"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <path d="M17 30 C7 29 7 43 16 45" fill="none" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="14" y="26" width="26" height="22" rx="8" fill="#86BBD8" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="20" y="30" width="9" height="4" rx="2" fill="#BBDCEA" stroke="none"/>
+  <path d="M40 35 L51 27" fill="none" stroke="#5B4231" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M40 35 L51 27" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86BBD8"/>
+  <circle cx="54" cy="25" r="6" fill="#EBB356" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 34.32 C55 34.32 58.2 37.68 58.2 38.96 C58.2 41.04 56.76 41.84 55 41.84 C53.24 41.84 51.8 41.04 51.8 38.96 C51.8 37.68 55 34.32 55 34.32 Z" fill="#86BBD8" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M46 41.24 C46 41.24 48.4 43.76 48.4 44.72 C48.4 46.28 47.32 46.88 46 46.88 C44.68 46.88 43.6 46.28 43.6 44.72 C43.6 43.76 46 41.24 46 41.24 Z" fill="#BBDCEA" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

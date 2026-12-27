@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sc_blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E5E9EE"/>
+      <stop offset="100%" stop-color="#BFC8D2"/>
+    </linearGradient>
+    <linearGradient id="sc_hdl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6A5AE"/>
+      <stop offset="100%" stop-color="#D46E7D"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="55" rx="17" ry="3.6" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Right blade -->
+  <path d="M29 33 L49 12.5 C51.2 10.5 53.8 12.5 52.2 15.8 L36 37 Z"
+        fill="url(#sc_blade)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left blade -->
+  <path d="M35 33 L15 12.5 C12.8 10.5 10.2 12.5 11.8 15.8 L28 37 Z"
+        fill="url(#sc_blade)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left finger ring -->
+  <circle cx="20.5" cy="45.5" r="8.2" fill="url(#sc_hdl)" stroke="#5C4330" stroke-width="2.5"/>
+  <circle cx="20.5" cy="45.5" r="3.8" fill="#FCF7EE" stroke="#5C4330" stroke-width="2.1"/>
+  <!-- Right finger ring -->
+  <circle cx="43.5" cy="45.5" r="8.2" fill="url(#sc_hdl)" stroke="#5C4330" stroke-width="2.5"/>
+  <circle cx="43.5" cy="45.5" r="3.8" fill="#FCF7EE" stroke="#5C4330" stroke-width="2.1"/>
+  <!-- Bridge connecting rings to pivot -->
+  <path d="M25.5 39 L31.5 33.5 M38.5 39 L32.5 33.5" stroke="#5C4330" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Golden pivot screw -->
+  <circle cx="32" cy="33" r="3.6" fill="#F2C14E" stroke="#5C4330" stroke-width="2"/>
+  <circle cx="31.2" cy="32.2" r="1" fill="#FFFFFF" fill-opacity="0.8"/>
+</svg>

@@ -1,0 +1,16 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/assets/icons/*.svg
+  Cache-Control: public, max-age=2592000
+
+/assets/*.png
+  Cache-Control: public, max-age=604800
+
+/assets/screens/*.png
+  Cache-Control: public, max-age=604800

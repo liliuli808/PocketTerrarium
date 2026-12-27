@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. 瓶内心愿气泡 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .wish-bubble {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FCF5E8 100%);
+      border: 2.5px solid #FFF8EB;
+      box-shadow: 0 12px 26px rgba(123, 91, 62, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .washi-corner {
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.45) 0%, rgba(224, 165, 70, 0.6) 100%);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 4px 12px rgba(158, 107, 24, 0.26), inset 0 1px 0 rgba(255, 248, 235, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between p-page-margin">
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+
+    <!-- 顶部轻提示 -->
+    <header class="relative z-10 flex justify-center pt-gutter-md">
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-cream-bright/90 border border-cream-bright font-caption text-caption-sm text-light-on-surface-variant shadow-sm" data-design-text-token="caption-sm">
+        ✦ 瓶内小住民的心愿
+      </span>
+    </header>
+
+    <!-- 中央偏上的奶油手账贴纸心愿气泡 -->
+    <main class="relative z-10 my-auto flex flex-col items-center">
+      <div class="wish-bubble relative w-72 rounded-2xl p-gutter-lg text-center">
+        <!-- 顶部纸胶带贴纸感 -->
+        <div class="washi-corner absolute -top-2 left-1/2 -translate-x-1/2 w-16 h-3.5 rounded-sm -rotate-2 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- 小住民头像与心愿文案 -->
+        <div class="flex items-center justify-center gap-gutter-sm mb-gutter-sm mt-1">
+          <span class="w-10 h-10 rounded-full bg-light-primary-container border border-honey-accent/40 flex items-center justify-center text-title-md" aria-hidden="true">🦊</span>
+          <div class="text-left">
+            <h1 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">星尾小狐的心愿</h1>
+            <span class="font-caption text-[11px] text-muted">轻轻摇晃着尾巴…</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface mb-gutter-md" data-design-text-token="body-md">
+          「好想在暖洋洋的<span class="font-bold text-light-on-primary-container">微光灯笼</span>旁边打个盹呀～」
+        </p>
+
+        <!-- 奖励小标签 + 行动按钮 -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-caption-sm tabular-nums" data-design-text-token="caption-sm">
+            💧 奖励 +15
+          </span>
+          <button
+            type="button"
+            class="clay-btn-primary px-gutter-md py-1.5 rounded-full text-ink font-label text-caption-sm border border-cream-bright/50 active:scale-95"
+            data-design-text-token="caption-sm"
+          >
+            去满足它 ✦
+          </button>
+        </div>
+
+        <!-- 气泡小尾巴（内联 SVG 圆润小三角） -->
+        <svg class="absolute -bottom-3.5 left-1/2 -translate-x-1/2" width="24" height="16" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+          <path d="M2 0C6 6 9 13 12 14C15 13 18 6 22 0H2Z" fill="#FCF5E8"/>
+          <path d="M2 0C6 6 9 13 12 14C15 13 18 6 22 0" stroke="#FFF8EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 气泡指向的小标记点 -->
+      <div class="mt-gutter-lg w-3.5 h-3.5 rounded-full bg-honey-accent border-2 border-cream-bright shadow-md" aria-hidden="true"></div>
+    </main>
+
+    <div class="h-gutter-xl" aria-hidden="true"></div>
+  </div>
+</body>
+</html>

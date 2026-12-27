@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. 阳光窗台博古架 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .clay-panel {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.94) 0%, rgba(252, 247, 238, 0.92) 100%);
+      box-shadow: 0 10px 24px rgba(123, 91, 62, 0.18), inset 0 1.5px 0 rgba(255, 253, 248, 0.95);
+    }
+    .shelf-slot-filled {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F9F1E4 100%);
+      border: 2px solid #FFF8EB;
+      box-shadow: 0 8px 18px rgba(123, 91, 62, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .shelf-slot-empty {
+      background: rgba(252, 247, 238, 0.72);
+      border: 2px dashed #CBB79C;
+      box-shadow: inset 0 2px 6px rgba(123, 91, 62, 0.08);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 6px 16px rgba(158, 107, 24, 0.28), inset 0 1.5px 0 rgba(255, 248, 235, 0.65);
+    }
+    .clay-pill {
+      box-shadow: 0 4px 12px rgba(123, 91, 62, 0.14), inset 0 1px 0 rgba(255, 253, 248, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between p-page-margin">
+    <!-- 温暖阳光窗台背景 -->
+    <img
+      src="../../../images/windowsill_shelf_bg.jpg"
+      alt="阳光窗台博古架背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-gradient-to-b from-cream-bright/45 via-light-background/30 to-cream/75 pointer-events-none"></div>
+
+    <!-- 顶部等级与露珠 -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+      <div class="clay-pill flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-cream-bright/95 border-2 border-cream-bright">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-caption-sm tabular-nums" data-design-text-token="caption-sm">★ Lv.3</span>
+        <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">阳光窗台博古架</span>
+      </div>
+      <div class="clay-pill inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-cream-bright/95 border-2 border-cream-bright">
+        <span class="text-dew-gold font-label text-label-md" aria-hidden="true">◆</span>
+        <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">1280 露珠</span>
+      </div>
+    </header>
+
+    <!-- 6 个窗台展位（3 列 × 2 行） -->
+    <section class="relative z-10 my-auto py-gutter-md" aria-label="珍藏展位">
+      <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <!-- 展位 1: 已珍藏 -->
+        <article class="shelf-slot-filled rounded-lg p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+          <div class="w-full h-24 rounded-md overflow-hidden border border-light-outline-variant/50">
+            <img src="../../../images/mini_bottle_forest.jpg" alt="森林苔藓瓶" class="w-full h-full object-cover">
+          </div>
+          <h2 class="font-title text-caption-sm text-light-on-surface leading-tight" data-design-text-token="caption-sm">晨露苔藓瓶</h2>
+          <span class="px-1.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-caption text-caption-sm tabular-nums">活力 92</span>
+        </article>
+
+        <!-- 展位 2: 已珍藏（当前选中） -->
+        <article class="shelf-slot-filled relative rounded-lg p-gutter-sm flex flex-col items-center text-center gap-gutter-xs border-2 border-honey-accent">
+          <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-honey-accent text-ink font-label text-caption-sm whitespace-nowrap">当前展示</span>
+          <div class="w-full h-24 rounded-md overflow-hidden border border-honey-accent/40">
+            <img src="../../../images/mini_bottle_bulb.jpg" alt="复古灯泡瓶" class="w-full h-full object-cover">
+          </div>
+          <h2 class="font-title text-caption-sm text-light-on-surface leading-tight" data-design-text-token="caption-sm">微光灯泡瓶</h2>
+          <span class="px-1.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-caption text-caption-sm tabular-nums">活力 86</span>
+        </article>
+
+        <!-- 展位 3: 空位 -->
+        <article class="shelf-slot-empty rounded-lg p-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-xs min-h-[146px]">
+          <span class="w-10 h-10 rounded-full bg-cream-bright/80 flex items-center justify-center text-title-md text-light-on-surface-variant" aria-hidden="true">＋</span>
+          <span class="font-label text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">待珍藏展位</span>
+        </article>
+
+        <!-- 展位 4: 空位 -->
+        <article class="shelf-slot-empty rounded-lg p-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-xs min-h-[146px]">
+          <span class="w-10 h-10 rounded-full bg-cream-bright/80 flex items-center justify-center text-title-md text-light-on-surface-variant" aria-hidden="true">＋</span>
+          <span class="font-label text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">待珍藏展位</span>
+        </article>
+
+        <!-- 展位 5: 空位 -->
+        <article class="shelf-slot-empty rounded-lg p-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-xs min-h-[146px]">
+          <span class="w-10 h-10 rounded-full bg-cream-bright/80 flex items-center justify-center text-title-md text-light-on-surface-variant" aria-hidden="true">＋</span>
+          <span class="font-label text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">待珍藏展位</span>
+        </article>
+
+        <!-- 展位 6: 空位 -->
+        <article class="shelf-slot-empty rounded-lg p-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-xs min-h-[146px]">
+          <span class="w-10 h-10 rounded-full bg-cream-bright/80 flex items-center justify-center text-title-md text-light-on-surface-variant" aria-hidden="true">🔒</span>
+          <span class="font-caption text-caption-sm text-light-on-surface-variant">Lv.5 解锁</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 底部森林小铺横向商品卡 + 行动按钮 -->
+    <footer class="relative z-10 clay-panel rounded-2xl border-2 border-cream-bright p-gutter-md flex flex-col gap-gutter-md">
+      <div>
+        <div class="flex items-center justify-between mb-gutter-xs">
+          <h2 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">🌿 森林小铺</h2>
+          <span class="font-caption text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">每日暖光精选</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-md bg-cream-bright border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center text-title-md shrink-0" aria-hidden="true">🍄</span>
+            <div class="min-w-0">
+              <p class="font-label text-caption-sm text-light-on-surface truncate" data-design-text-token="caption-sm">荧光小菇</p>
+              <p class="font-label text-caption-sm text-light-on-primary-container tabular-nums">◆ 45 露珠</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-cream-bright border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-light-tertiary-container flex items-center justify-center text-title-md shrink-0" aria-hidden="true">🫙</span>
+            <div class="min-w-0">
+              <p class="font-label text-caption-sm text-light-on-surface truncate" data-design-text-token="caption-sm">星夜玻璃罩</p>
+              <p class="font-label text-caption-sm text-light-on-primary-container tabular-nums">◆ 120 露珠</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="clay-btn-primary flex-1 py-gutter-sm rounded-full text-ink font-label text-label-lg border-2 border-cream-bright/50 active:scale-95"
+        >
+          <span data-design-text-token="label-lg">进入编辑</span>
+        </button>
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="clay-pill flex-1 py-gutter-sm rounded-full bg-cream-bright border-2 border-light-outline-variant text-light-on-surface font-label text-label-lg active:scale-95"
+        >
+          <span data-design-text-token="label-lg">返回瓶中</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="dw_drop" cx="38%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="32%" stop-color="#FFE68C"/>
+      <stop offset="72%" stop-color="#F2B844"/>
+      <stop offset="100%" stop-color="#D68C28"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="56" rx="13" ry="3.5" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Soft golden aura -->
+  <circle cx="32" cy="37" r="18" fill="#FCE29C" fill-opacity="0.32"/>
+  <!-- Dew droplet -->
+  <path d="M32 9 C32 9 48.5 27.5 48.5 39 C48.5 48.1 41.1 54.5 32 54.5 C22.9 54.5 15.5 48.1 15.5 39 C15.5 27.5 32 9 32 9 Z"
+        fill="url(#dw_drop)" stroke="#5C4330" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Inner bright crescent -->
+  <path d="M23.5 36.5 C23.5 31 27 25.5 29.5 21.5"
+        stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.85"/>
+  <circle cx="24" cy="42.5" r="2.1" fill="#FFFFFF" fill-opacity="0.75"/>
+  <!-- Tiny sparkle -->
+  <path d="M48 16 L49.3 19.2 L52.5 20.5 L49.3 21.8 L48 25 L46.7 21.8 L43.5 20.5 L46.7 19.2 Z"
+        fill="#FFF8D6" stroke="#5C4330" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

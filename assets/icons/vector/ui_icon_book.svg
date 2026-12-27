@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bk_cov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D49562"/>
+      <stop offset="100%" stop-color="#A66B3F"/>
+    </linearGradient>
+    <linearGradient id="bk_pgL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F4E6CE"/>
+    </linearGradient>
+    <linearGradient id="bk_pgR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9EC"/>
+      <stop offset="100%" stop-color="#EEDBC0"/>
+    </linearGradient>
+    <linearGradient id="bk_leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A3C994"/>
+      <stop offset="100%" stop-color="#6A9658"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="54" rx="22" ry="4.2" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Outer hardcover -->
+  <path d="M9 19 C9 16.5 11 15 13.5 15 L29 15 C31 15 32 16 32 17.5 C32 16 33 15 35 15 L50.5 15 C53 15 55 16.5 55 19 L55 47 C55 49.5 53 51 50.5 51 L35 51 C33.2 51 32 51.8 32 52.8 C32 51.8 30.8 51 29 51 L13.5 51 C11 51 9 49.5 9 47 Z"
+        fill="url(#bk_cov)" stroke="#5C4330" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Left page -->
+  <path d="M13 17.5 C19 16.5 26.5 17 32 20 L32 47.5 C26.5 45 19 44.5 13 45.8 Z"
+        fill="url(#bk_pgL)" stroke="#5C4330" stroke-width="2.3" stroke-linejoin="round"/>
+  <!-- Right page -->
+  <path d="M51 17.5 C45 16.5 37.5 17 32 20 L32 47.5 C37.5 45 45 44.5 51 45.8 Z"
+        fill="url(#bk_pgR)" stroke="#5C4330" stroke-width="2.3" stroke-linejoin="round"/>
+  <!-- Ribbon bookmark -->
+  <path d="M40 16.5 L40 31 L43 28.5 L46 31 L46 16.8 Z"
+        fill="#F2C14E" stroke="#5C4330" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Botanical leaf illustration on left page -->
+  <path d="M18.5 36.5 C17.5 29.5 22 24.5 27.5 25 C28 31 24 36.5 18.5 36.5 Z"
+        fill="url(#bk_leaf)" stroke="#5C4330" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M18.5 36.5 L25 28" stroke="#5C4330" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Journal lines on right page -->
+  <path d="M36.5 35.5 L46.5 35.5 M36.5 40.5 L44.5 40.5"
+        stroke="#B89572" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

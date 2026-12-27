@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rs_arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2B864"/>
+      <stop offset="100%" stop-color="#D47E52"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="54.5" rx="15" ry="3.4" fill="#8C6B4E" fill-opacity="0.14"/>
+  <!-- Soft circular ring body -->
+  <path d="M47.5 24 A17 17 0 1 0 48.5 36.5"
+        stroke="#5C4330" stroke-width="8.6" stroke-linecap="round"/>
+  <path d="M47.5 24 A17 17 0 1 0 48.5 36.5"
+        stroke="url(#rs_arc)" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Arrow head -->
+  <path d="M49.5 14.5 L51 26.5 L39 25 Z"
+        fill="#F2B864" stroke="#5C4330" stroke-width="2.3" stroke-linejoin="round"/>
+</svg>

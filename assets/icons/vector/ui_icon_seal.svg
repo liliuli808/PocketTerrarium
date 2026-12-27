@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sl_glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2FAFD"/>
+      <stop offset="55%" stop-color="#D3ECF5"/>
+      <stop offset="100%" stop-color="#B0D9E8"/>
+    </linearGradient>
+    <linearGradient id="sl_cork" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5B682"/>
+      <stop offset="100%" stop-color="#B57D4A"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="56" rx="17" ry="3.6" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Cork stopper -->
+  <path d="M24 10 C24 8.5 25.3 7.5 27 7.5 L37 7.5 C38.7 7.5 40 8.5 40 10 L38.8 18 L25.2 18 Z"
+        fill="url(#sl_cork)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Glass bottle belly -->
+  <path d="M24 18 L40 18 L40 22 C47 25 51.5 31.5 51.5 39 C51.5 48.2 43.8 54 32 54 C20.2 54 12.5 48.2 12.5 39 C12.5 31.5 17 25 24 22 Z"
+        fill="url(#sl_glass)" stroke="#5C4330" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Miniature soil & grass inside -->
+  <path d="M16 42.5 C21 38.5 27 38 32 39 C37 40 43 38.5 48 42.5 C46.5 48.5 40 51.5 32 51.5 C24 51.5 17.5 48.5 16 42.5 Z"
+        fill="#82AF6B" stroke="#5C4330" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Mini pine inside bottle -->
+  <path d="M23.5 40 L28.5 29.5 L33.5 40 Z" fill="#5D8C50" stroke="#5C4330" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Warm firefly dot inside -->
+  <circle cx="39.5" cy="34.5" r="2.6" fill="#FCE07A" stroke="#5C4330" stroke-width="1.3"/>
+  <!-- Glass rim & golden ribbon tie -->
+  <rect x="21.5" y="17.5" width="21" height="4.5" rx="2.2" fill="#F2C14E" stroke="#5C4330" stroke-width="2"/>
+  <!-- Glass reflection curve -->
+  <path d="M18 33.5 C19 29.5 21.5 26.5 24.5 25" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

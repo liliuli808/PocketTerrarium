@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lk_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#D9983A"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="55" rx="14" ry="3.4" fill="#8C6B4E" fill-opacity="0.15"/>
+  <!-- Shackle -->
+  <path d="M22 29 L22 21.5 C22 15.7 26.5 11.5 32 11.5 C37.5 11.5 42 15.7 42 21.5 L42 29"
+        stroke="#5C4330" stroke-width="7" stroke-linecap="round"/>
+  <path d="M22 29 L22 21.5 C22 15.7 26.5 11.5 32 11.5 C37.5 11.5 42 15.7 42 21.5 L42 29"
+        stroke="#E4D8C8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lock body -->
+  <rect x="15" y="27.5" width="34" height="25.5" rx="7" fill="url(#lk_body)" stroke="#5C4330" stroke-width="2.6"/>
+  <!-- Keyhole -->
+  <circle cx="32" cy="38.5" r="3.4" fill="#5C4330"/>
+  <path d="M32 40.5 L32 46" stroke="#5C4330" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Highlight -->
+  <path d="M20.5 33 L20.5 41" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.65"/>
+</svg>

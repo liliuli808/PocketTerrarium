@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. 生态瓶图鉴 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Godot 4 StyleBoxFlat 可复现样式：纯色/线性渐变 + 圆角 + 描边 + 柔和暖棕投影，无 backdrop-blur */
+    .clay-modal {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.96) 0%, rgba(252, 247, 238, 0.95) 100%);
+      box-shadow: 0 18px 36px rgba(123, 91, 62, 0.22), inset 0 2px 0 rgba(255, 253, 248, 0.95);
+    }
+    .clay-card {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FCF7EE 100%);
+      box-shadow: 0 6px 14px rgba(123, 91, 62, 0.11), inset 0 1.5px 0 rgba(255, 253, 248, 0.95);
+    }
+    .clay-card-locked {
+      background: linear-gradient(180deg, #F5EFE4 0%, #EDE3D2 100%);
+      border: 2px dashed #CBB79C;
+      box-shadow: inset 0 2px 6px rgba(123, 91, 62, 0.06);
+    }
+    .clay-pill {
+      box-shadow: 0 4px 12px rgba(123, 91, 62, 0.14), inset 0 1px 0 rgba(255, 253, 248, 0.9);
+    }
+    .washi-tape {
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.42) 0%, rgba(224, 165, 70, 0.55) 100%);
+      box-shadow: 0 2px 6px rgba(123, 91, 62, 0.12);
+    }
+    .icon-badge-warm {
+      background: linear-gradient(135deg, #FFF4DB 0%, #F6DFB0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(123, 91, 62, 0.10);
+    }
+    .icon-badge-leaf {
+      background: linear-gradient(135deg, #EEF6E8 0%, #D9EACE 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(91, 128, 73, 0.12);
+    }
+    .icon-badge-water {
+      background: linear-gradient(135deg, #EAF5F9 0%, #CEE6F0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(72, 126, 144, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between p-page-margin">
+    <!-- 3D 生态瓶背景与柔和暖色遮罩 -->
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-light-background/60 pointer-events-none"></div>
+
+    <!-- 顶部柔和新生态发现 Toast 横幅 -->
+    <div class="relative z-10 flex justify-center pt-gutter-xs">
+      <div
+        role="status"
+        class="clay-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-cream-bright border-2 border-honey-accent"
+      >
+        <span class="w-2 h-2 rounded-full bg-honey-accent" aria-hidden="true"></span>
+        <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">✦ 新生态发现 · 微光萤火 (8/14)</span>
+      </div>
+    </div>
+
+    <!-- 生态瓶图鉴手账弹窗 -->
+    <main class="relative z-10 my-auto py-gutter-sm">
+      <dialog
+        open
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="codex-title"
+        class="clay-modal relative static m-0 w-full rounded-2xl border-2 border-cream-bright p-gutter-lg text-light-on-surface"
+      >
+        <!-- 顶部纸胶带小装饰 -->
+        <div class="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 rounded-sm -rotate-1 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- 弹窗头部：标题 + 副标题 + 胶囊进度 + 关闭按钮 -->
+        <header class="flex items-start justify-between gap-gutter-md mb-gutter-md pt-gutter-xs">
+          <div class="flex-1">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 id="codex-title" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">生态瓶图鉴</h1>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container border border-honey-accent/40 font-label text-caption-sm text-light-on-primary-container tabular-nums" data-design-text-token="caption-sm">✦ 57%</span>
+            </div>
+            <p class="font-label text-label-md text-light-on-surface-variant mt-gutter-xs tabular-nums" data-design-text-token="label-md">已收集生态组合 8 / 14</p>
+            <!-- 蜂蜜金胶囊进度条 -->
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high border border-light-outline-variant/60 overflow-hidden mt-gutter-sm p-0.5">
+              <div class="h-full w-[57%] rounded-full bg-gradient-to-r from-dew-gold to-honey-accent"></div>
+            </div>
+          </div>
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="关闭图鉴"
+            class="clay-pill shrink-0 w-9 h-9 rounded-full bg-cream-bright border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-95"
+          >
+            <span class="font-label text-label-lg leading-none" aria-hidden="true">✕</span>
+          </button>
+        </header>
+
+        <!-- 筛选胶囊行 -->
+        <nav aria-label="图鉴筛选" class="flex items-center gap-gutter-sm mb-gutter-md">
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-cream-bright border-2 border-honey-accent font-label text-label-md text-light-on-primary-container shadow-sm" data-design-text-token="label-md">
+            全部 <span class="tabular-nums">14</span>
+          </button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+            已发现 <span class="tabular-nums">8</span>
+          </button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+            未发现 <span class="tabular-nums">6</span>
+          </button>
+        </nav>
+
+        <!-- 两列图鉴卡片网格（3 张已发现 + 3 张未发现） -->
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- 已发现 1 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="clay-card h-full rounded-lg border-2 border-cream-bright p-gutter-md flex flex-col gap-gutter-sm"
+          >
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="icon-badge-leaf w-10 h-10 rounded-full flex items-center justify-center text-title-md" aria-hidden="true">🏮</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-caption-sm" data-design-text-token="caption-sm">伴生出</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">微光萤火</h2>
+              <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">灯笼贴近湿润苔藓，夜幕会飞出萤火。</p>
+            </div>
+          </article>
+
+          <!-- 已发现 2 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="clay-card h-full rounded-lg border-2 border-cream-bright p-gutter-md flex flex-col gap-gutter-sm"
+          >
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="icon-badge-warm w-10 h-10 rounded-full flex items-center justify-center text-title-md" aria-hidden="true">🍄</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-caption-sm" data-design-text-token="caption-sm">演变为</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">菌丝森林</h2>
+              <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">三簇蘑菇相连后，地表蔓延温柔孢子。</p>
+            </div>
+          </article>
+
+          <!-- 已发现 3 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="clay-card h-full rounded-lg border-2 border-cream-bright p-gutter-md flex flex-col gap-gutter-sm"
+          >
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="icon-badge-water w-10 h-10 rounded-full flex items-center justify-center text-title-md" aria-hidden="true">💎</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-caption-sm" data-design-text-token="caption-sm">跨层感应</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">晶泉共鸣</h2>
+              <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">地下晶簇唤醒地表溪流，滋润苔藓。</p>
+            </div>
+          </article>
+
+          <!-- 未发现 1 -->
+          <article class="clay-card-locked h-full rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-high/80 flex items-center justify-center text-label-lg" aria-hidden="true">🔒</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-caption-sm" data-design-text-token="caption-sm">未发现</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">？？？</h2>
+              <p class="font-body text-caption-sm text-light-on-surface mt-gutter-xs" data-design-text-token="caption-sm">线索：让『松果小屋』与同伴相邻并保持湿润</p>
+            </div>
+          </article>
+
+          <!-- 未发现 2 -->
+          <article class="clay-card-locked h-full rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-high/80 flex items-center justify-center text-label-lg" aria-hidden="true">🔒</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-caption-sm" data-design-text-token="caption-sm">未发现</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">？？？</h2>
+              <p class="font-body text-caption-sm text-light-on-surface mt-gutter-xs" data-design-text-token="caption-sm">线索：在雨云层下放置两片宽叶蕨类</p>
+            </div>
+          </article>
+
+          <!-- 未发现 3 -->
+          <article class="clay-card-locked h-full rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-high/80 flex items-center justify-center text-label-lg" aria-hidden="true">🔒</div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-caption-sm" data-design-text-token="caption-sm">未发现</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">？？？</h2>
+              <p class="font-body text-caption-sm text-light-on-surface mt-gutter-xs" data-design-text-token="caption-sm">线索：夜间切换后观察浅水池的倒影</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 底部滚动暗示与治愈提示 -->
+        <footer class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between">
+          <span class="font-body text-caption-sm text-light-on-surface" data-design-text-token="caption-sm">轻轻点亮每一个生态奇迹 ✦</span>
+          <span class="font-caption text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">向下滑动查看更多 ↓</span>
+        </footer>
+      </dialog>
+    </main>
+
+    <div class="h-gutter-xs" aria-hidden="true"></div>
+  </div>
+</body>
+</html>

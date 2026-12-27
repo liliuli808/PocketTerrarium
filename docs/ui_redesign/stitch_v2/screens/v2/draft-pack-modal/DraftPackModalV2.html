@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. 灵感补给三选一 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .clay-modal {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.96) 0%, rgba(252, 247, 238, 0.95) 100%);
+      box-shadow: 0 18px 36px rgba(123, 91, 62, 0.22), inset 0 2px 0 rgba(255, 253, 248, 0.95);
+    }
+    .pack-normal {
+      background: linear-gradient(180deg, #FAFBF7 0%, #EEF3E8 100%);
+      border: 2px solid #9DB38A;
+      box-shadow: 0 6px 14px rgba(123, 91, 62, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .pack-selected {
+      background: linear-gradient(180deg, #FFFDF6 0%, #FBECC8 100%);
+      border: 3px solid #E8A93A;
+      box-shadow: 0 10px 24px rgba(232, 169, 58, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .pack-rare {
+      background: linear-gradient(180deg, #FAF6FD 0%, #EFE5FA 100%);
+      border: 2.5px solid #B388EB;
+      box-shadow: 0 8px 18px rgba(179, 136, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 6px 16px rgba(158, 107, 24, 0.28), inset 0 1.5px 0 rgba(255, 248, 235, 0.65);
+    }
+    .badge-n { background-color: #4B6B38; color: #FFFDF8; }
+    .badge-ssr { background-color: #8C5808; color: #FFFDF8; }
+    .badge-sr { background-color: #6B42A3; color: #FFFDF8; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-center p-page-margin">
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-light-background/60 pointer-events-none"></div>
+
+    <main class="relative z-10 my-auto">
+      <dialog
+        open
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="draft-title"
+        class="clay-modal relative static m-0 w-full rounded-2xl border-2 border-cream-bright p-gutter-lg text-light-on-surface"
+      >
+        <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+          <div>
+            <span class="inline-block px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-caption-sm mb-1" data-design-text-token="caption-sm">✦ 生态等级提升 · Lv.3</span>
+            <h1 id="draft-title" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">灵感补给三选一</h1>
+            <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">挑选 1 份补给包，为生态瓶注入新灵感</p>
+          </div>
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="跳过补给"
+            class="w-9 h-9 rounded-full bg-cream-bright border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface active:scale-95"
+          >
+            <span class="font-label text-label-lg leading-none" aria-hidden="true">✕</span>
+          </button>
+        </header>
+
+        <!-- 三张竖向补给卡 -->
+        <div class="grid grid-cols-3 gap-gutter-sm items-center mb-gutter-lg">
+          <!-- 卡 1: 基础补给 -->
+          <article class="pack-normal relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-sm h-full">
+            <span class="badge-n self-center px-gutter-sm py-0.5 rounded-full font-label text-caption-sm">基础</span>
+            <div class="w-12 h-12 mx-auto rounded-full bg-cream-bright flex items-center justify-center text-headline-lg-mobile" aria-hidden="true">🌱</div>
+            <div>
+              <h2 class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">基础补给</h2>
+              <p class="font-caption text-caption-sm text-light-on-surface-variant mt-0.5">森林苔藓基质</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1">
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-light-outline-variant font-caption text-caption-sm text-light-on-surface tabular-nums">🌿 ×2</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-light-outline-variant font-caption text-caption-sm text-light-on-surface tabular-nums">🪨 ×1</span>
+            </div>
+          </article>
+
+          <!-- 卡 2: 精选补给（选中高亮） -->
+          <article class="pack-selected relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-sm h-full">
+            <span class="badge-ssr absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full font-label text-caption-sm whitespace-nowrap shadow-sm">★ 已选 · 精选</span>
+            <span class="badge-ssr self-center mt-1 px-gutter-sm py-0.5 rounded-full font-label text-caption-sm">精选</span>
+            <div class="w-14 h-14 mx-auto rounded-full bg-cream-bright border border-honey-accent flex items-center justify-center text-display-lg-mobile" aria-hidden="true">🏮</div>
+            <div>
+              <h2 class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">精选补给</h2>
+              <p class="font-caption text-caption-sm text-light-on-surface-variant mt-0.5">微光夜游组件</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1">
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-honey-accent/60 font-caption text-caption-sm text-light-on-primary-container tabular-nums">🏮 ×1</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-honey-accent/60 font-caption text-caption-sm text-light-on-primary-container tabular-nums">🍄 ×2</span>
+            </div>
+          </article>
+
+          <!-- 卡 3: 稀有主题 -->
+          <article class="pack-rare relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-sm h-full">
+            <span class="badge-sr self-center px-gutter-sm py-0.5 rounded-full font-label text-caption-sm">稀有主题</span>
+            <div class="w-12 h-12 mx-auto rounded-full bg-cream-bright flex items-center justify-center text-headline-lg-mobile" aria-hidden="true">💎</div>
+            <div>
+              <h2 class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">秘境晶泉</h2>
+              <p class="font-caption text-caption-sm text-light-on-surface-variant mt-0.5">跨层共鸣矿石</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1">
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-light-outline-variant font-caption text-caption-sm text-light-on-surface tabular-nums">💎 ×1</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-cream-bright border border-light-outline-variant font-caption text-caption-sm text-light-on-surface tabular-nums">💧 +20</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 主按钮 -->
+        <footer>
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="clay-btn-primary w-full py-gutter-md rounded-full text-ink font-label text-label-lg border-2 border-cream-bright/50 active:scale-95 transition-transform duration-state-change"
+          >
+            <span data-design-text-token="label-lg">请挑选 1 份补给包加入手牌</span>
+          </button>
+        </footer>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

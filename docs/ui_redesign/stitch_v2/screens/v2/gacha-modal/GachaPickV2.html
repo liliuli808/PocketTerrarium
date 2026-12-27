@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. 三选一翻牌 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .clay-modal {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.96) 0%, rgba(252, 247, 238, 0.95) 100%);
+      box-shadow: 0 18px 36px rgba(123, 91, 62, 0.22), inset 0 2px 0 rgba(255, 253, 248, 0.95);
+    }
+    /* 四档稀有度 StyleBoxFlat */
+    .rarity-r {
+      background: linear-gradient(180deg, #F6FAFD 0%, #E3F0FA 100%);
+      border: 2.5px solid #5E9FD4;
+      box-shadow: 0 6px 16px rgba(94, 159, 212, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .rarity-ssr {
+      background: linear-gradient(180deg, #FFFDF6 0%, #FBECC8 100%);
+      border: 4px solid #E8A93A;
+      box-shadow: 0 10px 26px rgba(232, 169, 58, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+    .rarity-sr {
+      background: linear-gradient(180deg, #FAF6FD 0%, #EFE5FA 100%);
+      border: 3px solid #B388EB;
+      box-shadow: 0 8px 20px rgba(179, 136, 235, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+    }
+    .clay-pill {
+      box-shadow: 0 3px 10px rgba(123, 91, 62, 0.12), inset 0 1px 0 rgba(255, 253, 248, 0.9);
+    }
+    .badge-r { background-color: #2B5E88; color: #FFFDF8; }
+    .badge-sr { background-color: #6B42A3; color: #FFFDF8; }
+    .badge-ssr { background-color: #8C5808; color: #FFFDF8; }
+    .dot-n { border: 2px solid #9DB38A; background-color: #FAFBF7; }
+    .dot-r { border: 2px solid #5E9FD4; background-color: #F6FAFD; }
+    .dot-sr { border: 2px solid #B388EB; background-color: #FAF6FD; }
+    .dot-ssr { border: 2px solid #E8A93A; background-color: #FFFDF6; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-center p-page-margin">
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-light-background/60 pointer-events-none"></div>
+
+    <main class="relative z-10 my-auto">
+      <dialog
+        open
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="pick-title"
+        class="clay-modal relative static m-0 w-full rounded-2xl border-2 border-cream-bright p-gutter-lg text-light-on-surface"
+      >
+        <!-- 顶部精简栏 -->
+        <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+          <h1 id="pick-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">🎁 生态礼盒 · 三选一</h1>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container border border-honey-accent/50 font-label text-caption-sm text-light-on-primary-container tabular-nums" data-design-text-token="caption-sm">第 1 / 5 组 · ●○○○○</span>
+        </header>
+
+        <!-- 露珠/免费/保底小条 -->
+        <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant mb-gutter-md">
+          <span class="font-label text-caption-sm text-light-on-surface tabular-nums" data-design-text-token="caption-sm">💧 1280 · 免费 3/3</span>
+          <span class="font-caption text-caption-sm text-light-on-surface-variant tabular-nums" data-design-text-token="caption-sm">SR 保底 4 · SSR 保底 14</span>
+        </div>
+
+        <p class="text-center font-label text-label-md text-light-on-surface mb-gutter-md" data-design-text-token="label-md">点击翻开礼盒，3 选 1 带走你的心头好</p>
+
+        <!-- 中央 3 张已翻开 RarityCard 并排：左 R、中 SSR、右 SR -->
+        <div class="grid grid-cols-3 gap-gutter-sm items-center mb-gutter-md">
+          <!-- 左：R 卡 -->
+          <article class="rarity-r relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-xs h-full">
+            <div class="flex flex-col items-center gap-1">
+              <span class="badge-r px-1.5 py-0.5 rounded-full font-label text-caption-sm">R · 稀有</span>
+              <div class="w-12 h-12 rounded-full bg-cream-bright flex items-center justify-center text-headline-lg-mobile my-1" aria-hidden="true">🌿</div>
+              <h2 class="font-title text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">银星蕨叶</h2>
+              <span class="font-caption text-caption-sm text-light-on-tertiary-container">地表植物</span>
+              <p class="font-body text-caption-sm text-light-on-surface-variant leading-snug">提升邻近格湿润度与生机。</p>
+            </div>
+            <div class="pt-1 border-t border-light-outline-variant">
+              <span class="font-label text-caption-sm text-light-on-tertiary-container tabular-nums">已拥有 ★2 → ★3</span>
+            </div>
+          </article>
+
+          <!-- 中：SSR 卡（带传说小丝带与星点） -->
+          <article class="rarity-ssr relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-xs h-full">
+            <span class="badge-ssr absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full font-label text-caption-sm whitespace-nowrap shadow-sm">✦ 传说 ✦</span>
+            <div class="flex flex-col items-center gap-1 mt-1">
+              <span class="badge-ssr px-1.5 py-0.5 rounded-full font-label text-caption-sm">SSR · 传说</span>
+              <div class="w-14 h-14 rounded-full bg-cream-bright border border-honey-accent flex items-center justify-center text-display-lg-mobile my-1" aria-hidden="true">🦊</div>
+              <h2 class="font-title text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">星尾小狐</h2>
+              <span class="font-caption text-caption-sm text-light-on-primary-container">秘境萌宠</span>
+              <p class="font-body text-caption-sm text-light-on-surface-variant leading-snug">夜晚巡游点亮整层微光露珠。</p>
+            </div>
+            <div class="pt-1 border-t border-honey-accent/40">
+              <span class="inline-block px-1.5 py-0.5 rounded-full bg-light-primary-container font-label text-caption-sm text-light-on-primary-container">NEW · 新图鉴</span>
+            </div>
+          </article>
+
+          <!-- 右：SR 卡 -->
+          <article class="rarity-sr relative rounded-lg p-gutter-sm flex flex-col justify-between text-center gap-gutter-xs h-full">
+            <div class="flex flex-col items-center gap-1">
+              <span class="badge-sr px-1.5 py-0.5 rounded-full font-label text-caption-sm">SR · 史诗</span>
+              <div class="w-12 h-12 rounded-full bg-cream-bright flex items-center justify-center text-headline-lg-mobile my-1" aria-hidden="true">🔮</div>
+              <h2 class="font-title text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">晨露祝福</h2>
+              <span class="font-caption text-caption-sm text-light-on-surface-variant">肉鸽祝福</span>
+              <p class="font-body text-caption-sm text-light-on-surface-variant leading-snug">每次封瓶额外收获 15% 露珠。</p>
+            </div>
+            <div class="pt-1 border-t border-light-outline-variant">
+              <span class="font-label text-caption-sm text-light-on-surface tabular-nums">祝福 Lv.1 → Lv.2</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 稀有度描边图例 + 一键挑选次按钮 -->
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+          <div class="flex items-center gap-1.5 font-caption text-caption-sm text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-0.5"><span class="w-2.5 h-2.5 rounded-full dot-n"></span>N</span>
+            <span class="inline-flex items-center gap-0.5"><span class="w-2.5 h-2.5 rounded-full dot-r"></span>R</span>
+            <span class="inline-flex items-center gap-0.5"><span class="w-2.5 h-2.5 rounded-full dot-sr"></span>SR</span>
+            <span class="inline-flex items-center gap-0.5"><span class="w-2.5 h-2.5 rounded-full dot-ssr"></span>SSR</span>
+          </div>
+          <button type="button" class="clay-pill px-gutter-md py-gutter-xs rounded-full bg-cream-bright border-2 border-honey-accent font-label text-caption-sm text-light-on-primary-container active:scale-95" data-design-text-token="caption-sm">
+            ⚡ 一键挑选最优礼盒
+          </button>
+        </div>
+
+        <!-- 底部禁用/紧凑态双按钮 -->
+        <footer class="grid grid-cols-2 gap-gutter-sm opacity-60">
+          <button type="button" disabled class="py-gutter-sm px-gutter-sm rounded-full bg-light-surface-container-highest text-light-on-surface font-label text-caption-sm cursor-not-allowed" data-design-text-token="caption-sm">
+            🎁 免费单抽 (进行中)
+          </button>
+          <button type="button" disabled class="py-gutter-sm px-gutter-sm rounded-full bg-light-surface-container-highest text-light-on-surface font-label text-caption-sm cursor-not-allowed" data-design-text-token="caption-sm">
+            🌟 五连抽 (进行中)
+          </button>
+        </footer>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "order_01_waterfall",
+    "client_name": "猫头鹰邮差",
+    "title": "山涧第一声水响",
+    "story": "飞了一整晚，好想听见微缩瀑布哗哗流淌的声音呀。",
+    "bottle_id": "lightbulb",
+    "override_radius": null,
+    "reward_dew": 80,
+    "unlock_item_id": "flower_red",
+    "conditions": [
+      {"type": "require_elevation", "min_height": 2, "label": "堆出 2 层高的小山坡"},
+      {"type": "require_waterfall", "min_count": 1, "label": "造出至少 1 条流动小瀑布"},
+      {"type": "min_item_count", "item_id": "glow_mushroom", "count": 1, "label": "长出 1 处荧光苔藓菇"}
+    ]
+  },
+  {
+    "id": "order_02_cozy_cat",
+    "client_name": "瞌睡棕熊",
+    "title": "暖烘烘的炉边午睡",
+    "story": "冬天快到了，帮我做一个有烤火小猫和温泉雾气的小世界吧，记得喂饱小猫！",
+    "bottle_id": "grand_jar",
+    "override_radius": 2,
+    "reward_dew": 120,
+    "unlock_item_id": "flower_white",
+    "conditions": [
+      {"type": "min_item_count", "item_id": "cat", "count": 1, "label": "吸引 1 只打盹小橘猫"},
+      {"type": "min_item_count", "item_id": "steam", "count": 1, "label": "产生 1 处暖意温泉雾"},
+      {"type": "min_fed_creatures", "count": 1, "label": "用小镊子亲手喂食 1 次小动物"}
+    ]
+  },
+  {
+    "id": "order_03_hybrid_garden",
+    "client_name": "花店垂耳兔",
+    "title": "玻璃茶杯里的粉红奇迹",
+    "story": "听说把红花和白花种在一起细心浇水，就能开出梦幻的樱粉花呢！",
+    "bottle_id": "teacup",
+    "override_radius": null,
+    "reward_dew": 160,
+    "unlock_item_id": "sakura_tree",
+    "conditions": [
+      {"type": "min_item_count", "item_id": "flower_pink", "count": 1, "label": "杂交培育出 1 朵樱粉花"},
+      {"type": "min_item_count", "item_id": "firefly", "count": 1, "label": "唤出 1 群林间萤火虫"},
+      {"type": "forbid_item", "item_id": "soil", "label": "杯内不能留有干燥泥土"}
+    ]
+  },
+  {
+    "id": "order_04_bridge_lake",
+    "client_name": "旅行小青蛙",
+    "title": "宽阔的林间大湖",
+    "story": "我想在一座带小木桥的湖里划船，顺便看看发光的大树屋！",
+    "bottle_id": "grand_jar",
+    "override_radius": 3,
+    "reward_dew": 200,
+    "unlock_item_id": "capybara",
+    "conditions": [
+      {"type": "require_cluster", "cluster_type": "forest_lake", "label": "3 格相连水洼合成【林间大湖】"},
+      {"type": "require_cluster", "cluster_type": "spirit_treehouse", "label": "3 棵相邻松树合成【精灵树屋】"},
+      {"type": "min_item_count", "item_id": "frog", "count": 1, "label": "迎来 1 只荷叶小青蛙"}
+    ]
+  },
+  {
+    "id": "order_05_twin_worlds",
+    "client_name": "星象师狐狸",
+    "title": "双生药水瓶的微光",
+    "story": "在这只奇妙的双室瓶里，一边种满治愈秘境，一边绽放传说中的星光玫瑰吧。",
+    "bottle_id": "potion_flask",
+    "override_radius": null,
+    "reward_dew": 300,
+    "unlock_item_id": null,
+    "conditions": [
+      {"type": "min_item_count", "item_id": "star_rose", "count": 1, "label": "培育出传说级【星光玫瑰】"},
+      {"type": "require_waterfall", "min_count": 1, "label": "引入 1 条跨越地形的小瀑布"},
+      {"type": "min_item_count", "item_id": "glow_mushroom", "count": 2, "label": "点亮 2 处荧光苔藓菇"}
+    ]
+  }
+]

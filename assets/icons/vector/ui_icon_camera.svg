@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cm_top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#EFE0C7"/>
+    </linearGradient>
+    <linearGradient id="cm_bot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C99B6E"/>
+      <stop offset="100%" stop-color="#9E6E44"/>
+    </linearGradient>
+    <radialGradient id="cm_lens" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B8E4F2"/>
+      <stop offset="55%" stop-color="#5B95B0"/>
+      <stop offset="100%" stop-color="#365A70"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="54" rx="21" ry="3.8" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Shutter button -->
+  <rect x="15" y="14" width="8" height="6" rx="2.5" fill="#E07A5F" stroke="#5C4330" stroke-width="2.2"/>
+  <!-- Top prism hump -->
+  <path d="M24 19 L27.5 13.5 C28.2 12.5 29.4 12 30.6 12 L37.4 12 C38.6 12 39.8 12.5 40.5 13.5 L44 19 Z"
+        fill="url(#cm_top)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Camera body base -->
+  <rect x="9.5" y="18.5" width="45" height="32.5" rx="8" fill="url(#cm_bot)" stroke="#5C4330" stroke-width="2.5"/>
+  <!-- Top cream leather band -->
+  <path d="M17.5 18.5 L46.5 18.5 C50.9 18.5 54.5 22.1 54.5 26.5 L54.5 28.5 L9.5 28.5 L9.5 26.5 C9.5 22.1 13.1 18.5 17.5 18.5 Z"
+        fill="url(#cm_top)" stroke="#5C4330" stroke-width="2.4"/>
+  <!-- Flash dot -->
+  <circle cx="46.5" cy="23.5" r="2.5" fill="#F2C14E" stroke="#5C4330" stroke-width="1.6"/>
+  <!-- Outer lens ring -->
+  <circle cx="32" cy="35.5" r="11.2" fill="#FFF8EB" stroke="#5C4330" stroke-width="2.4"/>
+  <!-- Glass lens -->
+  <circle cx="32" cy="35.5" r="7.6" fill="url(#cm_lens)" stroke="#5C4330" stroke-width="2"/>
+  <!-- Lens reflections -->
+  <ellipse cx="29.2" cy="32.6" rx="2.7" ry="1.7" transform="rotate(-35 29.2 32.6)" fill="#FFFFFF" fill-opacity="0.85"/>
+  <circle cx="35.2" cy="38.2" r="1.3" fill="#FFFFFF" fill-opacity="0.6"/>
+</svg>

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "pack_meadow_start",
+    "name": "青草花甸包",
+    "rarity": "common",
+    "weight": 30,
+    "requires_layer": 0,
+    "desc": "铺开生机勃勃的林间花地。",
+    "items": [
+      {"item_id": "soil", "count": 2},
+      {"item_id": "water", "count": 2},
+      {"item_id": "flower_red", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_mountain_falls",
+    "name": "山涧叠瀑包",
+    "rarity": "common",
+    "weight": 28,
+    "requires_layer": 0,
+    "desc": "用来堆高小山坡、引出清脆瀑布的绝佳组合。",
+    "items": [
+      {"item_id": "rock", "count": 2},
+      {"item_id": "soil", "count": 2},
+      {"item_id": "water", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_pine_woods",
+    "name": "松林奇观包",
+    "rarity": "common",
+    "weight": 26,
+    "requires_layer": 0,
+    "desc": "凑齐三棵松树，看看树冠间会浮现什么？",
+    "items": [
+      {"item_id": "pine", "count": 3},
+      {"item_id": "lantern", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_night_glow",
+    "name": "萤火夏夜包",
+    "rarity": "common",
+    "weight": 24,
+    "requires_layer": 0,
+    "desc": "点亮夜晚微光，附赠一包小猫最爱的零食。",
+    "items": [
+      {"item_id": "lantern", "count": 2},
+      {"item_id": "rock", "count": 1},
+      {"item_id": "water", "count": 1},
+      {"item_id": "snack_fish", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_cozy_camp",
+    "name": "炉边暖屋包",
+    "rarity": "uncommon",
+    "weight": 18,
+    "requires_layer": 0,
+    "desc": "搭起林间木屋与篝火，迎接爱烤火的小橘猫。",
+    "items": [
+      {"item_id": "cabin", "count": 1},
+      {"item_id": "campfire", "count": 1},
+      {"item_id": "snack_fish", "count": 2}
+    ]
+  },
+  {
+    "id": "pack_flower_breeder",
+    "name": "园艺杂交包",
+    "rarity": "uncommon",
+    "weight": 18,
+    "requires_layer": 0,
+    "desc": "红花与白花齐聚，记得拿小喷壶细心浇灌。",
+    "items": [
+      {"item_id": "flower_red", "count": 2},
+      {"item_id": "flower_white", "count": 2},
+      {"item_id": "water", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_lake_builder",
+    "name": "三泉汇湖包",
+    "rarity": "uncommon",
+    "weight": 16,
+    "requires_layer": 0,
+    "desc": "一口气备齐三片清泉，直通带木桥的林间大湖！",
+    "items": [
+      {"item_id": "water", "count": 3},
+      {"item_id": "rock", "count": 1},
+      {"item_id": "snack_berry", "count": 2}
+    ]
+  },
+  {
+    "id": "pack_milk_frog",
+    "name": "青蛙嬉水包",
+    "rarity": "uncommon",
+    "weight": 18,
+    "requires_layer": 0,
+    "desc": "迎进活泼可爱的小青蛙，再添一点花草与甜果。",
+    "items": [
+      {"item_id": "frog", "count": 1},
+      {"item_id": "soil", "count": 2},
+      {"item_id": "water", "count": 1},
+      {"item_id": "snack_berry", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_sakura_onsen",
+    "name": "京都樱汤包",
+    "rarity": "rare",
+    "weight": 10,
+    "requires_layer": 0,
+    "desc": "稀有主题补给！樱花与温泉热气能召唤泡汤水豚。",
+    "items": [
+      {"item_id": "sakura_tree", "count": 2},
+      {"item_id": "water", "count": 1},
+      {"item_id": "campfire", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_underground_dig",
+    "name": "地底秘泉包",
+    "rarity": "uncommon",
+    "weight": 20,
+    "requires_layer": -1,
+    "desc": "专属地下剖面层！暗泉与水晶默默滋养上方地表。",
+    "items": [
+      {"item_id": "underground_spring", "count": 1},
+      {"item_id": "glow_crystal", "count": 2},
+      {"item_id": "root_burrow", "count": 1}
+    ]
+  },
+  {
+    "id": "pack_sky_dream",
+    "name": "云端浮梦包",
+    "rarity": "rare",
+    "weight": 16,
+    "requires_layer": 1,
+    "desc": "专属云端树冠层！白云细雨、热气球与浮空星石。",
+    "items": [
+      {"item_id": "floating_cloud", "count": 2},
+      {"item_id": "mini_balloon", "count": 1},
+      {"item_id": "sky_island", "count": 1}
+    ]
+  }
+]

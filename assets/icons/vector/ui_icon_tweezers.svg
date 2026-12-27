@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tw_wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2CFA0"/>
+      <stop offset="55%" stop-color="#D49E66"/>
+      <stop offset="100%" stop-color="#A87242"/>
+    </linearGradient>
+    <radialGradient id="tw_berry" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FF9E8D"/>
+      <stop offset="60%" stop-color="#E25B4B"/>
+      <stop offset="100%" stop-color="#B03A2E"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="55" rx="16" ry="3.5" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Upper tweezer arm -->
+  <path d="M49 12 C51 10 54 13 52 15.5 L25 36.5 C23.2 37.8 21 36.2 22.2 34.2 L46 13.5 Z"
+        fill="url(#tw_wood)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Lower tweezer arm -->
+  <path d="M49 12 C51.5 12.5 53.5 14.8 52 17.2 L32.5 46 C31.2 47.8 28.8 46.5 29.6 44.5 L46.5 15 Z"
+        fill="url(#tw_wood)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Joint cap -->
+  <circle cx="49.2" cy="14.5" r="4.2" fill="#F2C14E" stroke="#5C4330" stroke-width="2.2"/>
+  <!-- Cute forest berry held between tips -->
+  <circle cx="20.5" cy="43.5" r="7.5" fill="url(#tw_berry)" stroke="#5C4330" stroke-width="2.4"/>
+  <!-- Berry leaf crown -->
+  <path d="M18.5 36.5 C16.5 33 19.5 31.5 21 34 C22.5 31.5 25.5 33 23.5 36.5 Z"
+        fill="#7FA96B" stroke="#5C4330" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Berry highlight -->
+  <ellipse cx="18" cy="41" rx="2.3" ry="1.4" transform="rotate(-35 18 41)" fill="#FFFFFF" fill-opacity="0.8"/>
+</svg>

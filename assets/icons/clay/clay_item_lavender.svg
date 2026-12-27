@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <path d="M24 40 V56" fill="none" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M32 34 V56" fill="none" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M40 40 V56" fill="none" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="24" cy="22" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="30" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="38" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="16" rx="4.5" ry="5.5" fill="#D6C6EA" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="24" rx="4.5" ry="5.5" fill="#D6C6EA" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="32" rx="4.5" ry="5.5" fill="#D6C6EA" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="22" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="30" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="38" rx="4.5" ry="5.5" fill="#B89FD4" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="18" cy="50" rx="4.5" ry="8.5" fill="#8CB37D" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-40 18 50)"/>
+  <ellipse cx="46" cy="50" rx="4.5" ry="8.5" fill="#8CB37D" stroke="#5B4231" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(40 46 50)"/>
+</svg>

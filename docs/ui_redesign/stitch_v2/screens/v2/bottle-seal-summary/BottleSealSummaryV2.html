@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. 封瓶珍藏手账 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .journal-modal {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FCF5E8 100%);
+      box-shadow: 0 20px 42px rgba(123, 91, 62, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+    .wax-stamp {
+      background: linear-gradient(135deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 4px 12px rgba(158, 107, 24, 0.35), inset 0 1.5px 0 rgba(255, 248, 235, 0.6);
+    }
+    .washi-ribbon {
+      background: linear-gradient(90deg, rgba(127, 169, 107, 0.32) 0%, rgba(127, 169, 107, 0.5) 100%);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 6px 16px rgba(158, 107, 24, 0.28), inset 0 1.5px 0 rgba(255, 248, 235, 0.65);
+    }
+    .clay-pill {
+      box-shadow: 0 4px 10px rgba(123, 91, 62, 0.12), inset 0 1px 0 rgba(255, 253, 248, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-center p-page-margin">
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-light-background/60 pointer-events-none"></div>
+
+    <main class="relative z-10 my-auto">
+      <dialog
+        open
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="seal-title"
+        class="journal-modal relative static m-0 w-full rounded-2xl border-2 border-cream-bright p-gutter-xl text-light-on-surface"
+      >
+        <!-- 顶部绿意纸胶带装饰 -->
+        <div class="washi-ribbon absolute -top-2.5 left-1/2 -translate-x-1/2 w-24 h-4 rounded-sm rotate-1 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- 证书手账内框 -->
+        <div class="relative rounded-xl border-2 border-dashed border-light-outline-variant p-gutter-md bg-cream-bright/70">
+          <!-- 右上角火漆印章徽章 -->
+          <div class="wax-stamp absolute -top-3 -right-3 w-14 h-14 rounded-full border-2 border-cream-bright flex flex-col items-center justify-center rotate-12 text-ink">
+            <span class="font-label text-caption-sm leading-none">珍藏</span>
+            <span class="font-caption text-caption-sm leading-none mt-0.5">✦ S ✦</span>
+          </div>
+
+          <header class="text-center mb-gutter-md">
+            <span class="inline-block px-gutter-md py-0.5 rounded-full bg-light-primary-container border border-honey-accent/40 font-label text-caption-sm text-light-on-primary-container mb-gutter-xs" data-design-text-token="caption-sm">封瓶珍藏手账</span>
+            <h1 id="seal-title" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">林间微光 · 第 3 瓶</h1>
+            <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">已永久录入阳光窗台博古架</p>
+          </header>
+
+          <!-- 统计行 -->
+          <ul class="flex flex-col gap-gutter-sm mb-gutter-md">
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-cream-bright border border-light-outline-variant/70">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">🌿 生态活力评分</span>
+              <span class="font-title text-label-lg text-light-on-secondary-container tabular-nums" data-design-text-token="label-lg">92 / 100</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-cream-bright border border-light-outline-variant/70">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">✨ 点亮生态组合</span>
+              <span class="font-title text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">4 组新奇迹</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-cream-bright border border-light-outline-variant/70">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">🦊 瓶内小住客</span>
+              <span class="font-title text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">3 位伙伴</span>
+            </li>
+          </ul>
+
+          <!-- 结算露珠奖励条 -->
+          <div class="rounded-lg bg-light-primary-container border-2 border-honey-accent/60 p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="text-headline-lg-mobile" aria-hidden="true">💧</span>
+              <div>
+                <p class="font-caption text-caption-sm text-light-on-surface-variant" data-design-text-token="caption-sm">本次封瓶结算露珠</p>
+                <p class="font-headline text-title-md text-light-on-primary-container tabular-nums" data-design-text-token="title-md">+165 露珠</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-cream-bright font-label text-caption-sm text-light-on-primary-container" data-design-text-token="caption-sm">含完美加成</span>
+          </div>
+        </div>
+
+        <!-- 底部双按钮 -->
+        <footer class="flex flex-col gap-gutter-sm mt-gutter-lg">
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="clay-btn-primary w-full py-gutter-md rounded-full text-ink font-label text-label-lg border-2 border-cream-bright/50 active:scale-95 transition-transform duration-state-change"
+          >
+            <span data-design-text-token="label-lg">开启新一瓶探索</span>
+          </button>
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="clay-pill w-full py-gutter-md rounded-full bg-cream-bright border-2 border-light-outline-variant text-light-on-surface font-label text-label-lg active:scale-95 transition-transform duration-state-change"
+          >
+            <span data-design-text-token="label-lg">留在本瓶观赏</span>
+          </button>
+        </footer>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

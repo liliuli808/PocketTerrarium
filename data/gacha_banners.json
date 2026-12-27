@@ -1,0 +1,50 @@
+{
+  "global_pity": {
+    "daily_free_pulls": 3,
+    "first_pull_min_rarity": "R",
+    "third_pull_guaranteed_animal": true,
+    "sr_pity_every": 5,
+    "ssr_pity_every": 15,
+    "five_pull_discount": 0.9,
+    "five_pull_min_one_r_plus": true
+  },
+  "blessing_cards": [
+    {"id": "bless_water_splash", "rarity": "R", "key": "water_splash_boost", "value_per_level": 0.30, "max_level": 5, "name": "祝福：润泽喷雾", "desc": "喷壶催熟效率 +30%，并溅射滋润周围 6 格。"},
+    {"id": "bless_bubble_crit", "rarity": "R", "key": "bubble_crit_chance", "value_per_level": 0.20, "max_level": 5, "name": "祝福：晨露暴击", "desc": "滑屏收集泡泡时 +20% 概率暴击双倍露珠！"},
+    {"id": "bless_visitor_magnet", "rarity": "SR", "key": "visitor_rate_boost", "value_per_level": 0.25, "max_level": 4, "name": "祝福：好客风铃", "desc": "随机奇遇与高稀有度动物来访概率 +25%！"},
+    {"id": "bless_offline_jar", "rarity": "SR", "key": "offline_cap_and_rate", "value_per_level": 0.25, "max_level": 5, "name": "祝福：星光储露瓶", "desc": "离线挂机上限 +2 小时且离线收益 +25%。"},
+    {"id": "bless_golden_rain", "rarity": "SSR", "key": "golden_rain_frenzy", "value_per_level": 1.0, "max_level": 3, "name": "传说祝福：黄金星露雨", "desc": "浇水有概率触发 30 秒黄金雨：全瓶产泡 ×3、幼苗飞速绽放！"}
+  ],
+  "banners": [
+    {
+      "id": "banner_forest_mix",
+      "name": "综合森林礼盒",
+      "desc": "植物、建筑、萌宠与肉鸽祝福全包含，新手最划算的三选一礼盒！",
+      "base_cost_dew": 80,
+      "cost_step_dew": 15,
+      "max_cost_dew": 600,
+      "rarity_weights": {"N": 48, "R": 32, "SR": 15, "SSR": 5},
+      "pool_categories": ["terrain", "plant", "building", "animal", "consumable", "blessing"]
+    },
+    {
+      "id": "banner_botany_greenhouse",
+      "name": "园艺温室种子袋",
+      "desc": "专注开出各种稀有花草树木、建筑奇观与魔法催熟露。",
+      "base_cost_dew": 100,
+      "cost_step_dew": 20,
+      "max_cost_dew": 750,
+      "rarity_weights": {"N": 42, "R": 35, "SR": 17, "SSR": 6},
+      "pool_categories": ["plant", "building", "consumable"]
+    },
+    {
+      "id": "banner_pet_footprint",
+      "name": "萌宠脚印邀请函",
+      "desc": "超高概率迎来 N~SSR 各级可爱小动物（重复抽中自动升星）！",
+      "base_cost_dew": 180,
+      "cost_step_dew": 30,
+      "max_cost_dew": 1000,
+      "rarity_weights": {"N": 35, "R": 35, "SR": 22, "SSR": 8},
+      "pool_categories": ["animal", "consumable"]
+    }
+  ]
+}

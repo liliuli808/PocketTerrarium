@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shf_wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DEB07E"/>
+      <stop offset="100%" stop-color="#B07A4B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="55.5" rx="22" ry="3.5" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Left mini jar on top shelf -->
+  <rect x="17" y="13.5" width="7" height="3.5" rx="1.5" fill="#C9925B" stroke="#5C4330" stroke-width="1.8"/>
+  <circle cx="20.5" cy="24.5" r="7.5" fill="#DCEEF5" stroke="#5C4330" stroke-width="2.2"/>
+  <path d="M15 27.5 C17 25 24 25 26 27.5 C24.5 30.5 16.5 30.5 15 27.5 Z" fill="#7FA96B"/>
+  <!-- Right mini jar on top shelf -->
+  <rect x="39" y="15.5" width="7" height="3.5" rx="1.5" fill="#C9925B" stroke="#5C4330" stroke-width="1.8"/>
+  <rect x="36.5" y="19" width="12" height="13" rx="5.5" fill="#E6F4EE" stroke="#5C4330" stroke-width="2.2"/>
+  <circle cx="42.5" cy="26.5" r="3.2" fill="#F2B5D4"/>
+  <!-- Top wood shelf board -->
+  <rect x="8.5" y="31.5" width="47" height="6" rx="3" fill="url(#shf_wood)" stroke="#5C4330" stroke-width="2.4"/>
+  <!-- Small jar on bottom shelf -->
+  <circle cx="32" cy="43.5" r="5.5" fill="#FCEBC8" stroke="#5C4330" stroke-width="2.1"/>
+  <circle cx="32" cy="44.2" r="2.2" fill="#7FA96B"/>
+  <!-- Bottom wood shelf board -->
+  <rect x="11.5" y="48" width="41" height="5.5" rx="2.7" fill="url(#shf_wood)" stroke="#5C4330" stroke-width="2.4"/>
+</svg>

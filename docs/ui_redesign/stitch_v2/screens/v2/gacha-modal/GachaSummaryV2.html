@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. 五连抽收获汇总 v2 — 掌中生态瓶</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .clay-modal {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.96) 0%, rgba(252, 247, 238, 0.95) 100%);
+      box-shadow: 0 18px 36px rgba(123, 91, 62, 0.22), inset 0 2px 0 rgba(255, 253, 248, 0.95);
+    }
+    .row-ssr {
+      background: linear-gradient(90deg, rgba(232, 169, 58, 0.16) 0%, #FFFDF8 100%);
+      border: 1.5px solid rgba(232, 169, 58, 0.55);
+    }
+    .row-sr {
+      background: linear-gradient(90deg, rgba(179, 136, 235, 0.14) 0%, #FFFDF8 100%);
+      border: 1.5px solid rgba(179, 136, 235, 0.45);
+    }
+    .row-r {
+      background: linear-gradient(90deg, rgba(94, 159, 212, 0.12) 0%, #FFFDF8 100%);
+      border: 1.5px solid rgba(94, 159, 212, 0.4);
+    }
+    .row-n {
+      background: linear-gradient(90deg, rgba(157, 179, 138, 0.12) 0%, #FFFDF8 100%);
+      border: 1.5px solid rgba(157, 179, 138, 0.45);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #F6CE6E 0%, #EBB850 100%);
+      box-shadow: 0 6px 16px rgba(158, 107, 24, 0.28), inset 0 1.5px 0 rgba(255, 248, 235, 0.65);
+    }
+    .clay-pill {
+      box-shadow: 0 4px 10px rgba(123, 91, 62, 0.12), inset 0 1px 0 rgba(255, 253, 248, 0.9);
+    }
+    .stripe-ssr { background-color: #E8A93A; }
+    .stripe-sr { background-color: #B388EB; }
+    .stripe-r { background-color: #5E9FD4; }
+    .stripe-n { background-color: #9DB38A; }
+    .badge-ssr { background-color: #8C5808; color: #FFFDF8; }
+    .badge-sr { background-color: #6B42A3; color: #FFFDF8; }
+    .badge-r { background-color: #2B5E88; color: #FFFDF8; }
+    .badge-n { background-color: #4B6B38; color: #FFFDF8; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-center p-page-margin">
+    <img
+      src="../../../images/terrarium_bottle_day.jpg"
+      alt="掌中生态瓶背景"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+    >
+    <div class="absolute inset-0 bg-light-background/60 pointer-events-none"></div>
+
+    <main class="relative z-10 my-auto">
+      <dialog
+        open
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="summary-title"
+        class="clay-modal relative static m-0 w-full rounded-2xl border-2 border-cream-bright p-gutter-lg text-light-on-surface"
+      >
+        <!-- 顶部彩纸星点装饰与标题 -->
+        <header class="relative text-center mb-gutter-md pt-gutter-xs">
+          <div class="flex justify-center gap-gutter-lg text-caption-sm text-light-on-primary-container mb-1" aria-hidden="true">
+            <span>✦</span><span>🎉</span><span>✧</span>
+          </div>
+          <h1 id="summary-title" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">🎉 本次礼盒收获</h1>
+          <p class="font-body text-caption-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="caption-sm">已全部收入你的生态手账背包</p>
+        </header>
+
+        <!-- 5 行 ResultRow 列表 -->
+        <ul class="flex flex-col gap-gutter-sm mb-gutter-md">
+          <!-- Row 1: SSR -->
+          <li class="row-ssr relative overflow-hidden rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="stripe-ssr absolute left-0 top-0 bottom-0 w-1.5" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm pl-1">
+              <span class="badge-ssr px-1.5 py-0.5 rounded-full font-label text-caption-sm">SSR</span>
+              <span class="text-title-md" aria-hidden="true">🦊</span>
+              <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">星尾小狐</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container font-label text-caption-sm text-light-on-primary-container" data-design-text-token="caption-sm">NEW</span>
+          </li>
+
+          <!-- Row 2: SR -->
+          <li class="row-sr relative overflow-hidden rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="stripe-sr absolute left-0 top-0 bottom-0 w-1.5" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm pl-1">
+              <span class="badge-sr px-1.5 py-0.5 rounded-full font-label text-caption-sm">SR</span>
+              <span class="text-title-md" aria-hidden="true">🔮</span>
+              <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">晨露祝福</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container font-label text-caption-sm text-light-on-surface tabular-nums" data-design-text-token="caption-sm">祝福 Lv.2</span>
+          </li>
+
+          <!-- Row 3: R -->
+          <li class="row-r relative overflow-hidden rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="stripe-r absolute left-0 top-0 bottom-0 w-1.5" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm pl-1">
+              <span class="badge-r px-1.5 py-0.5 rounded-full font-label text-caption-sm">R</span>
+              <span class="text-title-md" aria-hidden="true">🌿</span>
+              <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">银星蕨叶</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container font-label text-caption-sm text-light-on-tertiary-container tabular-nums" data-design-text-token="caption-sm">★2 升星</span>
+          </li>
+
+          <!-- Row 4: R -->
+          <li class="row-r relative overflow-hidden rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="stripe-r absolute left-0 top-0 bottom-0 w-1.5" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm pl-1">
+              <span class="badge-r px-1.5 py-0.5 rounded-full font-label text-caption-sm">R</span>
+              <span class="text-title-md" aria-hidden="true">🏮</span>
+              <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">暖光小灯笼</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container font-label text-caption-sm text-light-on-primary-container tabular-nums" data-design-text-token="caption-sm">满星转化 +50💧</span>
+          </li>
+
+          <!-- Row 5: N -->
+          <li class="row-n relative overflow-hidden rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="stripe-n absolute left-0 top-0 bottom-0 w-1.5" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm pl-1">
+              <span class="badge-n px-1.5 py-0.5 rounded-full font-label text-caption-sm">N</span>
+              <span class="text-title-md" aria-hidden="true">🪨</span>
+              <span class="font-title text-label-md text-light-on-surface" data-design-text-token="label-md">圆润鹅卵石</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container font-label text-caption-sm text-light-on-primary-container tabular-nums" data-design-text-token="caption-sm">满星转化 +30💧</span>
+          </li>
+        </ul>
+
+        <!-- 底部汇总胶囊 -->
+        <div class="flex justify-center mb-gutter-md">
+          <span class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary-container border border-honey-accent/50 font-label text-label-md text-light-on-primary-container tabular-nums" data-design-text-token="label-md">
+            共 5 件 · 露珠返还 +80 💧
+          </span>
+        </div>
+
+        <!-- 底部双按钮 -->
+        <footer class="flex items-center gap-gutter-sm">
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="clay-btn-primary flex-1 py-gutter-md rounded-full text-ink font-label text-label-lg border-2 border-cream-bright/50 active:scale-95 transition-transform duration-state-change"
+          >
+            <span data-design-text-token="label-lg">收下礼物</span>
+          </button>
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="clay-pill px-gutter-xl py-gutter-md rounded-full bg-cream-bright border-2 border-light-outline-variant text-light-on-surface font-label text-label-lg active:scale-95 transition-transform duration-state-change"
+          >
+            <span data-design-text-token="label-lg">再抽一次</span>
+          </button>
+        </footer>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>

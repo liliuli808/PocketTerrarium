@@ -1,0 +1,74 @@
+[
+  {
+    "id": "grand_jar",
+    "name": "成长大生态瓶",
+    "mesh_type": "grand_jar",
+    "grid_mode": "hex_radius",
+    "initial_radius": 2,
+    "max_radius": 4,
+    "supports_vertical_layers": true,
+    "unlock_cost": 0,
+    "description": "可从 19 格逐步扩建至 61 格并解锁地下/云端三层的主力生态瓶。",
+    "tiles": [],
+    "preset_tiles": []
+  },
+  {
+    "id": "lightbulb",
+    "name": "复古旧灯泡",
+    "mesh_type": "lightbulb",
+    "grid_mode": "custom_tiles",
+    "initial_radius": 2,
+    "max_radius": 2,
+    "supports_vertical_layers": false,
+    "unlock_cost": 0,
+    "description": "上宽下窄的 13 格迷你灯泡瓶，非常适合依坡造瀑布。",
+    "tiles": [
+      {"q": 0, "r": -2}, {"q": 1, "r": -2},
+      {"q": -1, "r": -1}, {"q": 0, "r": -1}, {"q": 1, "r": -1}, {"q": 2, "r": -1},
+      {"q": -1, "r": 0}, {"q": 0, "r": 0}, {"q": 1, "r": 0},
+      {"q": -1, "r": 1}, {"q": 0, "r": 1},
+      {"q": -1, "r": 2}, {"q": 0, "r": 2}
+    ],
+    "preset_tiles": [
+      {"q": 0, "r": -2, "item_id": "rock", "elevation": 2, "locked": true}
+    ]
+  },
+  {
+    "id": "teacup",
+    "name": "午后玻璃茶杯",
+    "mesh_type": "teacup",
+    "grid_mode": "custom_tiles",
+    "initial_radius": 3,
+    "max_radius": 3,
+    "supports_vertical_layers": false,
+    "unlock_cost": 120,
+    "description": "宽阔雅致的 15 格透明茶杯，杯心立着一块天然山石。",
+    "tiles": [
+      {"q": -1, "r": -1}, {"q": 0, "r": -1}, {"q": 1, "r": -1}, {"q": 2, "r": -1}, {"q": 3, "r": -1},
+      {"q": -2, "r": 0}, {"q": -1, "r": 0}, {"q": 0, "r": 0}, {"q": 1, "r": 0}, {"q": 2, "r": 0}, {"q": 3, "r": 0},
+      {"q": -2, "r": 1}, {"q": -1, "r": 1}, {"q": 0, "r": 1}, {"q": 1, "r": 1}
+    ],
+    "preset_tiles": [
+      {"q": 0, "r": 0, "item_id": "rock", "elevation": 2, "locked": true}
+    ]
+  },
+  {
+    "id": "potion_flask",
+    "name": "双室药水瓶",
+    "mesh_type": "potion_flask",
+    "grid_mode": "custom_tiles",
+    "initial_radius": 2,
+    "max_radius": 2,
+    "supports_vertical_layers": false,
+    "unlock_cost": 200,
+    "description": "左右双岛由中间窄桥相连的 11 格奇妙空间。",
+    "tiles": [
+      {"q": -2, "r": 0}, {"q": -2, "r": 1}, {"q": -1, "r": -1}, {"q": -1, "r": 0}, {"q": -1, "r": 1},
+      {"q": 0, "r": 0},
+      {"q": 1, "r": -1}, {"q": 1, "r": 0}, {"q": 1, "r": 1}, {"q": 2, "r": -1}, {"q": 2, "r": 0}
+    ],
+    "preset_tiles": [
+      {"q": 0, "r": 0, "item_id": "soil", "elevation": 1, "locked": false}
+    ]
+  }
+]

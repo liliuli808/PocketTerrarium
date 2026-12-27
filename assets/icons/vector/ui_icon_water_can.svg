@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wc_body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8DCE8"/>
+      <stop offset="55%" stop-color="#76B5C9"/>
+      <stop offset="100%" stop-color="#538FA6"/>
+    </linearGradient>
+    <linearGradient id="wc_rose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#DF9E3B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="29" cy="54.5" rx="18" ry="3.8" fill="#8C6B4E" fill-opacity="0.16"/>
+  <!-- Back handle -->
+  <path d="M21 29 C11.5 28 10 42 19.5 44.5" stroke="#5C4330" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M21 29 C11.5 28 10 42 19.5 44.5" stroke="#9ACFD9" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Top arch handle -->
+  <path d="M22 25 C22 15 37 15 37 25" stroke="#5C4330" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M22 25 C22 15 37 15 37 25" stroke="#B7E3ED" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Spout -->
+  <path d="M39 39 L51 25 L54 28.5 L41 44 Z"
+        fill="url(#wc_body)" stroke="#5C4330" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Sprinkler rose head -->
+  <ellipse cx="53.2" cy="25.8" rx="4.8" ry="2.8" transform="rotate(42 53.2 25.8)"
+           fill="url(#wc_rose)" stroke="#5C4330" stroke-width="2.2"/>
+  <!-- Round watering can body -->
+  <path d="M18.5 26 C18.5 24.5 19.8 23.5 21.5 23.5 L37.5 23.5 C39.2 23.5 40.5 24.5 40.5 26 L42 46.5 C42 49.8 39.3 52 36 52 L23 52 C19.7 52 17 49.8 17 46.5 Z"
+        fill="url(#wc_body)" stroke="#5C4330" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Soft shine + tiny leaf emblem -->
+  <path d="M22.5 30 L21.8 42" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M28 41.5 C28 37.5 31 35 34.5 35.5 C34.5 39 32 42 28 41.5 Z"
+        fill="#A3C994" stroke="#5C4330" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Water droplets -->
+  <circle cx="56.5" cy="35" r="2.1" fill="#8CD4EA" stroke="#5C4330" stroke-width="1.3"/>
+  <circle cx="52.5" cy="40.5" r="1.8" fill="#8CD4EA" stroke="#5C4330" stroke-width="1.3"/>
+  <circle cx="57" cy="43.5" r="1.5" fill="#B6E8F6" stroke="#5C4330" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,465 @@
+[gd_scene load_steps=50 format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/core/grid_manager.gd" id="2_grid"]
+[ext_resource type="Script" path="res://scripts/interaction/jar_camera_rig.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/interaction/raycast_selector.gd" id="4_ray"]
+[ext_resource type="Script" path="res://scripts/core/item_database.gd" id="5_db"]
+[ext_resource type="Script" path="res://scripts/atmosphere/feedback_manager.gd" id="6_fb"]
+[ext_resource type="Script" path="res://ui/bottom_dock_ui.gd" id="7_dock"]
+[ext_resource type="Script" path="res://scripts/core/reaction_engine.gd" id="8_rx"]
+[ext_resource type="Script" path="res://scripts/persistence/save_manager.gd" id="9_save"]
+[ext_resource type="Script" path="res://ui/codex_popup_ui.gd" id="10_codex"]
+[ext_resource type="Script" path="res://scripts/atmosphere/terrarium_jar.gd" id="11_jar"]
+[ext_resource type="Script" path="res://scripts/atmosphere/atmosphere_manager.gd" id="12_atmo"]
+[ext_resource type="Script" path="res://scripts/interaction/shake_detector.gd" id="13_shake"]
+[ext_resource type="Script" path="res://ui/top_bar_ui.gd" id="14_top"]
+[ext_resource type="Shader" path="res://assets/materials/studio_backdrop.gdshader" id="15_bg"]
+[ext_resource type="Script" path="res://scripts/core/expansion_manager.gd" id="16_exp"]
+[ext_resource type="Script" path="res://scripts/core/elevation_hydro_system.gd" id="17_hydro"]
+[ext_resource type="Script" path="res://scripts/core/cluster_merge_system.gd" id="18_cluster"]
+[ext_resource type="Script" path="res://scripts/core/growth_tick_system.gd" id="19_growth"]
+[ext_resource type="Script" path="res://scripts/progression/economy_manager.gd" id="20_eco"]
+[ext_resource type="Script" path="res://scripts/progression/shelf_manager.gd" id="21_shelf"]
+[ext_resource type="Script" path="res://scripts/roguelite/vitality_manager.gd" id="22_vit"]
+[ext_resource type="Script" path="res://scripts/roguelite/draft_manager.gd" id="23_draft"]
+[ext_resource type="Script" path="res://scripts/roguelite/wish_manager.gd" id="24_wish"]
+[ext_resource type="Script" path="res://scripts/roguelite/run_settlement_manager.gd" id="25_settle"]
+[ext_resource type="Script" path="res://ui/wish_bubble_ui.gd" id="26_wish_ui"]
+[ext_resource type="Script" path="res://ui/draft_pack_modal_ui.gd" id="27_draft_ui"]
+[ext_resource type="Script" path="res://ui/bottle_seal_summary_ui.gd" id="28_seal_ui"]
+[ext_resource type="Script" path="res://scripts/tools/watering_can_tool.gd" id="29_water_tool"]
+[ext_resource type="Script" path="res://scripts/tools/scissors_tool.gd" id="30_scis_tool"]
+[ext_resource type="Script" path="res://scripts/tools/tweezers_tool.gd" id="31_twz_tool"]
+[ext_resource type="Script" path="res://scripts/tools/tool_controller.gd" id="32_tool_ctrl"]
+[ext_resource type="Script" path="res://ui/left_tool_bar_ui.gd" id="33_left_ui"]
+[ext_resource type="Script" path="res://scripts/core/cross_layer_system.gd" id="34_cross"]
+[ext_resource type="Script" path="res://scripts/interaction/layer_camera_switcher.gd" id="35_layer_sw"]
+[ext_resource type="Script" path="res://ui/right_layer_bar_ui.gd" id="36_right_ui"]
+[ext_resource type="Script" path="res://scripts/progression/order_manager.gd" id="37_order_mgr"]
+[ext_resource type="Script" path="res://ui/order_checklist_ui.gd" id="38_order_ui"]
+[ext_resource type="Script" path="res://ui/shelf_home_ui.gd" id="39_shelf_ui"]
+[ext_resource type="Script" path="res://scripts/progression/gacha_draft_system.gd" id="40_gacha_sys"]
+[ext_resource type="Script" path="res://scripts/core/plant_growth_system.gd" id="41_growth_sys"]
+[ext_resource type="Script" path="res://scripts/core/idle_bubble_system.gd" id="42_idle_bubble"]
+[ext_resource type="Script" path="res://scripts/core/bubble_swipe_collector.gd" id="43_bubble_collector"]
+[ext_resource type="Script" path="res://ui/gacha_modal_ui.gd" id="44_gacha_ui"]
+[ext_resource type="Script" path="res://scripts/progression/random_event_manager.gd" id="45_rand_evt_mgr"]
+[ext_resource type="Script" path="res://ui/random_event_ui.gd" id="46_rand_evt_ui"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.875, 0.816, 0.784, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.76, 0.69, 0.66, 1)
+ambient_light_energy = 0.15
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.96
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.85
+glow_levels/3 = 0.55
+glow_levels/4 = 0.0
+glow_levels/5 = 0.0
+glow_levels/6 = 0.0
+glow_levels/7 = 0.0
+glow_intensity = 0.45
+glow_bloom = 0.14
+glow_hdr_threshold = 1.05
+
+[sub_resource type="QuadMesh" id="QuadMesh_Backdrop"]
+size = Vector2(180, 180)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Backdrop"]
+shader = ExtResource("15_bg")
+shader_parameter/color_top_left = Color(0.875, 0.725, 0.655, 1)
+shader_parameter/color_center = Color(0.875, 0.816, 0.784, 1)
+shader_parameter/color_bottom_right = Color(0.69, 0.725, 0.835, 1)
+shader_parameter/vignette_strength = 0.14
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="ItemDatabase" type="Node" parent="."]
+script = ExtResource("5_db")
+
+[node name="FeedbackManager" type="Node" parent="."]
+script = ExtResource("6_fb")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.68, -1.08, 0)
+light_color = Color(1, 0.914, 0.808, 1)
+light_energy = 1.18
+shadow_enabled = true
+shadow_bias = 0.015
+shadow_normal_bias = 0.22
+shadow_opacity = 0.78
+shadow_blur = 1.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 32.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+visible = false
+rotation = Vector3(-0.42, 1.25, 0)
+light_color = Color(0.66, 0.74, 0.91, 1)
+light_energy = 0.16
+shadow_enabled = false
+
+[node name="RimLight" type="DirectionalLight3D" parent="."]
+visible = false
+rotation = Vector3(-0.48, 2.55, 0)
+light_color = Color(1, 0.905, 0.78, 1)
+light_energy = 0.32
+shadow_enabled = false
+
+[node name="GridManager" type="Node3D" parent="." node_paths=PackedStringArray("item_database", "feedback_manager")]
+script = ExtResource("2_grid")
+item_database = NodePath("../ItemDatabase")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="TerrariumJar" type="Node3D" parent="."]
+script = ExtResource("11_jar")
+
+[node name="ExpansionManager" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "terrarium_jar", "jar_camera_rig", "feedback_manager")]
+script = ExtResource("16_exp")
+grid_manager = NodePath("../GridManager")
+terrarium_jar = NodePath("../TerrariumJar")
+jar_camera_rig = NodePath("../JarCameraRig")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="ElevationHydroSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "feedback_manager")]
+script = ExtResource("17_hydro")
+grid_manager = NodePath("../GridManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="ReactionEngine" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "feedback_manager")]
+script = ExtResource("8_rx")
+grid_manager = NodePath("../GridManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="ClusterMergeSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "reaction_engine", "feedback_manager", "plant_growth_system")]
+script = ExtResource("18_cluster")
+grid_manager = NodePath("../GridManager")
+reaction_engine = NodePath("../ReactionEngine")
+feedback_manager = NodePath("../FeedbackManager")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+
+[node name="GrowthTickSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "elevation_hydro_system", "reaction_engine", "feedback_manager", "plant_growth_system")]
+script = ExtResource("19_growth")
+grid_manager = NodePath("../GridManager")
+elevation_hydro_system = NodePath("../ElevationHydroSystem")
+reaction_engine = NodePath("../ReactionEngine")
+feedback_manager = NodePath("../FeedbackManager")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+
+[node name="CrossLayerSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "reaction_engine", "feedback_manager", "economy_manager", "plant_growth_system")]
+script = ExtResource("34_cross")
+grid_manager = NodePath("../GridManager")
+reaction_engine = NodePath("../ReactionEngine")
+feedback_manager = NodePath("../FeedbackManager")
+economy_manager = NodePath("../EconomyManager")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+
+[node name="LayerCameraSwitcher" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "jar_camera_rig", "expansion_manager", "feedback_manager")]
+script = ExtResource("35_layer_sw")
+grid_manager = NodePath("../GridManager")
+jar_camera_rig = NodePath("../JarCameraRig")
+expansion_manager = NodePath("../ExpansionManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="EconomyManager" type="Node" parent="."]
+script = ExtResource("20_eco")
+
+[node name="ShelfManager" type="Node" parent="."]
+script = ExtResource("21_shelf")
+
+[node name="OrderManager" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "elevation_hydro_system", "cluster_merge_system", "economy_manager", "expansion_manager", "terrarium_jar")]
+script = ExtResource("37_order_mgr")
+grid_manager = NodePath("../GridManager")
+elevation_hydro_system = NodePath("../ElevationHydroSystem")
+cluster_merge_system = NodePath("../ClusterMergeSystem")
+economy_manager = NodePath("../EconomyManager")
+expansion_manager = NodePath("../ExpansionManager")
+terrarium_jar = NodePath("../TerrariumJar")
+
+[node name="VitalityManager" type="Node" parent="."]
+script = ExtResource("22_vit")
+
+[node name="DraftManager" type="Node" parent="." node_paths=PackedStringArray("economy_manager")]
+script = ExtResource("23_draft")
+economy_manager = NodePath("../EconomyManager")
+
+[node name="GachaDraftSystem" type="Node" parent="." node_paths=PackedStringArray("economy_manager", "draft_manager", "item_database")]
+script = ExtResource("40_gacha_sys")
+economy_manager = NodePath("../EconomyManager")
+draft_manager = NodePath("../DraftManager")
+item_database = NodePath("../ItemDatabase")
+
+[node name="RandomEventManager" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "economy_manager", "gacha_draft_system", "plant_growth_system", "idle_bubble_system", "draft_manager", "bubble_swipe_collector", "feedback_manager", "item_database")]
+script = ExtResource("45_rand_evt_mgr")
+grid_manager = NodePath("../GridManager")
+economy_manager = NodePath("../EconomyManager")
+gacha_draft_system = NodePath("../GachaDraftSystem")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+idle_bubble_system = NodePath("../IdleBubbleSystem")
+draft_manager = NodePath("../DraftManager")
+bubble_swipe_collector = NodePath("../UIRoot/BubbleSwipeCollector")
+feedback_manager = NodePath("../FeedbackManager")
+item_database = NodePath("../ItemDatabase")
+
+[node name="PlantGrowthSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "item_database", "gacha_draft_system", "draft_manager", "feedback_manager")]
+script = ExtResource("41_growth_sys")
+grid_manager = NodePath("../GridManager")
+item_database = NodePath("../ItemDatabase")
+gacha_draft_system = NodePath("../GachaDraftSystem")
+draft_manager = NodePath("../DraftManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="IdleBubbleSystem" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "item_database", "plant_growth_system", "gacha_draft_system", "economy_manager", "bubble_swipe_collector", "camera")]
+script = ExtResource("42_idle_bubble")
+grid_manager = NodePath("../GridManager")
+item_database = NodePath("../ItemDatabase")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+gacha_draft_system = NodePath("../GachaDraftSystem")
+economy_manager = NodePath("../EconomyManager")
+bubble_swipe_collector = NodePath("../UIRoot/BubbleSwipeCollector")
+camera = NodePath("../JarCameraRig/PitchPivot/Camera3D")
+
+[node name="WishManager" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "elevation_hydro_system", "vitality_manager", "economy_manager", "draft_manager", "feedback_manager")]
+script = ExtResource("24_wish")
+grid_manager = NodePath("../GridManager")
+elevation_hydro_system = NodePath("../ElevationHydroSystem")
+vitality_manager = NodePath("../VitalityManager")
+economy_manager = NodePath("../EconomyManager")
+draft_manager = NodePath("../DraftManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="RunSettlementManager" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "terrarium_jar", "vitality_manager", "reaction_engine", "economy_manager", "shelf_manager", "cluster_merge_system", "feedback_manager")]
+script = ExtResource("25_settle")
+grid_manager = NodePath("../GridManager")
+terrarium_jar = NodePath("../TerrariumJar")
+vitality_manager = NodePath("../VitalityManager")
+reaction_engine = NodePath("../ReactionEngine")
+economy_manager = NodePath("../EconomyManager")
+shelf_manager = NodePath("../ShelfManager")
+cluster_merge_system = NodePath("../ClusterMergeSystem")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="AtmosphereManager" type="Node" parent="." node_paths=PackedStringArray("world_environment", "backdrop_mesh", "sun_light", "fill_light", "rim_light", "grid_manager", "elevation_hydro_system", "terrarium_jar", "feedback_manager")]
+script = ExtResource("12_atmo")
+world_environment = NodePath("../WorldEnvironment")
+backdrop_mesh = NodePath("../JarCameraRig/PitchPivot/Camera3D/StudioBackdrop")
+sun_light = NodePath("../SunLight")
+fill_light = NodePath("../FillLight")
+rim_light = NodePath("../RimLight")
+grid_manager = NodePath("../GridManager")
+elevation_hydro_system = NodePath("../ElevationHydroSystem")
+terrarium_jar = NodePath("../TerrariumJar")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="ShakeDetector" type="Node" parent="."]
+script = ExtResource("13_shake")
+
+[node name="SaveManager" type="Node" parent="."]
+script = ExtResource("9_save")
+
+[node name="WateringCanTool" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "growth_tick_system", "feedback_manager", "plant_growth_system", "gacha_draft_system")]
+script = ExtResource("29_water_tool")
+grid_manager = NodePath("../GridManager")
+growth_tick_system = NodePath("../GrowthTickSystem")
+feedback_manager = NodePath("../FeedbackManager")
+plant_growth_system = NodePath("../PlantGrowthSystem")
+gacha_draft_system = NodePath("../GachaDraftSystem")
+
+[node name="ScissorsTool" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "economy_manager", "feedback_manager")]
+script = ExtResource("30_scis_tool")
+grid_manager = NodePath("../GridManager")
+economy_manager = NodePath("../EconomyManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="TweezersTool" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "item_database", "economy_manager", "wish_manager", "feedback_manager")]
+script = ExtResource("31_twz_tool")
+grid_manager = NodePath("../GridManager")
+item_database = NodePath("../ItemDatabase")
+economy_manager = NodePath("../EconomyManager")
+wish_manager = NodePath("../WishManager")
+feedback_manager = NodePath("../FeedbackManager")
+
+[node name="ToolController" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "item_database", "raycast_selector", "jar_camera_rig", "elevation_hydro_system", "watering_can_tool", "scissors_tool", "tweezers_tool")]
+script = ExtResource("32_tool_ctrl")
+grid_manager = NodePath("../GridManager")
+item_database = NodePath("../ItemDatabase")
+raycast_selector = NodePath("../RaycastSelector")
+jar_camera_rig = NodePath("../JarCameraRig")
+elevation_hydro_system = NodePath("../ElevationHydroSystem")
+watering_can_tool = NodePath("../WateringCanTool")
+scissors_tool = NodePath("../ScissorsTool")
+tweezers_tool = NodePath("../TweezersTool")
+
+[node name="JarCameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+script = ExtResource("3_cam")
+initial_pitch_deg = -16.0
+
+[node name="PitchPivot" type="Node3D" parent="JarCameraRig"]
+
+[node name="Camera3D" type="Camera3D" parent="JarCameraRig/PitchPivot"]
+position = Vector3(0, 0, 22.8)
+keep_aspect = 0
+fov = 34.0
+near = 0.1
+far = 140.0
+
+[node name="StudioBackdrop" type="MeshInstance3D" parent="JarCameraRig/PitchPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -96)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_Backdrop")
+surface_material_override/0 = SubResource("ShaderMaterial_Backdrop")
+material_override = SubResource("ShaderMaterial_Backdrop")
+
+[node name="RaycastSelector" type="Node3D" parent="." node_paths=PackedStringArray("camera", "grid_manager", "jar_camera_rig")]
+script = ExtResource("4_ray")
+camera = NodePath("../JarCameraRig/PitchPivot/Camera3D")
+grid_manager = NodePath("../GridManager")
+jar_camera_rig = NodePath("../JarCameraRig")
+
+[node name="UIRoot" type="CanvasLayer" parent="."]
+
+[node name="WishBubbleUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("26_wish_ui")
+
+[node name="TopBarUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_top")
+
+[node name="LeftToolBarUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("33_left_ui")
+
+[node name="RightLayerBarUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("36_right_ui")
+
+[node name="BottomDockUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_dock")
+
+[node name="CodexPopupUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_codex")
+
+[node name="DraftPackModalUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("27_draft_ui")
+
+[node name="BottleSealSummaryUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("28_seal_ui")
+
+[node name="OrderChecklistUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("38_order_ui")
+
+[node name="ShelfHomeUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("39_shelf_ui")
+
+[node name="BubbleSwipeCollector" type="Control" parent="UIRoot" node_paths=PackedStringArray("economy_manager", "gacha_draft_system", "feedback_manager", "grid_manager", "item_database")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("43_bubble_collector")
+economy_manager = NodePath("../../EconomyManager")
+gacha_draft_system = NodePath("../../GachaDraftSystem")
+feedback_manager = NodePath("../../FeedbackManager")
+grid_manager = NodePath("../../GridManager")
+item_database = NodePath("../../ItemDatabase")
+
+[node name="RandomEventUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("46_rand_evt_ui")
+
+[node name="GachaModalUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("44_gacha_ui")

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mood="sunny">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>掌中生态瓶 Pocket Terrarium — 治愈系微缩粘土 3D 生态瓶</title>
+  <meta name="description" content="把一整座会呼吸的微缩森林装进口袋。Godot 4.3 9:16 竖屏治愈系微缩粘土 3D 生态瓶：19→61 格破雾扩圈、竖屏三层立体生态、14 种会自主漫游与互动的小动物、三选一生态礼盒抽卡。" />
+  <meta property="og:title" content="掌中生态瓶 Pocket Terrarium" />
+  <meta property="og:description" content="零压力治愈系微缩粘土 3D 生态瓶 · 实机宣传片与玩法一览" />
+  <meta property="og:image" content="assets/poster.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/clay_bottle_jar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 柔和环境光与季节粒子层（随晴天/日落/雨夜实时切换） -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <canvas id="ambientCanvas"></canvas>
+  </div>
+
+  <!-- 顶部轻奶油毛玻璃导航栏 -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">
+          <img src="assets/icons/clay_bottle_jar.svg" alt="掌中生态瓶" />
+        </span>
+        <span class="brand-text">
+          <strong>掌中生态瓶</strong>
+          <small>Pocket Terrarium</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#trailer">实机宣传片</a>
+        <a href="#animals">小动物生态</a>
+        <a href="#layers">三层立体世界</a>
+        <a href="#gallery">实机画廊</a>
+        <a href="#systems">核心特色</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="mood-switcher" role="group" aria-label="切换页面氛围">
+          <button class="mood-btn active" data-mood-set="sunny" title="晴天午后">
+            <img src="assets/icons/clay_weather_sun.svg" alt="晴天" />
+            <span>晴昼</span>
+          </button>
+          <button class="mood-btn" data-mood-set="sunset" title="黄金日落">
+            <img src="assets/icons/clay_item_sakura_tree.svg" alt="日落" />
+            <span>日落</span>
+          </button>
+          <button class="mood-btn" data-mood-set="night" title="星空微雨">
+            <img src="assets/icons/clay_weather_moon.svg" alt="星夜" />
+            <span>星夜</span>
+          </button>
+        </div>
+
+        <a class="gh-pill" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 区块：左侧核心介绍 + 右侧 9:16 实机宣传片手机框 -->
+    <section class="hero" id="trailer">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <img src="assets/icons/clay_sparkle.svg" alt="" />
+            <span>9:16 竖屏 · Godot 4.3 实机录制 · 零压力治愈</span>
+          </div>
+
+          <h1>
+            把一整座会呼吸的<br />
+            <span class="accent-underline">微缩粘土森林</span>装进口袋
+          </h1>
+
+          <p class="hero-lead">
+            在透明的掌心玻璃瓶中铺开柔软草坡、叠出流动小瀑布、召唤 14 种会自主漫游、烤火采蜜与互打招呼的呆萌小动物。无倒计时、无失败惩罚，随时随地享受 10 分钟治愈造景时光。
+          </p>
+
+          <div class="hero-cta-row">
+            <button id="heroPlaySoundBtn" class="btn-clay-primary" type="button">
+              <img src="assets/icons/clay_sparkle.svg" alt="" />
+              <span>开启原声观看实机片</span>
+            </button>
+            <a class="btn-clay-secondary" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
+              <img src="assets/icons/clay_codex.svg" alt="" />
+              <span>浏览开源仓库</span>
+            </a>
+          </div>
+
+          <div class="stat-chips">
+            <div class="stat-chip">
+              <strong>47 件</strong>
+              <span>全品类粘土图鉴</span>
+            </div>
+            <div class="stat-chip">
+              <strong>14 种</strong>
+              <span>自主互动小动物</span>
+            </div>
+            <div class="stat-chip">
+              <strong>19→61 格</strong>
+              <span>破雾扩圈 + 三层生态</span>
+            </div>
+            <div class="stat-chip">
+              <strong>60 FPS</strong>
+              <span>移动端 GPU 实例化</span>
+            </div>
+          </div>
+
+          <!-- 视频章节快捷跳转 -->
+          <div class="chapter-strip" aria-label="宣传片章节">
+            <span class="chapter-label">实机章节跳转</span>
+            <div class="chapter-pills">
+              <button class="chapter-pill active" data-seek="0">00:00 建造瀑布</button>
+              <button class="chapter-pill" data-seek="4.0">00:04 破雾奇观</button>
+              <button class="chapter-pill" data-seek="8.0">00:08 动物互动</button>
+              <button class="chapter-pill" data-seek="13.2">00:13 三层秘境</button>
+              <button class="chapter-pill" data-seek="17.6">00:18 日落星夜</button>
+              <button class="chapter-pill" data-seek="21.0">00:21 礼盒终景</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：实体手机实机宣传片播放器 -->
+        <div class="hero-phone-wrap">
+          <div class="phone-glow"></div>
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <video
+                id="promoVideo"
+                src="assets/promo.mp4"
+                poster="assets/poster.png"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+
+              <div class="video-hud">
+                <div class="video-top-badge">
+                  <span class="live-dot"></span>
+                  <span>100% Godot 4.3 实机画面</span>
+                </div>
+
+                <div class="video-controls">
+                  <button id="btnPlayPause" class="vid-btn" type="button" aria-label="播放或暂停">暂停</button>
+                  <div class="vid-progress" id="vidProgressWrap" role="slider" aria-label="视频进度">
+                    <div class="vid-progress-fill" id="vidProgressFill"></div>
+                  </div>
+                  <button id="btnMute" class="vid-btn" type="button" aria-label="静音或取消静音">静音中</button>
+                  <button id="btnFullscreen" class="vid-btn" type="button" aria-label="全屏观看">全屏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 悬浮粘土装饰小徽章 -->
+          <div class="float-badge badge-top-left">
+            <img src="assets/icons/clay_item_cat.svg" alt="打盹小橘猫" />
+            <div>
+              <strong>小橘猫在烤火</strong>
+              <small>靠近篝火自动蜷缩呼噜</small>
+            </div>
+          </div>
+          <div class="float-badge badge-bottom-right">
+            <img src="assets/icons/clay_item_blue_butterfly.svg" alt="蓝翼幻蝶" />
+            <div>
+              <strong>蓝翼幻蝶采蜜</strong>
+              <small>8 字飞舞并悬停花冠</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 14 种有灵魂的小动物 + 物件互动 -->
+    <section class="section" id="animals">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">LIVING ECOSYSTEM AI</span>
+          <h2>每只小动物都有自己的性格，还会和周围物件玩耍</h2>
+          <p>不再是静止的摆件——它们会自己散步、跳水、钻洞、飞舞，凑近篝火取暖、嗅闻花朵、扒松树找松果，遇到邻格小伙伴还会面对面鞠躬冒爱心。</p>
+        </div>
+
+        <div class="animals-layout">
+          <div class="animal-grid" id="animalGrid" role="listbox" aria-label="选择小动物查看行为"></div>
+
+          <aside class="animal-spotlight" id="animalSpotlight">
+            <div class="spotlight-top">
+              <div class="spotlight-icon-ring">
+                <img id="spotIcon" src="assets/icons/clay_item_cat.svg" alt="打盹小橘猫" />
+              </div>
+              <div>
+                <span class="rarity-tag" id="spotRarity">SR · 地表层</span>
+                <h3 id="spotName">打盹小橘猫</h3>
+                <p class="spot-tagline" id="spotTagline">会在篝火边蜷缩烤暖、伸大懒腰，还会与路过的小动物互蹭打招呼。</p>
+              </div>
+            </div>
+
+            <div class="spot-behaviors">
+              <div class="behavior-item">
+                <span class="b-label">自主步态</span>
+                <p id="spotGait">轻盈猫步巡逻邻格草地，偶尔趴低打盹呼噜再前趴拱背伸懒腰。</p>
+              </div>
+              <div class="behavior-item">
+                <span class="b-label">附近物件互动</span>
+                <p id="spotProp">发现邻格篝火/灯笼会自动走过去趴下烤火，靠近花朵轻嗅，遇小伙伴面对面轻蹦冒爱心。</p>
+              </div>
+              <div class="behavior-item">
+                <span class="b-label">轻抚 / 喂食反应</span>
+                <p id="spotPet">轻点或用小镊子喂脆脆小鱼干，会原地惊喜起跳蹭蹭并飘出温暖爱心粒子。</p>
+              </div>
+            </div>
+
+            <div class="spot-preview-bar">
+              <img src="assets/scene_animals.png" alt="小动物互动实机特写" class="spot-shot" data-lightbox="assets/scene_animals.png" data-caption="实机近景：小动物自主巡逻、烤火、采蜜与互相打招呼" />
+              <div class="spot-shot-meta">
+                <strong>实机互动特写</strong>
+                <small>点击图片可全屏放大查看 3D 粘土细节</small>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 竖屏三层立体世界交互探索 -->
+    <section class="section section-tinted" id="layers">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">THREE-LAYER DIORAMA</span>
+          <h2>从地底洞穴到云端树冠，三层生态跨层联动</h2>
+          <p>逻辑采用六边形网格，视觉彻底隐藏网格线并实现 1.06 倍无缝咬合。支持活力等级自动解锁或微光露珠提前扩建。</p>
+        </div>
+
+        <div class="layers-panel">
+          <div class="layer-elevator" role="tablist" aria-label="生态瓶纵向三层">
+            <button class="layer-tab" role="tab" data-layer="sky" aria-selected="false">
+              <img src="assets/icons/clay_layer_sky.svg" alt="云端树冠层" />
+              <div>
+                <strong>云端树冠层 (L+1)</strong>
+                <small>Lv.5 或 18,000 露珠解锁 · 7 云位</small>
+              </div>
+            </button>
+            <button class="layer-tab active" role="tab" data-layer="surface" aria-selected="true">
+              <img src="assets/icons/clay_layer_surface.svg" alt="地表主层" />
+              <div>
+                <strong>地表主层 (L0)</strong>
+                <small>19 → 37 → 61 格螺旋破雾扩建</small>
+              </div>
+            </button>
+            <button class="layer-tab" role="tab" data-layer="under" aria-selected="false">
+              <img src="assets/icons/clay_layer_under.svg" alt="地下剖面层" />
+              <div>
+                <strong>地下剖面层 (L-1)</strong>
+                <small>Lv.3 或 3,500 露珠解锁 · 19 洞穴格</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="layer-detail" id="layerDetail">
+            <div class="layer-detail-copy">
+              <span class="layer-pill" id="layerPill">主建造层 · 立体海拔 0~3 层</span>
+              <h3 id="layerTitle">连绵草坡、动态瀑布与三格合体奇观</h3>
+              <p id="layerDesc">
+                在暖泥土或山石上连续点击即可堆高 0~3 层山坡，高处放水自动流淌出清澈小瀑布并持续润湿下游。3 棵成熟松树自动合体为发光精灵树屋，3 格同海拔水洼融合成带木拱桥的林间大湖。
+              </p>
+              <div class="layer-items" id="layerItems"></div>
+            </div>
+            <div class="layer-visual">
+              <img id="layerShot" src="assets/poster.png" alt="生态瓶实机视图" data-lightbox="assets/poster.png" data-caption="实机画面：地表主层 37 格丰茂生态瓶" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 实机画廊 -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">IN-GAME SCREENSHOTS</span>
+          <h2>100% 实机渲染画廊 · 轻奶油手账 UI v3</h2>
+          <p>全套 96 枚自绘暖调粘土 SVG 图标，零原生系统 Emoji，点击任意画面可放大欣赏。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-card" data-lightbox="assets/poster.png" data-caption="晴天午后 · 螺旋扩圈后的丰茂生态瓶全景">
+            <img src="assets/poster.png" alt="晴天全景" loading="lazy" />
+            <figcaption><strong>晴天全景</strong><span>隐藏网格无缝融合</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/scene_animals.png" data-caption="14 种自主小动物 · 烤火、采蜜与互相打招呼">
+            <img src="assets/scene_animals.png" alt="小动物互动" loading="lazy" />
+            <figcaption><strong>小动物生态</strong><span>自主漫游与物件互动</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/scene_night.png" data-caption="星空微雨 · 木屋暖窗、星光玫瑰与荧光蘑菇夜光绽放">
+            <img src="assets/scene_night.png" alt="星夜微光" loading="lazy" />
+            <figcaption><strong>星空微雨</strong><span>局部自发光与轻量 Bloom</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/screens/01_hud_main.png" data-caption="9:16 竖屏单手洁净 HUD · 浮空奶油木托盘与三层视角轴">
+            <img src="assets/screens/01_hud_main.png" alt="主界面 HUD" loading="lazy" />
+            <figcaption><strong>极简 HUD</strong><span>9:16 单手流畅操作</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/screens/07_gacha_pick.png" data-caption="三卡池三选一生态礼盒 · 每日免费抽取与保底升星">
+            <img src="assets/screens/07_gacha_pick.png" alt="三选一抽卡" loading="lazy" />
+            <figcaption><strong>生态礼盒</strong><span>三选一翻牌与祝福升星</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/screens/14_random_visitor_dialog.png" data-caption="随机动物来访奇遇 · 累计好感永久收编入瓶">
+            <img src="assets/screens/14_random_visitor_dialog.png" alt="动物访客" loading="lazy" />
+            <figcaption><strong>访客奇遇</strong><span>好感永久累计与奇迹留宿</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/screens/04_codex.png" data-caption="14 条生态反应手账图鉴 · 点亮每一个生态奇迹">
+            <img src="assets/screens/04_codex.png" alt="生态图鉴" loading="lazy" />
+            <figcaption><strong>生态图鉴</strong><span>14 条连锁反应全收录</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-lightbox="assets/screens/10_shelf.png" data-caption="阳光窗台 6 槽博古架与森林小铺 · 珍藏多只生态瓶">
+            <img src="assets/screens/10_shelf.png" alt="阳光博古架" loading="lazy" />
+            <figcaption><strong>阳光博古架</strong><span>多瓶珍藏与离线露珠</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 六大核心玩法与技术特性 -->
+    <section class="section section-tinted" id="systems">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CRAFTED FEATURES</span>
+          <h2>精致耐玩的轻量生态闭环</h2>
+          <p>面向移动端的轻肉鸽探索 + 自由沙盒双轨体验，离线也能自然生长与蓄满晨露。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_tool_water.svg" alt="手作照料" /></div>
+            <h3>手作照料四件套</h3>
+            <p>按住小喷壶 15 倍速催熟幼苗并激发红白花湿润杂交；小剪刀修剪绿藤掉落飞翔露珠；小镊子投喂零食涨好感；小铲子随心挖低改形。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_gift.svg" alt="三选一抽卡" /></div>
+            <h3>多卡池三选一礼盒</h3>
+            <p>综合森林、园艺温室、萌宠邀请函三大主题池，每日 3 次免费抽 + 全局保底（首抽 R+ / 5 抽 SR+ / 15 抽 SSR），重复自动升至 ★5。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_dew.svg" alt="滑屏收泡" /></div>
+            <h3>一指滑屏收泡连击</h3>
+            <p>47 件物件各自拥有局部与全瓶光环，产出的露珠泡泡支持一指滑屏连续收取，触发 C 大调五声音阶逐级上升音与晨露暴击双倍。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_order.svg" alt="异形瓶委托" /></div>
+            <h3>异形瓶闯关委托</h3>
+            <p>复古旧灯泡、午后玻璃茶杯、双室药水瓶与成长大瓶 4 种造型、5 个零压力递进委托，交付装盒赢取露珠与新瓶型。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_shelf.svg" alt="博古架珍藏" /></div>
+            <h3>6 槽阳光窗台博古架</h3>
+            <p>随时木塞封瓶生成《生态手账》动态评级印章，珍藏至阳光窗台持续酿造露珠，可随时再次取出自由编辑。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon"><img src="assets/icons/clay_sparkle.svg" alt="性能红线" /></div>
+            <h3>Godot 4.3 开源架构</h3>
+            <p>61 格基座与迷雾全量 GPU MultiMesh 实例化、轻量 Fresnel 玻璃着色器、Save v3 双模式隔离持久化，内置 8 组 517 项自动化验收测试。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部开源与运行指引 CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-bottles" aria-hidden="true">
+            <img src="assets/icons/clay_bottle_jar.svg" alt="" />
+            <img src="assets/icons/clay_bottle_lightbulb.svg" alt="" />
+            <img src="assets/icons/clay_bottle_teacup.svg" alt="" />
+            <img src="assets/icons/clay_bottle_potion.svg" alt="" />
+          </div>
+          <h2>打开你的第一只掌中生态瓶</h2>
+          <p>完整 Godot 4.3 工程、3D 微缩粘土资产、数据驱动生态配方与自动化测试已全部开源在 GitHub。</p>
+          <div class="hero-cta-row center">
+            <a class="btn-clay-primary" href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">
+              <img src="assets/icons/clay_sparkle.svg" alt="" />
+              <span>前往 GitHub 获取源码</span>
+            </a>
+            <a class="btn-clay-secondary" href="#trailer">
+              <img src="assets/icons/clay_bottle_jar.svg" alt="" />
+              <span>回到顶部重温实机片</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icons/clay_bottle_jar.svg" alt="" />
+        <span><strong>掌中生态瓶 Pocket Terrarium</strong> · Built with Godot 4.3 &amp; Cozy Clay Craft</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener">GitHub Repository</a>
+        <span>·</span>
+        <a href="https://github.com/liliuli808/PocketTerrarium/tree/main/docs" target="_blank" rel="noopener">设计文档</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 图片放大灯箱 -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

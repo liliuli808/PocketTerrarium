@@ -1,0 +1,52 @@
+{
+  "growth_stages": [
+    { "stage": 0, "id": "seedling", "label": "幼苗", "visual_scale": 0.45, "bubble_rate_mult": 0.30 },
+    { "stage": 1, "id": "growing",  "label": "成长", "visual_scale": 0.75, "bubble_rate_mult": 0.60 },
+    { "stage": 2, "id": "mature",   "label": "成熟", "visual_scale": 1.00, "bubble_rate_mult": 1.00 }
+  ],
+  "watering_accel_sec_per_sec": 15.0,
+  "growth_potion_reduce_sec": 300.0,
+  "star_multipliers": {
+    "1": 1.0,
+    "2": 1.4,
+    "3": 1.9,
+    "4": 2.6,
+    "5": 3.5
+  },
+  "max_star_duplicate_refund_dew": {
+    "N": 80,
+    "R": 200,
+    "SR": 500,
+    "SSR": 1500
+  },
+  "expansion_costs_dew": {
+    "radius_3_37_tiles": 1200,
+    "layer_underground": 3500,
+    "radius_4_61_tiles": 8000,
+    "layer_sky": 18000
+  },
+  "offline_config": {
+    "base_cap_hours": 4,
+    "offline_efficiency": 0.85,
+    "guaranteed_visitor_after_hours": 2
+  },
+  "random_event_config": {
+    "min_interval_sec": 180,
+    "max_interval_sec": 300,
+    "visitor_stay_duration_sec": 120,
+    "max_active_events": 1
+  },
+  "starting_inventory": {
+    "dew": 100,
+    "free_tickets": 1,
+    "items": [
+      { "item_id": "soil", "count": 4 },
+      { "item_id": "water", "count": 2 },
+      { "item_id": "rock", "count": 2 },
+      { "item_id": "clover", "count": 2 },
+      { "item_id": "daisy", "count": 1 },
+      { "item_id": "pine", "count": 2 },
+      { "item_id": "snack_berry", "count": 2 }
+    ]
+  }
+}

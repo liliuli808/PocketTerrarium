@@ -1,0 +1,24 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+*.translation
+
+# Imported textures and samples
+.import/
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export builds & local tooling
+build/
+builds/
+android/
+.agents/
+*.apk
+*.apk.idsig
+*.aab
+*.ipa
+.DS_Store
