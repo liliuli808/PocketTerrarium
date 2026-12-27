@@ -17,6 +17,7 @@ build/
 builds/
 android/
 .agents/
+.wrangler/
 *.apk
 *.apk.idsig
 *.aab
