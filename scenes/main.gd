@@ -129,12 +129,22 @@ func _ready() -> void:
 	order_checklist_ui.setup(order_manager, item_database)
 	shelf_home_ui.setup(shelf_manager, economy_manager)
 	gacha_modal_ui.setup(gacha_draft_system, item_database, feedback_manager)
+	bubble_swipe_collector.set_scene_refs(
+		jar_camera_rig.camera,
+		jar_camera_rig,
+		top_bar_ui,
+		tool_controller,
+		bottom_dock_ui
+	)
 	idle_bubble_system.bubble_ready.connect(_on_bubble_ready)
+	idle_bubble_system.tile_bubble_ready.connect(_on_tile_bubble_ready)
+	idle_bubble_system.dew_per_min_updated.connect(top_bar_ui.update_dew_rate)
 	plant_growth_system.plant_matured.connect(_on_plant_matured)
 	plant_growth_system.golden_rain_triggered.connect(_on_golden_rain_triggered)
 	gacha_draft_system.gacha_state_changed.connect(_sync_gacha_badge)
 	gacha_draft_system.pull_finished.connect(_on_gacha_pull_finished)
 	top_bar_ui.gacha_requested.connect(_on_gacha_requested)
+	top_bar_ui.dew_pill_tapped.connect(_on_dew_pill_tapped)
 	top_bar_ui.random_event_picker_requested.connect(_on_random_event_picker_requested)
 
 	if random_event_manager != null and random_event_ui != null:
@@ -1086,16 +1096,63 @@ func _on_gacha_pull_finished(results: Array[Dictionary]) -> void:
 	_schedule_autosave()
 
 
+func _is_any_modal_or_photo_open() -> bool:
+	if top_bar_ui != null and top_bar_ui.is_photo_mode():
+		return true
+	if gacha_modal_ui != null and gacha_modal_ui.is_open():
+		return true
+	if codex_popup_ui != null and codex_popup_ui.is_open():
+		return true
+	if shelf_home_ui != null and shelf_home_ui.is_open():
+		return true
+	if draft_pack_modal_ui != null and draft_pack_modal_ui.is_open():
+		return true
+	if bottle_seal_summary_ui != null and bottle_seal_summary_ui.is_open():
+		return true
+	if order_checklist_ui != null and order_checklist_ui.is_modal_open():
+		return true
+	if random_event_ui != null and random_event_ui.is_dialog_open():
+		return true
+	return false
+
+
+func _process(_delta: float) -> void:
+	if bubble_swipe_collector != null:
+		var suppress_bubbles: bool = _is_any_modal_or_photo_open()
+		if bubble_swipe_collector.visible == suppress_bubbles:
+			bubble_swipe_collector.set_suppressed(suppress_bubbles)
+
+
 func _on_bubble_ready(screen_pos: Vector2, amount: int, color: Color, golden: bool) -> void:
-	if top_bar_ui.is_photo_mode() or gacha_modal_ui.is_open():
+	if _is_any_modal_or_photo_open():
 		return
 	bubble_swipe_collector.spawn_bubble(screen_pos, amount, color, golden)
+
+
+func _on_tile_bubble_ready(tile_key: Vector3i, screen_pos: Vector2, amount: int, golden: bool) -> void:
+	if _is_any_modal_or_photo_open():
+		return
+	bubble_swipe_collector.spawn_tile_bubble(tile_key, screen_pos, amount, golden)
+
+
+func _on_dew_pill_tapped() -> void:
+	if _is_any_modal_or_photo_open():
+		return
+	var collected: int = bubble_swipe_collector.collect_all_bubbles()
+	if collected > 0:
+		_set_status("已一键收取瓶内 %d 颗晶莹晨露！" % collected)
+	else:
+		var rate: float = idle_bubble_system.get_total_dew_per_min() if idle_bubble_system != null else 0.0
+		if rate > 0.05:
+			_set_status("当前凝露速度 +%d/分 · 成熟植物会持续凝结晨露，静置也会柔和自动入账" % int(round(rate)))
+		else:
+			_set_status("暂未凝露 · 浇水催熟或静候植物成熟绽放后就会结出晶莹晨露")
 
 
 func _on_plant_matured(_key: Vector3i, item_id: String) -> void:
 	if _is_initializing:
 		return
-	_set_status("【%s】成熟绽放！产泡倍率恢复 100%%，可触发合体与杂交" % item_database.get_item_name(item_id))
+	_set_status("【%s】成熟绽放！枝叶间凝结出了晶莹晨露，可触发合体与杂交" % item_database.get_item_name(item_id))
 	_schedule_autosave()
 
 

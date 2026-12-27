@@ -19,6 +19,7 @@ signal expand_debug_requested()
 signal mode_switch_requested(mode: int) # DraftManager.GameMode
 signal seal_bottle_requested()
 signal vitality_bar_tapped()
+signal dew_pill_tapped()
 signal gacha_requested()
 signal random_event_picker_requested()
 
@@ -208,6 +209,31 @@ func get_dew_pill_center() -> Vector2:
 	if _dew_pill == null:
 		return Vector2(600.0, 44.0)
 	return _dew_pill.global_position + _dew_pill.size * 0.5
+
+
+func update_dew_rate(per_min: float) -> void:
+	if _dew_pill == null:
+		return
+	if per_min > 0.05:
+		_dew_pill.tooltip_text = "当前成熟凝露：+%d/分 · 点击一键收取瓶内露珠" % int(round(per_min))
+	else:
+		_dew_pill.tooltip_text = "植物成熟后会自动凝结晨露 · 点击查看"
+
+
+func flash_dew_arrival(golden: bool = false) -> void:
+	if _dew_pill == null:
+		return
+	if _dew_pop_tween != null and _dew_pop_tween.is_valid():
+		_dew_pop_tween.kill()
+	_dew_pill.pivot_offset = _dew_pill.size * 0.5
+	var tint: Color = Color(1.08, 1.04, 0.90, 1.0) if golden else Color(0.92, 1.05, 1.08, 1.0)
+	_dew_pop_tween = create_tween()
+	_dew_pop_tween.set_parallel(true)
+	_dew_pop_tween.tween_property(_dew_pill, "scale", Vector2(1.14, 1.14), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_dew_pop_tween.tween_property(_dew_pill, "modulate", tint, 0.10)
+	_dew_pop_tween.chain().set_parallel(true)
+	_dew_pop_tween.tween_property(_dew_pill, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_dew_pop_tween.tween_property(_dew_pill, "modulate", Color.WHITE, 0.22)
 
 
 ## 切换探索模式 / 沙盒模式顶部控件显示
@@ -530,6 +556,16 @@ func _build_top_bar() -> void:
 	_dew_pill.custom_minimum_size = Vector2(112.0, 50.0)
 	_dew_pill.mouse_filter = Control.MOUSE_FILTER_STOP
 	_dew_pill.add_theme_stylebox_override("panel", pill_normal)
+	_dew_pill.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton:
+			var mb := ev as InputEventMouseButton
+			if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+				dew_pill_tapped.emit()
+		elif ev is InputEventScreenTouch:
+			var st := ev as InputEventScreenTouch
+			if st.pressed:
+				dew_pill_tapped.emit()
+	)
 	row1.add_child(_dew_pill)
 
 	var dew_pad := MarginContainer.new()

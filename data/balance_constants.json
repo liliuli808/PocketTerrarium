@@ -1,7 +1,7 @@
 {
   "growth_stages": [
-    { "stage": 0, "id": "seedling", "label": "幼苗", "visual_scale": 0.45, "bubble_rate_mult": 0.30 },
-    { "stage": 1, "id": "growing",  "label": "成长", "visual_scale": 0.75, "bubble_rate_mult": 0.60 },
+    { "stage": 0, "id": "seedling", "label": "幼苗", "visual_scale": 0.45, "bubble_rate_mult": 0.00 },
+    { "stage": 1, "id": "growing",  "label": "成长", "visual_scale": 0.75, "bubble_rate_mult": 0.00 },
     { "stage": 2, "id": "mature",   "label": "成熟", "visual_scale": 1.00, "bubble_rate_mult": 1.00 }
   ],
   "watering_accel_sec_per_sec": 15.0,

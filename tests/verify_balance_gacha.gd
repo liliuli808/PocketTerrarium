@@ -153,8 +153,8 @@ func _run_all_tests() -> void:
 	print("\n-- [2] BalanceConfig Constants --")
 	_assert(_approx(BalanceConfig.get_stage_visual_scale(0), 0.45) and _approx(BalanceConfig.get_stage_visual_scale(1), 0.75) and _approx(BalanceConfig.get_stage_visual_scale(2), 1.0),
 		"Stage visual scales = 0.45 / 0.75 / 1.00")
-	_assert(_approx(BalanceConfig.get_stage_bubble_mult(0), 0.30) and _approx(BalanceConfig.get_stage_bubble_mult(1), 0.60) and _approx(BalanceConfig.get_stage_bubble_mult(2), 1.00),
-		"Stage bubble multipliers = 0.30 / 0.60 / 1.00")
+	_assert(_approx(BalanceConfig.get_stage_bubble_mult(0), 0.00) and _approx(BalanceConfig.get_stage_bubble_mult(1), 0.00) and _approx(BalanceConfig.get_stage_bubble_mult(2), 1.00),
+		"Stage bubble multipliers = 0.00 / 0.00 / 1.00 (mature plants only)")
 	_assert(_approx(BalanceConfig.get_watering_accel_sec_per_sec(), 15.0), "Watering acceleration = 15.0 sec growth per sec")
 	_assert(_approx(BalanceConfig.get_growth_potion_reduce_sec(), 300.0), "growth_potion reduces 300 sec")
 	_assert(_approx(BalanceConfig.get_star_mult(1), 1.0) and _approx(BalanceConfig.get_star_mult(2), 1.4) and _approx(BalanceConfig.get_star_mult(3), 1.9) and _approx(BalanceConfig.get_star_mult(4), 2.6) and _approx(BalanceConfig.get_star_mult(5), 3.5),
@@ -192,7 +192,7 @@ func _run_all_tests() -> void:
 	growth.advance_time(1.0)
 	_assert(growth.get_stage(k_pine) == PlantGrowthSystem.STAGE_GROWING, "At >=30s pine advances to Stage 1 (growing)")
 	_assert(pine_visual != null and _approx(pine_visual.scale.x, 0.75, 0.01), "Growing visual scale = 0.75")
-	_assert(_approx(growth.get_stage_bubble_mult(k_pine), 0.6), "Growing stage bubble mult = 0.6")
+	_assert(_approx(growth.get_stage_bubble_mult(k_pine), 0.0), "Growing stage bubble mult = 0.0 (waits until mature)")
 	growth.advance_time(60.0)
 	_assert(growth.get_stage(k_pine) == PlantGrowthSystem.STAGE_MATURE, "At >=90s pine reaches Stage 2 (mature)")
 	_assert(pine_visual != null and _approx(pine_visual.scale.x, 1.0, 0.01), "Mature visual scale = 1.0")
@@ -284,12 +284,15 @@ func _run_all_tests() -> void:
 	var k_rose: Vector3i = HexMath.axial_to_3d(GridManager.LAYER_SURFACE, Vector2i(0, 2))
 	grid.place_item_3d(k_c, "clover", false, true)
 	idle.recompute_rates()
-	var clover_base: float = float(item_db.get_item("clover").get("base_dew_per_min", 8.0))
+	var clover_base: float = float(item_db.get_item("clover").get("base_dew_per_min", 6.0))
 	var r_seed: float = idle.get_tile_rate(k_c)
-	_assert(_approx(r_seed, clover_base * 0.30, 0.01), "Seedling clover rate = base %.1f x 0.30 = %.2f (got %.3f)" % [clover_base, clover_base * 0.30, r_seed])
+	_assert(_approx(r_seed, 0.0, 0.01), "Seedling clover rate = 0.0 before mature (got %.3f)" % r_seed)
 
+	collector.clear_bubbles()
 	growth.accelerate_growth(k_c, 30.0)
 	_assert(growth.get_stage(k_c) == PlantGrowthSystem.STAGE_MATURE, "Clover matured instantly for formula test")
+	_assert(collector.get_bubble_count() >= 1 and collector.has_tile_bubble(k_c), "Maturing clover immediately condenses its first bloom dewdrop")
+	collector.clear_bubbles()
 	idle.recompute_rates()
 	var r_mature: float = idle.get_tile_rate(k_c)
 	_assert(_approx(r_mature, clover_base * 1.0, 0.01), "Mature clover rate = base x 1.0 (got %.3f)" % r_mature)
@@ -321,15 +324,16 @@ func _run_all_tests() -> void:
 
 	# 昼夜自光环：石灯笼 night_bonus +0.40
 	grid.place_item_3d(k_lantern, "lantern", false, false)
+	var lantern_base: float = float(item_db.get_item("lantern").get("base_dew_per_min", 10.0))
 	idle.set_mood(AtmosphereManager.Mood.SUNNY_AFTERNOON)
 	idle.recompute_rates()
 	# 灯笼同时与木栅栏相邻 (+5% 局部光环)
 	var lantern_day: float = idle.get_tile_rate(k_lantern)
-	_assert(_approx(lantern_day, 24.0 * 1.05 * 1.15, 0.01), "Lantern daytime rate = 24 x fence 1.05 x global 1.15 (got %.3f)" % lantern_day)
+	_assert(_approx(lantern_day, lantern_base * 1.05 * 1.15, 0.01), "Lantern daytime rate = %.1f x fence 1.05 x global 1.15 (got %.3f)" % [lantern_base, lantern_day])
 	idle.set_mood(AtmosphereManager.Mood.STARRY_RAIN)
 	idle.recompute_rates()
 	var lantern_night: float = idle.get_tile_rate(k_lantern)
-	_assert(_approx(lantern_night, 24.0 * (1.0 + 0.4 + 0.05) * 1.15, 0.01), "Lantern at STARRY_RAIN adds +40%% night_bonus into local aura (got %.3f)" % lantern_night)
+	_assert(_approx(lantern_night, lantern_base * (1.0 + 0.4 + 0.05) * 1.15, 0.01), "Lantern at STARRY_RAIN adds +40%% night_bonus into local aura (got %.3f)" % lantern_night)
 	idle.set_mood(AtmosphereManager.Mood.GOLDEN_SUNSET)
 	idle.recompute_rates()
 	var r_sunset: float = idle.get_tile_rate(k_c)
@@ -437,6 +441,21 @@ func _run_all_tests() -> void:
 	collector.set_collection_enabled(false)
 	_assert(not collector.collection_enabled, "Photo-mode style disable turns off swipe input")
 	collector.set_collection_enabled(true)
+
+	# 新增 v2 露珠机制断言：单格合并长大 + 静置 18s 零损失自动入账
+	collector.clear_bubbles()
+	var k_merge: Vector3i = HexMath.axial_to_3d(GridManager.LAYER_SURFACE, Vector2i(0, 0))
+	_assert(collector.spawn_tile_bubble(k_merge, Vector2(360.0, 560.0), 6, false), "Spawned 3D tile-anchored dewdrop (+6)")
+	_assert(collector.spawn_tile_bubble(k_merge, Vector2(360.0, 560.0), 9, false), "Same tile condenses into existing dewdrop instead of duplicating")
+	_assert(collector.get_bubble_count() == 1 and collector.get_bubble_amounts() == [15], "Merged tile dewdrop stays 1 bubble with summed amount 15")
+	var auto_events: Array = []
+	collector.bubble_auto_absorbed.connect(func(_p: Vector2, amt: int) -> void:
+		auto_events.append(amt))
+	var dew_before_auto: int = eco.dew
+	collector._process(BubbleSwipeCollector.AUTO_ABSORB_AFTER_SEC + 0.5)
+	_assert(collector.get_bubble_count() == 0 and eco.dew == dew_before_auto + 15 and auto_events == [15],
+		"Uncollected dewdrop gently auto-absorbs after 18s with 0%% loss (+15 dew)")
+
 	gacha.reset_state()
 	collector.clear_bubbles()
 	idle.enabled = true

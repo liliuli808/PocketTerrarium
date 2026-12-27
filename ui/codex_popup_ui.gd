@@ -135,6 +135,10 @@ func is_toast_visible() -> bool:
 	return _toast_panel != null and _toast_panel.visible
 
 
+func is_open() -> bool:
+	return _modal_backdrop != null and _modal_backdrop.visible
+
+
 func open_modal() -> void:
 	if _modal_backdrop == null:
 		return

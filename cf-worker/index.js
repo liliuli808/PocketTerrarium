@@ -1,7 +1,7 @@
 // Cloudflare Worker — streams the Android APK over Cloudflare's edge and serves static site assets
 const APK_UPSTREAM =
-  "https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.3/PocketTerrarium.apk";
-const APK_FILENAME = "PocketTerrarium-v1.0.3.apk";
+  "https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.4/PocketTerrarium.apk";
+const APK_FILENAME = "PocketTerrarium-v1.0.4.apk";
 
 export default {
   async fetch(request, env) {
@@ -12,6 +12,7 @@ export default {
       url.pathname === "/download/PocketTerrarium-v1.0.1.apk" ||
       url.pathname === "/download/PocketTerrarium-v1.0.2.apk" ||
       url.pathname === "/download/PocketTerrarium-v1.0.3.apk" ||
+      url.pathname === "/download/PocketTerrarium-v1.0.4.apk" ||
       url.pathname === "/PocketTerrarium.apk"
     ) {
       if (request.method !== "GET" && request.method !== "HEAD") {

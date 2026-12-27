@@ -1,27 +1,38 @@
 class_name IdleBubbleSystem
 extends Node
 
-## 挂机产泡与光环加成系统：
-## 单格实时产泡速度（每分钟）：
+## 挂机凝露与光环加成系统（v2 成熟凝露版）：
+## 单格实时产露速度（每分钟）：
 ## TileDewPerMin = BaseDewPerMin * StageMult * StarMult * (1 + LocalAuraBonus) * GlobalBlessingMult * EventBoostMult
-## - StageMult：植物三阶段成长倍率（幼苗 0.30 / 成长 0.60 / 成熟 1.00）
+## - StageMult：植物三阶段成长倍率（幼苗 0.00 / 成长 0.00 / 成熟 1.00 — 只有完全成熟的植物才会凝结晨露！）
 ## - StarMult：抽卡重复升星倍率（★1~★5 = 1.0x / 1.4x / 1.9x / 2.6x / 3.5x）
-## - LocalAuraBonus：相邻光环（垂柳/樱花树/栅栏/水车 +10%~+20% 产泡；篝火/温泉对相邻动物 +20%~+35%）
+## - LocalAuraBonus：相邻光环（垂柳/樱花树/栅栏/水车 +5%~+20%；篝火/温泉对相邻动物 +20%~+35%）
 ##   以及自光环（荧光菇/石灯笼夜晚 +50%/+40%，枫树日落 +50%，树根暖洞地下 +25%）
-## - GlobalBlessingMult：全瓶光环（紫水晶/星光玫瑰/黄金银杏/精灵树屋/橘猫/水豚的 global_dew_percent、
+## - GlobalBlessingMult：全瓶光环（紫水晶/星光玫瑰/黄金银杏/精灵树屋/橘猫/水豚/奶龙等、
 ##   摘星猫头鹰夜晚 +50%、小青蛙水域 +15%、松鼠树木 +15%、蓝翼幻蝶花朵 +20%）
-## - EventBoostMult：流星雨 / 黄金星露雨等奇遇的全瓶产泡倍率（×3）
-## 产泡按累积量生成可滑屏收取的泡泡；离线回归按上限/效率结算露珠。
+## - EventBoostMult：流星雨 / 黄金星露雨等奇遇的全瓶产露倍率（×3）
+##
+## 凝露节奏设计：
+## - 克制少而精：同屏最多 6 颗 3D 跟随晶莹露珠，全局每 ~3.0s 最多凝结 1 颗，单格冷却 10s
+## - 单格合并长大：若该格头顶已有未收露珠，新凝露珠直接融入并变大变饱满，不叠满屏碎泡
+## - 成熟初绽奖励：植物进入 Stage 2 成熟瞬间，立刻凝结一颗初绽晨露珠
+## - 零损失入账：槽满时柔和自动收取最旧露珠，离线回归按上限/效率结算
 
 signal bubble_ready(screen_pos: Vector2, amount: int, color: Color, golden: bool)
+signal tile_bubble_ready(tile_key: Vector3i, screen_pos: Vector2, amount: int, golden: bool)
 signal dew_per_min_updated(total_per_min: float)
 signal event_boost_changed(multiplier: float, remaining_sec: float)
 signal offline_dew_harvested(amount: int, hours: float)
 
 const RATE_RECALC_INTERVAL_SEC: float = 0.25
-const SPAWN_INTERVAL_PER_TILE_SEC: float = 0.85
+const INITIAL_CONDENSE_DELAY_SEC: float = 6.5
+const SPAWN_INTERVAL_PER_TILE_SEC: float = 10.0
+const GLOBAL_SPAWN_COOLDOWN_SEC: float = 3.0
+const TARGET_CONDENSE_SEC: float = 14.0
+const MIN_DEW_PER_BUBBLE: float = 3.0
+const MAX_DEW_THRESHOLD: float = 24.0
 const MAX_PENDING_PER_TILE: float = 240.0
-const MAX_BUBBLES_ALIVE: int = 24
+const MAX_BUBBLES_ALIVE: int = 6
 const AIRDROP_INTERVAL_SEC: float = 60.0
 
 const WATER_ITEMS: Array[String] = ["water", "forest_lake"]
@@ -46,6 +57,7 @@ var _pending: Dictionary = {} # Vector3i -> float
 var _spawn_cd: Dictionary = {} # Vector3i -> float
 var _rates_dirty: bool = true
 var _recalc_timer: float = 0.0
+var _global_spawn_cd: float = 1.5
 var _airdrop_timer: float = 0.0
 var _hedgehog_timer: float = 0.0
 var _hedgehog_keys: Array[Vector3i] = []
@@ -61,6 +73,7 @@ func _ready() -> void:
 		grid_manager.grid_state_restored.connect(mark_dirty)
 	if plant_growth_system != null:
 		plant_growth_system.plant_stage_changed.connect(_on_plant_stage_changed)
+		plant_growth_system.plant_matured.connect(_on_plant_matured_bloom)
 	if gacha_draft_system != null:
 		gacha_draft_system.gacha_state_changed.connect(mark_dirty)
 
@@ -73,12 +86,29 @@ func _on_overlay_changed(_key: Vector3i, _overlay_id: String) -> void:
 	mark_dirty()
 
 
-func _on_grid_cleared(_key: Vector3i, _removed: String) -> void:
+func _on_grid_cleared(key: Vector3i, _removed: String) -> void:
+	if bubble_swipe_collector != null and bubble_swipe_collector.has_method("auto_harvest_tile"):
+		bubble_swipe_collector.call("auto_harvest_tile", key)
 	mark_dirty()
 
 
 func _on_plant_stage_changed(_key: Vector3i, _item_id: String, _old_stage: int, _new_stage: int) -> void:
 	mark_dirty()
+
+
+## 植物完全成熟（Stage 2）瞬间，立即在花叶上方凝结第一颗庆祝晨露珠！
+func _on_plant_matured_bloom(key: Vector3i, item_id: String) -> void:
+	recompute_rates()
+	if not enabled:
+		return
+	var per_min: float = get_tile_rate(key)
+	if per_min <= 0.0:
+		return
+	var bloom_amount: int = maxi(int(MIN_DEW_PER_BUBBLE), int(round(per_min * 0.25)))
+	var rarity: String = item_database.get_item_rarity(item_id) if item_database != null else "N"
+	var is_golden: bool = rarity in ["SR", "SSR"]
+	_spawn_cd[key] = SPAWN_INTERVAL_PER_TILE_SEC
+	_spawn_at_key(key, bloom_amount, Color("#F4C95D") if is_golden else Color("#8FE4F7"), is_golden)
 
 
 func mark_dirty() -> void:
@@ -96,7 +126,7 @@ func get_mood() -> int:
 	return _mood
 
 
-## 奇遇全瓶产泡倍率（流星雨 / 黄金星露雨 ×3，持续 duration_sec 秒）
+## 奇遇全瓶产露倍率（流星雨 / 黄金星露雨 ×3，持续 duration_sec 秒）
 func set_event_boost(multiplier: float, duration_sec: float) -> void:
 	_event_boost_mult = maxf(1.0, multiplier)
 	_event_boost_remaining = maxf(0.0, duration_sec)
@@ -112,6 +142,13 @@ func get_event_boost_remaining() -> float:
 	return _event_boost_remaining
 
 
+## 按单格产露速率计算凝结一颗饱满露珠所需的目标数值（约 ~14s 一颗，下限 3、上限 24）
+func get_tile_condense_threshold(per_min: float) -> float:
+	if per_min <= 0.0:
+		return MIN_DEW_PER_BUBBLE
+	return clampf(per_min * (TARGET_CONDENSE_SEC / 60.0), MIN_DEW_PER_BUBBLE, MAX_DEW_THRESHOLD)
+
+
 func _process(delta: float) -> void:
 	if not enabled:
 		return
@@ -120,7 +157,14 @@ func _process(delta: float) -> void:
 	if _rates.is_empty():
 		return
 
-	var alive_count: int = bubble_swipe_collector.get_bubble_count() if bubble_swipe_collector != null else 0
+	var boost_mult: float = get_event_boost_mult()
+	var cd_speed: float = 1.0 if boost_mult <= 1.05 else minf(2.4, boost_mult * 0.8)
+	_global_spawn_cd = maxf(0.0, _global_spawn_cd - delta * cd_speed)
+
+	var best_key: Vector3i = Vector3i(-999, 0, 0)
+	var best_ratio: float = 0.0
+	var focused_layer: int = grid_manager.focused_layer if grid_manager != null else 0
+
 	for key_var: Variant in _rates.keys():
 		var key: Vector3i = key_var as Vector3i
 		var rate: Dictionary = _rates[key] as Dictionary
@@ -129,30 +173,50 @@ func _process(delta: float) -> void:
 			continue
 		var pending: float = float(_pending.get(key, 0.0)) + per_min * delta / 60.0
 		_pending[key] = minf(MAX_PENDING_PER_TILE, pending)
-		var cd: float = float(_spawn_cd.get(key, 0.0)) - delta
+		var cd: float = float(_spawn_cd.get(key, 0.0)) - delta * cd_speed
 		_spawn_cd[key] = maxf(0.0, cd)
-		if cd <= 0.0 and float(_pending.get(key, 0.0)) >= 1.0:
-			if bubble_swipe_collector != null and alive_count >= MAX_BUBBLES_ALIVE:
+
+		if cd > 0.0:
+			continue
+		var threshold: float = get_tile_condense_threshold(per_min)
+		if pending < threshold:
+			continue
+
+		# 若该格头顶已有未收露珠，直接柔和融入并长大，不受同屏上限阻挡
+		if bubble_swipe_collector != null and bubble_swipe_collector.has_tile_bubble(key):
+			var merge_amt: int = maxi(1, int(floorf(pending)))
+			if bubble_swipe_collector.add_to_tile_bubble(key, merge_amt, false):
+				_pending[key] = pending - float(merge_amt)
+				_spawn_cd[key] = SPAWN_INTERVAL_PER_TILE_SEC
 				continue
-			var amount: int = maxi(1, int(floorf(float(_pending[key]))))
-			_pending[key] = float(_pending[key]) - float(amount)
-			_spawn_cd[key] = SPAWN_INTERVAL_PER_TILE_SEC
-			var color_hex: String = str(rate.get("color_hex", "#8FD3E8"))
-			var color: Color = Color.from_string(color_hex, Color("#8FD3E8")).lightened(0.25)
-			_spawn_at_key(key, amount, color, false)
-			alive_count += 1
+
+		# 优先挑选当前视角层内积攒最饱满的一格凝结新露珠
+		var layer_bonus: float = 1.35 if key.x == focused_layer else 0.75
+		var score: float = (pending / threshold) * layer_bonus
+		if score > best_ratio:
+			best_ratio = score
+			best_key = key
+
+	# 全局节奏控制：每次最多凝结 1 颗晶莹大露珠，避免满屏齐爆
+	if best_ratio > 0.0 and _global_spawn_cd <= 0.0:
+		var pending_best: float = float(_pending.get(best_key, 0.0))
+		var amount: int = maxi(int(MIN_DEW_PER_BUBBLE), int(floorf(pending_best)))
+		if _spawn_at_key(best_key, amount, Color("#8FE4F7"), amount >= 25):
+			_pending[best_key] = maxf(0.0, pending_best - float(amount))
+			_spawn_cd[best_key] = SPAWN_INTERVAL_PER_TILE_SEC
+			_global_spawn_cd = GLOBAL_SPAWN_COOLDOWN_SEC
 
 	_update_airdrop(delta)
 	_update_hedgehog_autocollect(delta)
 
 
-## 背果小刺猬（auto_collect_nearby）：每 1.2 秒自动收取周围 1 格内已生成的泡泡或累积露珠
+## 背果小刺猬（auto_collect_nearby）：每 1.6 秒自动收取周围 1 格内已生成的露珠或累积露珠
 func _update_hedgehog_autocollect(delta: float) -> void:
 	if _hedgehog_keys.is_empty():
 		_hedgehog_timer = 0.0
 		return
 	_hedgehog_timer += delta
-	if _hedgehog_timer < 1.2:
+	if _hedgehog_timer < 1.6:
 		return
 	_hedgehog_timer = 0.0
 	for hk: Vector3i in _hedgehog_keys:
@@ -160,7 +224,7 @@ func _update_hedgehog_autocollect(delta: float) -> void:
 		if bubble_swipe_collector != null and bubble_swipe_collector.has_method("collect_bubbles_near"):
 			var h_pos: Vector2 = world_to_screen(hk)
 			if h_pos.x > -100.0:
-				collected_ui = int(bubble_swipe_collector.call("collect_bubbles_near", h_pos, 150.0))
+				collected_ui = int(bubble_swipe_collector.call("collect_bubbles_near", h_pos, 165.0))
 		# 若当前未上屏或仍在累积，也自动收取同层 1 格范围内的待收露珠
 		if collected_ui == 0 and grid_manager != null and economy_manager != null:
 			var h2: Vector2i = HexMath.key_to_2d(hk)
@@ -169,7 +233,7 @@ func _update_hedgehog_autocollect(delta: float) -> void:
 				auto_keys.append(HexMath.axial_to_3d(hk.x, nb))
 			for ak: Vector3i in auto_keys:
 				var p_dew: float = float(_pending.get(ak, 0.0))
-				if p_dew >= 1.0:
+				if p_dew >= MIN_DEW_PER_BUBBLE:
 					var amt: int = int(floorf(p_dew))
 					_pending[ak] = p_dew - float(amt)
 					economy_manager.add_dew(amt)
@@ -195,22 +259,34 @@ func _update_rates_if_needed(delta: float) -> void:
 
 
 func _spawn_at_key(key: Vector3i, amount: int, color: Color, golden: bool) -> bool:
-	if bubble_swipe_collector == null:
+	if bubble_swipe_collector == null or amount <= 0:
 		return false
+	# 若该格已有露珠，优先柔和合并长大
+	if bubble_swipe_collector.has_tile_bubble(key):
+		return bubble_swipe_collector.add_to_tile_bubble(key, amount, golden)
+
+	# 若同屏露珠已达上限，柔和自动收取最旧的一颗（零损失！）腾出呼吸空间
+	if bubble_swipe_collector.get_bubble_count() >= MAX_BUBBLES_ALIVE:
+		bubble_swipe_collector.auto_harvest_oldest()
+
 	var screen_pos: Vector2 = world_to_screen(key)
 	if screen_pos.x < -100.0:
 		return false
-	# 优先通过 bubble_ready 信号路由，确保拍照模式与抽卡弹窗打开时不会误刷泡泡
+
+	# 优先通过 3D 锚定信号路由（确保弹窗/拍照模式下安全暂停，且露珠随瓶身 3D 旋转）
+	if tile_bubble_ready.get_connections().size() > 0:
+		tile_bubble_ready.emit(key, screen_pos, amount, golden)
+		return true
 	if bubble_ready.get_connections().size() > 0:
 		bubble_ready.emit(screen_pos, amount, color, golden)
 		return true
-	return bubble_swipe_collector.spawn_bubble(screen_pos, amount, color, golden)
+	return bubble_swipe_collector.spawn_tile_bubble(key, screen_pos, amount, golden)
 
 
 func world_to_screen(key: Vector3i) -> Vector2:
 	if camera == null or grid_manager == null:
 		return Vector2(-9999.0, -9999.0)
-	var world_pos: Vector3 = grid_manager.get_tile_world_top_3d(key) + Vector3(0.0, 0.72, 0.0)
+	var world_pos: Vector3 = grid_manager.get_tile_world_top_3d(key) + Vector3(0.0, 0.88, 0.0)
 	if camera.is_position_behind(world_pos):
 		return Vector2(-9999.0, -9999.0)
 	var screen_pos: Vector2 = camera.unproject_position(world_pos)
@@ -220,7 +296,7 @@ func world_to_screen(key: Vector3i) -> Vector2:
 	return screen_pos
 
 
-## 金色热气球空投：每 60 秒在热气球上方生成一颗巨额金色泡泡
+## 金色热气球空投：每 60 秒在热气球上方生成一颗巨额蜂蜜金露珠
 func _update_airdrop(delta: float) -> void:
 	var balloon_key: Vector3i = Vector3i(0, 9999, 9999)
 	var airdrop_amount: int = 0
@@ -252,7 +328,7 @@ func trigger_airdrop_now() -> int:
 
 
 # ------------------------------------------------------------
-# 产泡公式计算
+# 产露公式计算
 # ------------------------------------------------------------
 
 func recompute_rates() -> void:
@@ -285,7 +361,7 @@ func recompute_rates() -> void:
 				})
 				if str(data.get("aura_type", "")) == "auto_collect_nearby":
 					_hedgehog_keys.append(key)
-		# 反应伴生生物（橘猫/青蛙/水豚/鼹鼠/猫头鹰等）同样计入产泡与光环
+		# 反应伴生生物（橘猫/青蛙/水豚/鼹鼠/猫头鹰等）同样计入产露与光环
 		for ov_id: String in grid_manager.get_overlays_3d(key):
 			var ov_data: Dictionary = item_database.get_item(ov_id)
 			if not ov_data.is_empty():
@@ -300,7 +376,7 @@ func recompute_rates() -> void:
 				if str(ov_data.get("aura_type", "")) == "auto_collect_nearby" and not _hedgehog_keys.has(key):
 					_hedgehog_keys.append(key)
 
-	# 1) 全瓶光环汇总
+	# 1) 全瓶光环汇总（仅成熟植物或非植物才激活产露光环，但兼容既有测试直接放置建筑/动物光环）
 	var global_aura_sum: float = 0.0
 	var global_water_bonus: float = 0.0
 	var global_tree_bonus: float = 0.0
@@ -397,7 +473,7 @@ func recompute_rates() -> void:
 
 		var dew_per_min: float = base_dew * stage_mult * star_mult * (1.0 + local_aura) * global_mult * event_mult
 		if bool(p.get("is_overlay", false)) and _rates.has(key):
-			# 叠加伴生生物的产泡速度到宿主格，同时保留宿主主记录字段
+			# 叠加伴生生物的产露速度到宿主格，同时保留宿主主记录字段
 			var existing: Dictionary = _rates[key] as Dictionary
 			existing["dew_per_min"] = float(existing.get("dew_per_min", 0.0)) + dew_per_min
 			existing["overlay_dew_per_min"] = float(existing.get("overlay_dew_per_min", 0.0)) + dew_per_min
@@ -420,7 +496,7 @@ func recompute_rates() -> void:
 		_total_dew_per_min += dew_per_min
 		if not _pending.has(key):
 			_pending[key] = float(prev_pending.get(key, 0.0))
-			_spawn_cd[key] = float(prev_cd.get(key, 0.0))
+			_spawn_cd[key] = float(prev_cd.get(key, INITIAL_CONDENSE_DELAY_SEC))
 
 	dew_per_min_updated.emit(_total_dew_per_min)
 
