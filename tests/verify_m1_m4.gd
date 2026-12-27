@@ -175,6 +175,8 @@ func _run_all_tests() -> void:
 		var max_r: float = 0.0
 		var min_y: float = 999.0
 		for mi: MeshInstance3D in meshes:
+			if not mi.is_visible_in_tree():
+				continue
 			var aabb: AABB = _transformed_aabb(mi, root_inv)
 			min_y = minf(min_y, aabb.position.y)
 			max_r = maxf(max_r, maxf(maxf(absf(aabb.position.x), absf(aabb.end.x)), maxf(absf(aabb.position.z), absf(aabb.end.z))))

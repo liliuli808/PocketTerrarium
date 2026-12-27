@@ -79,8 +79,8 @@ func _run_all_tests() -> void:
 	# ------------------------------------------------------------
 	print("\n-- [1] Explore Mode Startup State --")
 	_assert(draft_mgr.is_explore_mode(), "Fresh launch defaults to EXPLORE mode")
-	_assert(draft_mgr.get_total_remaining_cards() == 14,
-		"Starting hand has exactly 14 cards (got %d)" % draft_mgr.get_total_remaining_cards())
+	_assert(draft_mgr.get_total_remaining_cards() == 15,
+		"Starting hand has exactly 15 cards including milk_frog (got %d)" % draft_mgr.get_total_remaining_cards())
 	_assert(vit_mgr.current_level == 1 and vit_mgr.current_vitality == 0,
 		"Vitality starts at Lv.1 (0 vitality)")
 
@@ -176,8 +176,8 @@ func _run_all_tests() -> void:
 	print("\n-- [4] Explore Mode Roguelite Loop: Cards, Level-Up Expansion, Draft, Wishes & Seal --")
 	main.call("_start_fresh_explore_run")
 	await process_frame
-	_assert(draft_mgr.is_explore_mode() and draft_mgr.get_total_remaining_cards() == 14,
-		"Fresh explore run resets hand to 14 cards")
+	_assert(draft_mgr.is_explore_mode() and draft_mgr.get_total_remaining_cards() == 15,
+		"Fresh explore run resets hand to 15 cards")
 	_assert(grid.unlocked_radius == 2 and grid.get_unlocked_surface_count() == 19,
 		"Fresh explore run resets grid to R=2 (19 tiles)")
 
@@ -199,8 +199,8 @@ func _run_all_tests() -> void:
 	plant_growth.advance_time(600.0)
 	await create_timer(1.1).timeout
 
-	_assert(draft_mgr.get_total_remaining_cards() == 9,
-		"Placing 5 cards consumed 5 from starting hand (14 -> 9, got %d)" % draft_mgr.get_total_remaining_cards())
+	_assert(draft_mgr.get_total_remaining_cards() == 10,
+		"Placing 5 cards consumed 5 from starting hand (15 -> 10, got %d)" % draft_mgr.get_total_remaining_cards())
 	_assert(vit_mgr.current_level >= 2,
 		"Reactions + spirit_treehouse leveled up VitalityManager to Lv.%d" % vit_mgr.current_level)
 	_assert(grid.unlocked_radius >= 3,

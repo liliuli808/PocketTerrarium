@@ -80,10 +80,10 @@ func _run_all_tests() -> void:
 	# 1. 终极 6 份 JSON 数据 & 地表托盘过滤
 	# ------------------------------------------------------------
 	print("\n-- [1] Unified Data & Layer-0 Dock Filtering --")
-	_assert(item_db.is_loaded() and item_db.get_all_items().size() == 47,
-		"ItemDatabase loaded all 47 catalog items (got %d)" % item_db.get_all_items().size())
-	_assert(item_db.get_placeable_items(GridManager.LAYER_SURFACE).size() == 36,
-		"Surface layer has 36 placeable catalog items (got %d)" % item_db.get_placeable_items(GridManager.LAYER_SURFACE).size())
+	_assert(item_db.is_loaded() and item_db.get_all_items().size() == 48,
+		"ItemDatabase loaded all 48 catalog items (got %d)" % item_db.get_all_items().size())
+	_assert(item_db.get_placeable_items(GridManager.LAYER_SURFACE).size() == 37,
+		"Surface layer has 37 placeable catalog items (got %d)" % item_db.get_placeable_items(GridManager.LAYER_SURFACE).size())
 	_assert(rx_engine.is_loaded() and rx_engine.get_total_count() == 14,
 		"ReactionEngine loaded all 14 unified reactions (got %d)" % rx_engine.get_total_count())
 	_assert(grid.get_all_bottles().size() == 4 and grid.current_bottle_id == "grand_jar",

@@ -48,6 +48,18 @@
     "bonus_item_id": "water"
   },
   {
+    "id": "wish_milk_frog_berry",
+    "creature_id": "milk_frog",
+    "icon": "snack_berry",
+    "text": "喂我一颗甜浆果，给你演一段捂肚大笑！",
+    "condition_type": "feed_item",
+    "target_item_id": "snack_berry",
+    "range": 0,
+    "reward_vitality": 55,
+    "reward_dew": 40,
+    "bonus_item_id": "campfire"
+  },
+  {
     "id": "wish_capybara_sakura",
     "creature_id": "capybara",
     "icon": "sakura_tree",

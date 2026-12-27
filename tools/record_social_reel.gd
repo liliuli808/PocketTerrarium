@@ -1,12 +1,13 @@
 extends SceneTree
 
-## 《掌中生态瓶》社媒短视频导演脚本（小红书 / 抖音 9:16 竖屏特供版）
+## 《掌中生态瓶》社媒短视频导演脚本（奶龙 C 位主演 · 小红书 / 抖音 9:16 竖屏特供版）
 ## 特点：
-## - 1080x1920 高清竖屏 30 FPS，总时长 ~20 秒，快节奏强情绪卡点
-## - 字幕与吸睛钩子放在顶部安全区（避开抖音/小红书底部 22% 文案栏与右侧 15% 点赞互动栏）
-## - 6 段高密度视觉反差：开场情绪钩子 → 指尖秒建瀑布树屋 → 小动物烤火采蜜特写 → 地下×云端三层反差 → 日落樱花秒切星夜微雨 → 免费开源下载落版
+## - 1080x1920 高清竖屏 30 FPS，总时长 ~21 秒，快节奏强情绪卡点
+## - 主角【开心奶龙 milk_frog】全程 C 位出镜，并在近景特写表演招牌「捂腹捧笑 → 宽蹲举手摊掌大笑」
+## - 同时输出 3 张含奶龙的全新官网高清静帧到 web/assets/ (poster.png / scene_animals.png / scene_night.png)
 
 const TMP_SAVE: String = "user://social_reel_isolated.json"
+const WEB_ASSETS_DIR: String = "/home/jichi/PocketTerrarium/web/assets"
 
 var _cam_rig: JarCameraRig = null
 var _orbit_speed_rad: float = 0.0
@@ -31,6 +32,20 @@ func _wait_frames(frame_count: int, orbit_rad_per_sec: float = -999.0) -> void:
 		await process_frame
 
 
+func _save_clean_shot(filename: String) -> void:
+	DirAccess.make_dir_recursive_absolute(WEB_ASSETS_DIR)
+	var prev_vis: bool = _hook_panel.visible if _hook_panel != null else false
+	if _hook_panel != null:
+		_hook_panel.visible = false
+	await process_frame
+	var img: Image = root.get_texture().get_image()
+	if img != null:
+		img.save_png("%s/%s" % [WEB_ASSETS_DIR, filename])
+		print("[SocialReel] Saved clean shot -> %s/%s" % [WEB_ASSETS_DIR, filename])
+	if _hook_panel != null:
+		_hook_panel.visible = prev_vis
+
+
 func _build_social_overlay(parent: Node) -> void:
 	var cl := CanvasLayer.new()
 	cl.name = "SocialReelOverlay"
@@ -40,11 +55,11 @@ func _build_social_overlay(parent: Node) -> void:
 	var bold_font: SystemFont = UITheme.font_bold()
 	var reg_font: SystemFont = UITheme.font()
 
-	# 顶部社媒安全区吸睛字幕卡（距顶 ~10%，左右避开抖音右侧互动栏，视觉焦点居中偏下）
+	# 顶部社媒安全区吸睛字幕卡（避开抖音/小红书底部 22% 与右侧 15% 交互栏）
 	_hook_panel = PanelContainer.new()
 	_hook_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_hook_panel.offset_left = -310.0
-	_hook_panel.offset_right = 310.0
+	_hook_panel.offset_left = -315.0
+	_hook_panel.offset_right = 315.0
 	_hook_panel.offset_top = 112.0
 	_hook_panel.offset_bottom = 264.0
 	_hook_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -59,7 +74,7 @@ func _build_social_overlay(parent: Node) -> void:
 	card_style.shadow_offset = Vector2(0, 8)
 	_hook_panel.add_theme_stylebox_override("panel", card_style)
 	_hook_panel.modulate = Color(1, 1, 1, 0)
-	_hook_panel.pivot_offset = Vector2(310, 76)
+	_hook_panel.pivot_offset = Vector2(315, 76)
 	cl.add_child(_hook_panel)
 
 	var pad := MarginContainer.new()
@@ -108,7 +123,7 @@ func _build_social_overlay(parent: Node) -> void:
 	_hook_sub.add_theme_color_override("font_color", Color(0.569, 0.471, 0.388, 1.0))
 	vb.add_child(_hook_sub)
 
-	# 结尾社媒引导落版卡（居中偏上，避开底部操作区）
+	# 结尾社媒引导落版卡
 	_end_card = PanelContainer.new()
 	_end_card.set_anchors_preset(Control.PRESET_CENTER)
 	_end_card.offset_left = -290.0
@@ -135,7 +150,7 @@ func _build_social_overlay(parent: Node) -> void:
 
 	var ec := CenterContainer.new()
 	evb.add_child(ec)
-	ec.add_child(UITheme.pill("独立开发 · 免费开源 · 安卓即玩", Color(0.549, 0.702, 0.490, 0.95), Color(1, 0.985, 0.96, 1), 14, Color(0.75, 0.85, 0.66, 0.9), 1, 16, 6, true))
+	ec.add_child(UITheme.pill("开局即送开心奶龙 · 免费开源 · 安卓即玩", Color(0.549, 0.702, 0.490, 0.95), Color(1, 0.985, 0.96, 1), 14, Color(0.75, 0.85, 0.66, 0.9), 1, 16, 6, true))
 
 	var em := Label.new()
 	em.text = "掌中生态瓶"
@@ -146,7 +161,7 @@ func _build_social_overlay(parent: Node) -> void:
 	evb.add_child(em)
 
 	var esub := Label.new()
-	esub.text = "把一座会呼吸的小森林装进口袋"
+	esub.text = "和会捂肚子大笑的奶龙一起造小森林"
 	esub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	esub.add_theme_font_override("font", bold_font)
 	esub.add_theme_font_size_override("font_size", 18)
@@ -194,12 +209,11 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 	for wv: Vector2i in [Vector2i(2, -1), Vector2i(2, 0), Vector2i(3, -1)]:
 		grid.place_item_3d(HexMath.axial_to_3d(0, wv), "water", true, true)
 
-	# 中心温馨场景 + 丰茂花木
+	# 中心温馨场景（空出 (0, 1) 正前 C 位给主角【开心奶龙】！）
 	var layout: Array = [
 		[Vector2i(0, 0), "cabin"],
 		[Vector2i(1, 0), "campfire"],
 		[Vector2i(-1, 0), "sakura_tree"],
-		[Vector2i(0, 1), "flower_pink"],
 		[Vector2i(-1, 1), "lantern"],
 		[Vector2i(1, 1), "star_rose"],
 		[Vector2i(2, 1), "onsen_pool"],
@@ -211,7 +225,7 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 		[Vector2i(-1, -2), "daisy"],
 		[Vector2i(3, 0), "forest_mailbox"],
 		[Vector2i(-1, 2), "golden_ginkgo"],
-		[Vector2i(0, 2), "lavender"],
+		[Vector2i(0, 2), "flower_pink"],
 	]
 	for pair: Variant in layout:
 		var arr: Array = pair as Array
@@ -220,7 +234,11 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 	growth.advance_time(1200.0)
 	hydro.recompute_waterfalls()
 
-	# 放置生动小动物
+	# 主角【开心奶龙】占据最醒目正前 C 位 (0, 1)，面向镜头！
+	var k_milk := HexMath.axial_to_3d(0, Vector2i(0, 1))
+	grid.place_item_3d(k_milk, "milk_frog", true, true)
+
+	# 周围陪伴小动物
 	var k_cat := HexMath.axial_to_3d(0, Vector2i(1, -1))
 	var k_bf := HexMath.axial_to_3d(0, Vector2i(0, 2))
 	var k_sq := HexMath.axial_to_3d(0, Vector2i(-1, 2))
@@ -255,6 +273,7 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 	grid.add_overlay_3d(s_isl, "star_owl", true, true)
 
 	return {
+		"milk": k_milk,
 		"cat": k_cat,
 		"bf": k_bf,
 		"sq": k_sq,
@@ -262,6 +281,14 @@ func _populate_lush_bottle(grid: GridManager, exp_mgr: ExpansionManager, growth:
 		"deer": k_deer,
 		"frog": k_frog,
 	}
+
+
+func _trigger_milk_laugh(grid: GridManager, milk_key: Vector3i, stage_dur: float = 2.0) -> void:
+	var vis: Node3D = grid.get_item_visual_3d(milk_key)
+	if vis != null:
+		var m: Node = vis.get_node_or_null("AmbientMotion")
+		if m is ItemAmbientMotion:
+			(m as ItemAmbientMotion).trigger_laugh(stage_dur)
 
 
 func _run_social_reel() -> void:
@@ -297,106 +324,106 @@ func _run_social_reel() -> void:
 		(ph_hint as Control).visible = false
 	_build_social_overlay(main)
 
-	# 预先造好完整丰茂瓶子用于开场强吸睛钩子！
+	# 预先造好完整丰茂瓶子（开心奶龙 C 位！）
 	var animals: Dictionary = _populate_lush_bottle(grid, exp_mgr, growth, hydro)
 
 	# ============================================================
-	# BEAT 1 (0.0s - 2.6s): 黄金 3 秒情绪钩子 —— 开场即绝美全景 + 漫天樱花
+	# BEAT 1 (0.0s - 2.6s): 黄金 3 秒情绪钩子 —— 奶龙 C 位 + 漫天樱花！
 	# ============================================================
 	atmo.set_mood(AtmosphereManager.Mood.GOLDEN_SUNSET, true)
 	atmo.trigger_seasonal_burst()
-	_cam_rig._yaw_rad = -0.55
-	_cam_rig._pitch_rad = deg_to_rad(-23.0)
-	_cam_rig.set_recommended_distance(22.5, false)
-	_pop_hook("打工人的电子布洛芬", "把一座小森林装进玻璃瓶", "独立开发 · 零压力微缩粘土生态瓶")
-	await _wait_frames(78, 0.42)
+	_cam_rig._yaw_rad = 0.08
+	_cam_rig._pitch_rad = deg_to_rad(-22.0)
+	_cam_rig.set_recommended_distance(20.0, false)
+	_pop_hook("打工人的电子布洛芬", "我在瓶子里养了只会大笑的奶龙", "独立开发 · 零压力微缩粘土生态瓶")
+	await _wait_frames(24, 0.18)
+	# 开场就让奶龙捂肚子笑起来，3秒直接留人！
+	_trigger_milk_laugh(grid, animals["milk"] as Vector3i, 1.8)
+	await _wait_frames(54, 0.22)
 
 	# ============================================================
-	# BEAT 2 (2.6s - 6.0s): 指尖魔法 —— 切晴昼连放瀑布 + 木屋 + 樱花瞬间长成
+	# BEAT 2 (2.6s - 5.8s): 指尖微缩造景 —— 晴昼全景 + 拍新版 poster.png
 	# ============================================================
-	grid.clear_all(false, false, false, true)
 	atmo.set_mood(AtmosphereManager.Mood.SUNNY_AFTERNOON, true)
-	_cam_rig._yaw_rad = -0.25
-	_cam_rig._pitch_rad = deg_to_rad(-25.0)
-	_cam_rig.set_recommended_distance(19.5, false)
-	_pop_hook("指尖微缩魔法", "随手一放，瀑布和树屋自己长", "连点堆山出瀑布 · 三树合体精灵树屋")
-	await _wait_frames(8, 0.35)
-
-	var kh := HexMath.axial_to_3d(0, Vector2i(-1, -1))
-	grid.set_elevation_3d(kh, 2, true)
-	grid.place_item_3d(kh, "water", true, true)
-	await _wait_frames(12, 0.35)
-	grid.place_item_3d(HexMath.axial_to_3d(0, Vector2i(0, 0)), "cabin", true, true)
-	grid.place_item_3d(HexMath.axial_to_3d(0, Vector2i(1, 0)), "campfire", true, true)
-	await _wait_frames(12, 0.35)
-	grid.place_item_3d(HexMath.axial_to_3d(0, Vector2i(-1, 0)), "sakura_tree", true, true)
-	grid.place_item_3d(HexMath.axial_to_3d(0, Vector2i(0, 1)), "flower_pink", true, true)
-	grid.place_item_3d(HexMath.axial_to_3d(0, Vector2i(1, -1)), "water", true, true)
-	growth.advance_time(900.0)
-	hydro.recompute_waterfalls()
-	await _wait_frames(22, 0.38)
-
-	# 瞬间破雾扩圈成丰茂完整瓶！
-	animals = _populate_lush_bottle(grid, exp_mgr, growth, hydro)
-	await _wait_frames(48, 0.38)
+	_cam_rig._yaw_rad = -0.18
+	_cam_rig._pitch_rad = deg_to_rad(-24.0)
+	_cam_rig.set_recommended_distance(22.0, false)
+	_pop_hook("指尖微缩造景", "随手一放，瀑布树屋和奶龙都来了", "连点堆山出瀑布 · 三树合体发光精灵树屋")
+	await _wait_frames(18, 0.24)
+	# 拍全新含奶龙的晴天全景主视觉 poster.png！
+	await _save_clean_shot("poster.png")
+	await _wait_frames(78, 0.26)
 
 	# ============================================================
-	# BEAT 3 (6.0s - 10.6s): 全网最戳萌点 —— 近景特写小动物烤火/采蜜/轻抚蹦跳！
+	# BEAT 3 (5.8s - 11.0s): 超级近景名场面 —— 奶龙【捂腹捧笑 → 宽蹲摊掌大笑】！
 	# ============================================================
-	_pop_hook("它们不是静止摆件", "会烤火、采蜜、还会互打招呼", "14 种小动物自主漫游 · 点一下开心蹦跳")
-	_cam_rig.set_recommended_distance(14.5, true)
-	_cam_rig._pitch_rad = deg_to_rad(-20.0)
+	_pop_hook("点一下直接绷不住", "奶龙现场表演捂肚捧腹大笑", "还有 14 种小动物会烤火、采蜜、互打招呼")
+	_cam_rig._yaw_rad = 0.12
+	_cam_rig._pitch_rad = deg_to_rad(-18.5)
+	_cam_rig.set_recommended_distance(12.2, true)
+	# 触发周围小伙伴互动（橘猫烤火、蓝蝶采蜜、松鼠扒树、水豚泡汤）
 	for ak: Variant in [animals["cat"], animals["bf"], animals["sq"], animals["cap"], animals["deer"]]:
 		var vis: Node3D = grid.get_item_visual_3d(ak as Vector3i)
 		if vis != null:
 			var m: Node = vis.get_node_or_null("AmbientMotion")
 			if m is ItemAmbientMotion:
 				(m as ItemAmbientMotion).try_start_prop_interaction()
-	await _wait_frames(66, 0.32)
+	await _wait_frames(22, 0.14)
 
-	# 轻抚爆发小爱心与庆祝蹦跳！
+	# 核心高光：轻点开心奶龙触发两段式大笑（先捂腹捧笑 2.0s -> 再宽蹲摊掌大笑 2.0s）！
+	grid.interact_cell_3d(animals["milk"] as Vector3i)
+	_trigger_milk_laugh(grid, animals["milk"] as Vector3i, 2.0)
+	await _wait_frames(34, 0.15)
+	# 抓拍奶龙捧腹大笑 + 小动物环绕的高清特写静帧 scene_animals.png！
+	await _save_clean_shot("scene_animals.png")
+	await _wait_frames(46, 0.18)
+
+	# 切到第二段「宽蹲举手摊掌大笑」+ 旁边的橘猫与水豚也开心蹦跳冒爱心！
 	grid.interact_cell_3d(animals["cat"] as Vector3i)
 	grid.interact_cell_3d(animals["cap"] as Vector3i)
-	grid.interact_cell_3d(animals["deer"] as Vector3i)
-	await _wait_frames(72, 0.34)
+	await _wait_frames(54, 0.20)
 
 	# ============================================================
-	# BEAT 4 (10.6s - 14.0s): 纵向三层反差惊喜 —— 地下紫水晶 → 云端猫头鹰
+	# BEAT 4 (11.0s - 14.2s): 纵向三层反差惊喜 —— 地下紫水晶 → 云端猫头鹰
 	# ============================================================
 	_pop_hook("竖屏三层立体世界", "地下藏水晶，云端住着猫头鹰", "暗泉滋养 · 细雨白云 · 跨层生态联动")
 	_cam_rig.set_recommended_distance(21.5, true)
 	layer_sw.switch_to_layer(GridManager.LAYER_UNDERGROUND, true, true)
-	await _wait_frames(50, 0.40)
+	await _wait_frames(48, 0.38)
 
 	layer_sw.switch_to_layer(GridManager.LAYER_SKY, true, true)
-	await _wait_frames(52, 0.40)
+	await _wait_frames(48, 0.38)
 
 	# ============================================================
-	# BEAT 5 (14.0s - 17.4s): 最高潮氛围反差 —— 一秒切星空微雨夜光！
+	# BEAT 5 (14.2s - 17.6s): 最高潮氛围反差 —— 一秒切星空微雨夜光（奶龙在篝火边发光！）
 	# ============================================================
 	layer_sw.switch_to_layer(GridManager.LAYER_SURFACE, true, true)
-	_cam_rig.set_recommended_distance(24.5, true)
-	_pop_hook("氛围感直接拉满", "切到星空雨夜的那一秒被治愈了", "木屋暖窗 · 荧光蘑菇 · 极光灵鹿")
+	_cam_rig._yaw_rad = 0.05
+	_cam_rig.set_recommended_distance(23.5, true)
+	_pop_hook("氛围感直接拉满", "切到星空雨夜的那一秒被治愈了", "篝火暖光 · 荧光蘑菇 · 奶龙伴你入眠")
 	atmo.set_mood(AtmosphereManager.Mood.STARRY_RAIN, false)
 	atmo.trigger_seasonal_burst()
-	await _wait_frames(102, 0.42)
+	await _wait_frames(45, 0.30)
+	await _save_clean_shot("scene_night.png")
+	await _wait_frames(57, 0.34)
 
 	# ============================================================
-	# BEAT 6 (17.4s - 20.4s): 治愈暖光结尾 + 免费下载社媒落版卡
+	# BEAT 6 (17.6s - 20.6s): 治愈暖光结尾 + 开局送奶龙下载落版卡
 	# ============================================================
 	_hide_hook()
 	atmo.set_mood(AtmosphereManager.Mood.GOLDEN_SUNSET, false)
 	atmo.trigger_seasonal_burst()
-	_cam_rig.set_recommended_distance(25.5, true)
-	await _wait_frames(18, 0.40)
+	_cam_rig.set_recommended_distance(24.5, true)
+	_trigger_milk_laugh(grid, animals["milk"] as Vector3i, 2.2)
+	await _wait_frames(18, 0.34)
 
 	_end_card.scale = Vector2(0.90, 0.90)
 	var tw_end := _end_card.create_tween().set_parallel(true)
 	tw_end.tween_property(_end_card, "modulate:a", 1.0, 0.35)
 	tw_end.tween_property(_end_card, "scale", Vector2.ONE, 0.40).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await _wait_frames(72, 0.34)
+	await _wait_frames(72, 0.30)
 
 	if FileAccess.file_exists(TMP_SAVE):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(TMP_SAVE))
-	print("[SocialReel] Finished recording Xiaohongshu/Douyin vertical video!")
+	print("[SocialReel] Finished recording Nailong social reel & 3 fresh stills!")
 	quit(0)

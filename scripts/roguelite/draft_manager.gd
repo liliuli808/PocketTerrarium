@@ -19,7 +19,7 @@ enum GameMode {
 
 const DRAFT_PACKS_PATH: String = "res://data/draft_packs.json"
 
-## PRD/TECH_SPEC 规定的 14 张初始基础元素手牌（全部为 catalog_items.json 可放置物件）
+## 初始基础元素手牌（含开局赠送的开心奶龙，全部为 catalog_items.json 可放置物件）
 const STARTING_HAND: Dictionary = {
 	"soil": 4,
 	"water": 3,
@@ -27,6 +27,7 @@ const STARTING_HAND: Dictionary = {
 	"pine": 3,
 	"cabin": 1,
 	"campfire": 1,
+	"milk_frog": 1,
 }
 
 @export var economy_manager: EconomyManager
@@ -215,12 +216,6 @@ func import_state(d: Dictionary) -> void:
 	game_mode = int(d.get("game_mode", GameMode.EXPLORE))
 	if d.has("inventory") and d["inventory"] is Dictionary:
 		_inventory = (d["inventory"] as Dictionary).duplicate(true)
-		# 兼容旧存档：将不可放置的遗留 milk_frog 卡牌无缝迁移为可放置的 frog
-		if _inventory.has("milk_frog"):
-			var legacy_cnt: int = int(_inventory.get("milk_frog", 0))
-			_inventory.erase("milk_frog")
-			if legacy_cnt > 0:
-				_inventory["frog"] = int(_inventory.get("frog", 0)) + legacy_cnt
 	_queued_draft_rolls = maxi(0, int(d.get("queued_draft_rolls", 0)))
 	_pending_draft.clear()
 	mode_changed.emit(game_mode)

@@ -31,7 +31,7 @@ const SHORT_LABELS: Dictionary = {
 	"flower_red": "红花",
 	"flower_white": "白花",
 	"sakura_tree": "樱花",
-	"milk_frog": "奶蛙",
+	"milk_frog": "奶龙",
 	"underground_spring": "暗泉",
 	"glow_crystal": "水晶",
 	"root_burrow": "树洞",

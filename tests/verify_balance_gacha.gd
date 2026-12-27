@@ -125,19 +125,19 @@ func _run_all_tests() -> void:
 	# ------------------------------------------------------------
 	# 1. 47 件图鉴数据源
 	# ------------------------------------------------------------
-	print("\n-- [1] Catalog Data Source (47 items) --")
+	print("\n-- [1] Catalog Data Source (48 items) --")
 	var all_items: Array[Dictionary] = item_db.get_all_items()
-	_assert(all_items.size() == 47, "ItemDatabase loaded 47 catalog items (got %d)" % all_items.size())
+	_assert(all_items.size() == 48, "ItemDatabase loaded 48 catalog items (got %d)" % all_items.size())
 	var cat_counts: Dictionary = {}
 	for it: Dictionary in all_items:
 		var c: String = str(it.get("category", ""))
 		cat_counts[c] = int(cat_counts.get(c, 0)) + 1
-	_assert(int(cat_counts.get("plant", 0)) == 14 and int(cat_counts.get("building", 0)) == 13 and int(cat_counts.get("animal", 0)) == 12 and int(cat_counts.get("terrain", 0)) == 5 and int(cat_counts.get("consumable", 0)) == 3,
-		"Category counts = 14 plant / 13 building / 12 animal / 5 terrain / 3 consumable")
+	_assert(int(cat_counts.get("plant", 0)) == 14 and int(cat_counts.get("building", 0)) == 13 and int(cat_counts.get("animal", 0)) == 13 and int(cat_counts.get("terrain", 0)) == 5 and int(cat_counts.get("consumable", 0)) == 3,
+		"Category counts = 14 plant / 13 building / 13 animal / 5 terrain / 3 consumable")
 	_assert(item_db.has_item("lush_grass") and item_db.is_legacy_item("lush_grass"), "Legacy id lush_grass remains resolvable for old reactions")
-	_assert(item_db.get_placeable_items(GridManager.LAYER_SURFACE).size() == 36, "Surface placeable catalog items = 36")
+	_assert(item_db.get_placeable_items(GridManager.LAYER_SURFACE).size() == 37, "Surface placeable catalog items = 37")
 	var placeable_total: int = item_db.get_placeable_items(-999).size()
-	_assert(placeable_total == 44, "Total placeable catalog items = 44 (47 - 3 consumables), got %d" % placeable_total)
+	_assert(placeable_total == 45, "Total placeable catalog items = 45 (48 - 3 consumables), got %d" % placeable_total)
 	_assert(item_db.get_placeable_items(GridManager.LAYER_UNDERGROUND).size() > 0 and item_db.get_placeable_items(GridManager.LAYER_SKY).size() > 0,
 		"Underground and Sky layers expose their own placeable items")
 	var pine_data: Dictionary = item_db.get_item("pine")
@@ -756,12 +756,12 @@ func _run_all_tests() -> void:
 	_assert(sc_vis != null and _approx(sc_vis.scale.x, 0.45, 0.02),
 		"Seedling scale returns to 0.45 after tap bounce (got %.2f)" % (sc_vis.scale.x if sc_vis else -1.0))
 
-	# 9.2 初始手牌全部可摆放（无不可摆幽灵奶蛙），且初始露珠对齐 BalanceConfig (100)
+	# 9.2 初始手牌全部可摆放（含开心奶龙），且初始露珠对齐 BalanceConfig (100)
 	var all_start_placeable: bool = true
 	for sid: Variant in DraftManager.STARTING_HAND.keys():
 		if not item_db.is_item_placeable(str(sid)):
 			all_start_placeable = false
-	_assert(all_start_placeable, "All STARTING_HAND items are placeable in catalog_items.json")
+	_assert(all_start_placeable and DraftManager.STARTING_HAND.has("milk_frog"), "All STARTING_HAND items (including milk_frog) are placeable in catalog_items.json")
 	_assert(BalanceConfig.get_starting_dew() == 100, "BalanceConfig.get_starting_dew() == 100")
 
 	# 9.3 新接线光环：sky_island 暴击率 / forest_mailbox 冷却缩短 / lavender+bless_visitor_magnet 访客权重 / floating_cloud 跨层加速
