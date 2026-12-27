@@ -9,6 +9,7 @@ export default {
 
     if (
       url.pathname === "/download/PocketTerrarium.apk" ||
+      url.pathname === "/download/PocketTerrarium-v1.0.1.apk" ||
       url.pathname === "/PocketTerrarium.apk"
     ) {
       if (request.method !== "GET" && request.method !== "HEAD") {

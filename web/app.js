@@ -2,14 +2,14 @@
 (function () {
   const VIDEOS = {
     social: {
-      src: "assets/social_reel.mp4",
-      poster: "assets/poster.png",
-      downloadName: "PocketTerrarium-社媒短视频-1080p.mp4",
+      src: "assets/social_reel.mp4?v=101",
+      poster: "assets/poster.png?v=101",
+      downloadName: "PocketTerrarium-奶龙社媒短视频-1080p.mp4",
       downloadLabel: "保存社媒原片 MP4",
     },
     promo: {
       src: "assets/promo.mp4",
-      poster: "assets/poster.png",
+      poster: "assets/poster.png?v=101",
       downloadName: "PocketTerrarium-完整实机宣传片.mp4",
       downloadLabel: "保存完整宣传片 MP4",
     },
