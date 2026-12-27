@@ -9,9 +9,12 @@
   <img src="web/assets/scene_night.png" alt="星空微雨夜光氛围" width="260" />
 </p>
 
-## 立即体验（Android 安装包）
+## 线上主页与立即体验（Android 安装包）
 
-- **Android APK（v1.0.0 · arm64-v8a · 78.6 MB）**：[点击直接下载 PocketTerrarium.apk](https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk)（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.0)）
+- **官方宣传主页（Cloudflare 全球部署）**：https://pocket-terrarium.liliuli808.workers.dev
+- **Android APK（v1.0.0 · arm64-v8a · 78.6 MB）**：
+  - Cloudflare 边缘加速直链：https://pocket-terrarium.liliuli808.workers.dev/download/PocketTerrarium.apk
+  - GitHub Releases 备用直链：https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.0)）
 - **SHA-256**：`58bef5e220ce314583b2cd8394359d24de058aec9fd405b943428c5aa8b818f3`
 
 ## 核心亮点
@@ -52,11 +55,11 @@ for t in tests/verify_m1_m4.gd tests/verify_phase1.gd tests/verify_phase2.gd tes
 done
 ```
 
-### 3. 本地预览宣传首页 / 部署至 Cloudflare Pages
+### 3. 本地预览宣传首页 / 部署至 Cloudflare Workers (Static Assets)
 ```bash
 # 本地预览
 python3 -m http.server 8788 --directory web
 
-# 部署至 Cloudflare Pages
-npx wrangler pages deploy web --project-name pocket-terrarium
+# 部署至 Cloudflare
+npx wrangler deploy
 ```

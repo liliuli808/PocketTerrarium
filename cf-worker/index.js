@@ -1,4 +1,4 @@
-// Cloudflare Pages Worker — serves static site assets and streams the Android APK over Cloudflare's edge
+// Cloudflare Worker — streams the Android APK over Cloudflare's edge and serves static site assets
 const APK_UPSTREAM =
   "https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.0/PocketTerrarium.apk";
 const APK_FILENAME = "PocketTerrarium-v1.0.0.apk";
@@ -16,7 +16,7 @@ export default {
       }
 
       const upstreamHeaders = new Headers({
-        "User-Agent": "PocketTerrarium-Cloudflare-Pages/1.0",
+        "User-Agent": "PocketTerrarium-Cloudflare-Worker/1.0",
       });
       const range = request.headers.get("Range");
       if (range) {
