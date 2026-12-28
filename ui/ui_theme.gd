@@ -760,6 +760,9 @@ static func v3_label(text: String, size: int = 14, col: Color = V3_INK, bold: bo
 # 移动端全面屏 / 异形屏安全区与触摸平台适配工具
 # ============================================================
 
+static var desktop_top_inset: float = 0.0
+
+
 static func is_mobile_touch() -> bool:
 	return OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
 
@@ -797,8 +800,11 @@ static func get_safe_insets(viewport: Viewport) -> Dictionary:
 		top_in = maxf(top_in, 28.0)
 		bottom_in = maxf(bottom_in, 16.0)
 
+	if desktop_top_inset > 0.0:
+		top_in = maxf(top_in, desktop_top_inset)
+
 	# 防止异常设备返回极端值挤垮布局
-	top_in = clampf(top_in, 0.0, 96.0)
+	top_in = clampf(top_in, 0.0, 120.0)
 	bottom_in = clampf(bottom_in, 0.0, 72.0)
 	left_in = clampf(left_in, 0.0, 48.0)
 	right_in = clampf(right_in, 0.0, 48.0)

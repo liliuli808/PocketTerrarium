@@ -56,6 +56,7 @@ var _star_container: Node3D = null
 var _stars: Array[Dictionary] = []
 var _burst_container: Node3D = null
 var _elapsed_time: float = 0.0
+var _desktop_transparent_mode: bool = false
 
 
 func _ready() -> void:
@@ -141,13 +142,19 @@ func set_mood(mood: int, instant: bool = false) -> void:
 			backdrop_mat.set_shader_parameter("cloud_tint", preset["cloud_tint"] as Color)
 			backdrop_mat.set_shader_parameter("cloud_strength", float(preset["cloud_strength"]))
 		if env != null:
-			env.background_color = preset["sky_mid"] as Color
+			if _desktop_transparent_mode:
+				env.background_mode = Environment.BG_CLEAR_COLOR
+				env.background_color = Color(0.0, 0.0, 0.0, 0.0)
+				env.fog_enabled = false
+			else:
+				env.background_mode = Environment.BG_COLOR
+				env.background_color = preset["sky_mid"] as Color
+				_apply_depth_fog(env, preset)
 			env.ambient_light_color = preset["ambient_color"] as Color
 			env.ambient_light_energy = float(preset["ambient_energy"])
 			env.glow_intensity = float(preset["glow_intensity"])
 			env.glow_bloom = float(preset["glow_bloom"])
 			env.glow_hdr_threshold = float(preset["glow_threshold"])
-			_apply_depth_fog(env, preset)
 		_apply_night_glow_factor(float(preset["night_glow"]))
 		_set_rain_opacity(float(preset["rain_opacity"]))
 		_apply_glass_preset(preset)
@@ -179,26 +186,32 @@ func set_mood(mood: int, instant: bool = false) -> void:
 			_mood_tween.tween_method(func(c: Color) -> void: backdrop_mat.set_shader_parameter("cloud_tint", c), cur_ct, preset["cloud_tint"] as Color, dur)
 			_mood_tween.tween_method(func(v: float) -> void: backdrop_mat.set_shader_parameter("cloud_strength", v), cur_cs, float(preset["cloud_strength"]), dur)
 		if env != null:
-			_mood_tween.tween_property(env, "background_color", preset["sky_mid"] as Color, dur)
+			if _desktop_transparent_mode:
+				env.background_mode = Environment.BG_CLEAR_COLOR
+				env.background_color = Color(0.0, 0.0, 0.0, 0.0)
+				env.fog_enabled = false
+			else:
+				env.background_mode = Environment.BG_COLOR
+				_mood_tween.tween_property(env, "background_color", preset["sky_mid"] as Color, dur)
+				var target_fog_density: float = float(preset["fog_density"])
+				env.fog_mode = Environment.FOG_MODE_DEPTH
+				env.fog_depth_begin = float(preset["fog_depth_begin"])
+				env.fog_depth_end = float(preset["fog_depth_end"])
+				env.fog_depth_curve = 1.45
+				if target_fog_density > 0.005:
+					env.fog_enabled = true
+				_mood_tween.tween_property(env, "fog_light_color", preset["fog_color"] as Color, dur)
+				_mood_tween.tween_property(env, "fog_density", target_fog_density, dur)
+				if target_fog_density <= 0.005:
+					_mood_tween.chain().tween_callback(func() -> void:
+						if is_instance_valid(world_environment) and world_environment.environment != null and _current_mood == Mood.SUNNY_AFTERNOON:
+							world_environment.environment.fog_enabled = false
+					)
 			_mood_tween.tween_property(env, "ambient_light_color", preset["ambient_color"] as Color, dur)
 			_mood_tween.tween_property(env, "ambient_light_energy", float(preset["ambient_energy"]), dur)
 			_mood_tween.tween_property(env, "glow_intensity", float(preset["glow_intensity"]), dur)
 			_mood_tween.tween_property(env, "glow_bloom", float(preset["glow_bloom"]), dur)
 			_mood_tween.tween_property(env, "glow_hdr_threshold", float(preset["glow_threshold"]), dur)
-			var target_fog_density: float = float(preset["fog_density"])
-			env.fog_mode = Environment.FOG_MODE_DEPTH
-			env.fog_depth_begin = float(preset["fog_depth_begin"])
-			env.fog_depth_end = float(preset["fog_depth_end"])
-			env.fog_depth_curve = 1.45
-			if target_fog_density > 0.005:
-				env.fog_enabled = true
-			_mood_tween.tween_property(env, "fog_light_color", preset["fog_color"] as Color, dur)
-			_mood_tween.tween_property(env, "fog_density", target_fog_density, dur)
-			if target_fog_density <= 0.005:
-				_mood_tween.chain().tween_callback(func() -> void:
-					if is_instance_valid(world_environment) and world_environment.environment != null and _current_mood == Mood.SUNNY_AFTERNOON:
-						world_environment.environment.fog_enabled = false
-				)
 
 		_mood_tween.tween_method(_apply_night_glow_factor, _night_glow_factor, float(preset["night_glow"]), dur)
 		_mood_tween.tween_method(_set_rain_opacity, _rain_opacity, float(preset["rain_opacity"]), dur)
@@ -246,6 +259,30 @@ func trigger_seasonal_burst(force_kind: String = "") -> String:
 
 func get_night_glow_factor() -> float:
 	return _night_glow_factor
+
+
+## 桌面透明桌宠模式：隐藏天空背景板、禁用景深雾、切换透明清屏背景，保留完整瓶内昼夜光影与星夜微雨
+func set_desktop_transparent_mode(enabled: bool) -> void:
+	_desktop_transparent_mode = enabled
+	if backdrop_mesh != null:
+		backdrop_mesh.visible = not enabled
+	if terrarium_jar != null:
+		terrarium_jar.set_desktop_transparent_mode(enabled)
+	var env: Environment = world_environment.environment if world_environment != null else null
+	if env != null:
+		if enabled:
+			env.background_mode = Environment.BG_CLEAR_COLOR
+			env.background_color = Color(0.0, 0.0, 0.0, 0.0)
+			env.fog_enabled = false
+		else:
+			var preset: Dictionary = _get_mood_preset(_current_mood)
+			env.background_mode = Environment.BG_COLOR
+			env.background_color = preset["sky_mid"] as Color
+			_apply_depth_fog(env, preset)
+
+
+func is_desktop_transparent_mode() -> bool:
+	return _desktop_transparent_mode
 
 
 func _get_mood_preset(mood: int) -> Dictionary:

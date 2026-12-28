@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>掌中生态瓶 Pocket Terrarium · susie.one</title>
-  <meta name="description" content="把一座会呼吸的小森林装进口袋。零压力微缩粘土 3D 生态瓶，14 种小动物会自己烤火、采蜜、互打招呼，开源免费，安卓 APK 即玩。" />
+  <meta name="description" content="把一座会呼吸的小森林放上桌面与口袋。零压力微缩粘土 3D 生态瓶，支持 Windows / macOS 透明玻璃瓶置顶桌宠与安卓 APK，14 种小动物会自己烤火、采蜜、互打招呼。" />
   <meta property="og:title" content="掌中生态瓶 Pocket Terrarium" />
   <meta property="og:description" content="零压力微缩粘土生态瓶，14 种小动物会自己烤火、采蜜、互打招呼。" />
   <meta property="og:image" content="https://susie.one/assets/poster.png?v=103" />
@@ -32,6 +32,7 @@
 
         <div class="nav-right">
           <a href="#gallery" class="nav-link">实机画廊</a>
+          <a href="#download" class="nav-link">全平台下载</a>
           <a href="https://github.com/liliuli808/PocketTerrarium" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
 
           <button id="mood-toggle" type="button" aria-pressed="false" class="mood-pill clay-press backdrop-clay">
@@ -58,42 +59,46 @@
           <div class="hero-copy">
             <div class="eyebrow-pill">
               <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>Godot 4.3 · 开源免费 · 安卓即玩</span>
+              <span>Godot 4.3 · Win / macOS 透明桌宠 · 安卓即玩</span>
             </div>
 
             <h1 class="hero-title">
               把一座会呼吸的<br />
-              小森林装进口袋
+              小森林装进口袋与桌面
             </h1>
 
             <p class="hero-subtitle">
-              开局自带会捂肚大笑的开心奶龙，14 种小动物在瓶中烤火、采蜜、互打招呼。
+              新增无边框透明玻璃瓶置顶桌宠，摸鱼挂机自动凝露。开局自带会捂肚大笑的开心奶龙，14 种小动物烤火、采蜜、互打招呼。
             </p>
 
             <div class="cta-row">
               <a
-                href="/download/PocketTerrarium-v1.0.4.apk"
-                download="PocketTerrarium-v1.0.4.apk"
+                id="hero-primary-dl"
+                href="/download/PocketTerrarium-v1.0.5-Windows-x64.zip"
+                download="PocketTerrarium-v1.0.5-Windows-x64.zip"
                 class="btn-primary clay-press"
               >
                 <svg class="btn-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <path d="M32 14V40M32 40L21 29M32 40L43 29" stroke="#5B4231" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
                   <path d="M16 48H48" stroke="#5B4231" stroke-width="3.2" stroke-linecap="round" />
                 </svg>
-                <span>下载安卓 APK (v1.0.4 · 78.5 MB)</span>
+                <span id="hero-primary-label">下载 Windows 桌宠 (v1.0.5 · 36 MB)</span>
               </a>
 
               <a
-                href="https://github.com/liliuli808/PocketTerrarium"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#download"
                 class="btn-secondary clay-press backdrop-clay"
               >
-                <svg class="btn-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <path d="M24 20L12 32L24 44M40 20L52 32L40 44M35 16L29 48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>GitHub 源码</span>
+                <span>macOS / 安卓全平台</span>
               </a>
+            </div>
+
+            <div class="platform-quick-links" aria-label="其他平台直链">
+              <a href="/download/PocketTerrarium-v1.0.5-Windows-x64.zip" download="PocketTerrarium-v1.0.5-Windows-x64.zip" class="quick-link" data-os="windows">Windows x64</a>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a href="/download/PocketTerrarium-v1.0.5-macOS-Universal.zip" download="PocketTerrarium-v1.0.5-macOS-Universal.zip" class="quick-link" data-os="macos">macOS 通用</a>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a href="/download/PocketTerrarium-v1.0.5.apk" download="PocketTerrarium-v1.0.5.apk" class="quick-link" data-os="android">Android APK</a>
             </div>
           </div>
 
@@ -221,29 +226,75 @@
           </figure>
         </div>
 
-        <!-- Compact Warm Cream Rounded Download Strip -->
-        <div id="download" class="download-strip backdrop-clay">
-          <p class="download-meta">
-            Pocket Terrarium v1.0.4 · 成熟凝露晶莹水珠 + 全面屏适配 + 骨骼动画 · Android arm64 · 78.5 MB
-          </p>
-
-          <div class="download-actions">
+        <!-- Multi-Platform Warm Cream Download Hub -->
+        <div id="download" class="download-hub backdrop-clay">
+          <div class="download-hub-head">
+            <div>
+              <p class="download-hub-title">Pocket Terrarium v1.0.5 · 全平台免费下载</p>
+              <p class="download-meta">
+                新增桌面常驻透明玻璃瓶桌宠（置顶挂机收露珠 / 一键展开造景 / 托盘常驻）· 开源零广告
+              </p>
+            </div>
             <a
-              href="/download/PocketTerrarium-v1.0.4.apk"
-              download="PocketTerrarium-v1.0.4.apk"
-              class="btn-primary btn-compact clay-press"
-            >
-              <span>下载安卓 APK</span>
-            </a>
-            <a
-              href="https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.4"
+              href="https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.5"
               target="_blank"
               rel="noopener noreferrer"
               class="backup-link"
             >
-              GitHub 备用
+              GitHub Releases 备用 ↗
             </a>
           </div>
+
+          <div class="platform-grid">
+            <a
+              href="/download/PocketTerrarium-v1.0.5-Windows-x64.zip"
+              download="PocketTerrarium-v1.0.5-Windows-x64.zip"
+              class="platform-card clay-press"
+              data-platform-card="windows"
+            >
+              <div class="platform-card-top">
+                <span class="platform-badge">桌面桌宠</span>
+                <span class="platform-size">36 MB</span>
+              </div>
+              <strong class="platform-name">Windows x64</strong>
+              <span class="platform-desc">单文件免安装 · 无边框透明置顶</span>
+              <span class="platform-cta">下载 .zip</span>
+            </a>
+
+            <a
+              href="/download/PocketTerrarium-v1.0.5-macOS-Universal.zip"
+              download="PocketTerrarium-v1.0.5-macOS-Universal.zip"
+              class="platform-card clay-press"
+              data-platform-card="macos"
+            >
+              <div class="platform-card-top">
+                <span class="platform-badge">桌面桌宠</span>
+                <span class="platform-size">57 MB</span>
+              </div>
+              <strong class="platform-name">macOS Universal</strong>
+              <span class="platform-desc">Apple Silicon &amp; Intel · 菜单栏常驻</span>
+              <span class="platform-cta">下载 .app.zip</span>
+            </a>
+
+            <a
+              href="/download/PocketTerrarium-v1.0.5.apk"
+              download="PocketTerrarium-v1.0.5.apk"
+              class="platform-card clay-press"
+              data-platform-card="android"
+            >
+              <div class="platform-card-top">
+                <span class="platform-badge is-mobile">移动竖屏</span>
+                <span class="platform-size">78.5 MB</span>
+              </div>
+              <strong class="platform-name">Android APK</strong>
+              <span class="platform-desc">全面屏 9:16 适配 · arm64-v8a</span>
+              <span class="platform-cta">下载 .apk</span>
+            </a>
+          </div>
+
+          <p class="download-footnote">
+            桌宠快捷键：<code>Tab</code> 展开/收起造景 · <code>右键拖拽</code> 移动瓶身 · <code>C</code> 一键收露 · <code>B</code> 透明/窗台背景 · <code>T</code> 置顶 · <code>M</code> 静音（macOS 首次打开如遇安全提示，右键图标选「打开」即可）
+          </p>
         </div>
       </section>
 
@@ -265,6 +316,6 @@
     </figure>
   </div>
 
-  <script src="app.js?v=103"></script>
+  <script src="app.js?v=105"></script>
 </body>
 </html>

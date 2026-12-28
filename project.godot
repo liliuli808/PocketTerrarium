@@ -25,8 +25,12 @@ AudioCompat="*res://scripts/atmosphere/audio_compat.gd"
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
-window/size/window_width_override=450
-window/size/window_height_override=800
+window/size/window_width_override=380
+window/size/window_height_override=500
+window/size/borderless.pc=true
+window/size/always_on_top.pc=true
+window/size/transparent.pc=true
+window/per_pixel_transparency/allowed=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
@@ -44,6 +48,7 @@ pointing/emulate_touch_from_mouse=true
 
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
+viewport/transparent_background.pc=true
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/screen_space_aa=1

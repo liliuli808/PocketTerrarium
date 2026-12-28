@@ -44,6 +44,8 @@ var _jar_camera_rig: JarCameraRig = null
 var _top_bar_ui: TopBarUI = null
 var _tool_controller: ToolController = null
 var _bottom_dock_ui: BottomDockUI = null
+var _compact_widget_mode: bool = false
+var _hud_dew_target_override: Callable = Callable()
 
 ## 每个元素：{ "node": _DewdropVisual, "pos": Vector2, "tile_key": Vector3i, "world_anchored": bool,
 ##             "amount": int, "age": float, "phase": float, "golden": bool, "hidden_by_layer": bool,
@@ -586,6 +588,15 @@ func _clamp_to_safe_playfield(raw_pos: Vector2, diam: float, use_hud_margins: bo
 			clampf(raw_pos.x, half, maxf(half, vp_size.x - half)),
 			clampf(raw_pos.y, half, maxf(half, vp_size.y - half))
 		)
+	if _compact_widget_mode:
+		var c_left: float = maxf(half + 10.0, 36.0)
+		var c_right: float = maxf(half + 10.0, 36.0)
+		var c_top: float = maxf(half + 12.0, 74.0)
+		var c_bot: float = maxf(half + 12.0, 56.0)
+		return Vector2(
+			clampf(raw_pos.x, c_left, maxf(c_left, vp_size.x - c_right)),
+			clampf(raw_pos.y, c_top, maxf(c_top, vp_size.y - c_bot))
+		)
 	var insets: Dictionary = UITheme.get_safe_insets(get_viewport())
 	var left_m: float = maxf(half + 12.0, 66.0 + float(insets["left"]))
 	var right_m: float = maxf(half + 12.0, 66.0 + float(insets["right"]))
@@ -595,6 +606,34 @@ func _clamp_to_safe_playfield(raw_pos: Vector2, diam: float, use_hud_margins: bo
 		clampf(raw_pos.x, left_m, maxf(left_m, vp_size.x - right_m)),
 		clampf(raw_pos.y, top_m, maxf(top_m, vp_size.y - bot_m))
 	)
+
+
+func set_compact_widget_mode(enabled: bool) -> void:
+	_compact_widget_mode = enabled
+
+
+func set_hud_dew_target_override(cb: Callable) -> void:
+	_hud_dew_target_override = cb
+
+
+func get_visible_bubble_count() -> int:
+	var cnt: int = 0
+	for b: Dictionary in _bubbles:
+		if not bool(b.get("hidden_by_layer", false)):
+			cnt += 1
+	return cnt
+
+
+func collect_all_visible_bubbles() -> int:
+	var collected: int = 0
+	var i: int = _bubbles.size() - 1
+	while i >= 0:
+		var b: Dictionary = _bubbles[i]
+		if not bool(b.get("hidden_by_layer", false)):
+			_collect_index(i, false)
+			collected += 1
+		i -= 1
+	return collected
 
 
 func _process(delta: float) -> void:
@@ -790,6 +829,10 @@ func _get_global_crit_chance() -> float:
 
 
 func _get_hud_dew_target() -> Vector2:
+	if _compact_widget_mode and _hud_dew_target_override.is_valid():
+		var override_v: Variant = _hud_dew_target_override.call()
+		if override_v is Vector2:
+			return override_v as Vector2
 	if _top_bar_ui != null and is_instance_valid(_top_bar_ui):
 		return _top_bar_ui.get_dew_pill_center()
 	var vp: Vector2 = _get_viewport_size()

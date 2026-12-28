@@ -128,6 +128,47 @@
 
   syncVideoUI();
 
+  // 2.5 Smart OS Detection for Hero Primary CTA & Recommended Platform Card
+  const PLATFORM_DL = {
+    windows: {
+      href: "/download/PocketTerrarium-v1.0.5-Windows-x64.zip",
+      filename: "PocketTerrarium-v1.0.5-Windows-x64.zip",
+      label: "下载 Windows 桌宠 (v1.0.5 · 36 MB)",
+    },
+    macos: {
+      href: "/download/PocketTerrarium-v1.0.5-macOS-Universal.zip",
+      filename: "PocketTerrarium-v1.0.5-macOS-Universal.zip",
+      label: "下载 macOS 桌宠 (v1.0.5 · 57 MB)",
+    },
+    android: {
+      href: "/download/PocketTerrarium-v1.0.5.apk",
+      filename: "PocketTerrarium-v1.0.5.apk",
+      label: "下载安卓 APK (v1.0.5 · 78.5 MB)",
+    },
+  };
+
+  const ua = navigator.userAgent || "";
+  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  let detectedOs = "windows";
+  if (/Android/i.test(ua)) detectedOs = "android";
+  else if (/Mac|iPhone|iPad/i.test(plat) || /Macintosh/i.test(ua)) detectedOs = "macos";
+  else if (/Win/i.test(plat) || /Windows/i.test(ua)) detectedOs = "windows";
+
+  const primaryDl = document.getElementById("hero-primary-dl");
+  const primaryLbl = document.getElementById("hero-primary-label");
+  const dlSpec = PLATFORM_DL[detectedOs];
+  if (primaryDl && primaryLbl && dlSpec) {
+    primaryDl.href = dlSpec.href;
+    primaryDl.setAttribute("download", dlSpec.filename);
+    primaryLbl.textContent = dlSpec.label;
+  }
+  document.querySelectorAll("[data-os]").forEach((el) => {
+    el.classList.toggle("is-current", el.dataset.os === detectedOs);
+  });
+  document.querySelectorAll("[data-platform-card]").forEach((el) => {
+    el.classList.toggle("is-recommended", el.dataset.platformCard === detectedOs);
+  });
+
   // 3. Minimal Lightbox for 3 Real Screenshots
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");

@@ -9,13 +9,19 @@
   <img src="web/assets/scene_night.png" alt="星空微雨夜光氛围" width="260" />
 </p>
 
-## 线上主页与立即体验（Android 安装包）
+## 线上主页与全平台下载（Windows / macOS 桌面桌宠 + Android）
 
 - **官方宣传主页（Cloudflare 全球部署）**：https://susie.one
-- **Android APK（v1.0.4 · 成熟凝露晶莹水珠 + 全面屏手机兼容 + 全模型精修 + 骨骼动画 · arm64-v8a · 78.5 MB）**：
-  - 官网边缘加速直链：https://susie.one/download/PocketTerrarium-v1.0.4.apk
-  - GitHub Releases 备用直链：https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.4/PocketTerrarium.apk（[查看 Release 说明](https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.4)）
-- **SHA-256**：`91cfdeaef97e11dbf8bc43e1fa15b67bd8dbe09137d5965a21fafd5a06babf9e`
+- **v1.0.5 全平台安装包（桌面常驻透明玻璃瓶桌宠 + 成熟凝露 + 骨骼动画）**：
+  - **Windows 桌面版（x64 单文件免安装 · 36 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5-Windows-x64.zip
+  - **macOS 桌面版（Universal M系列/Intel · 57 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5-macOS-Universal.zip
+  - **Android 手机版（arm64-v8a · 78.5 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5.apk
+  - **GitHub Releases 备用直链**：https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.5
+
+### 桌面常驻桌宠快捷操作
+- **默认形态**：无边框透明玻璃瓶置顶停靠屏幕右下角，隐藏全屏 HUD，鼠标悬停顶部柔和淡入微控制条；失焦挂机自动降至 30 FPS 省电。
+- **拖拽与菜单**：顶部拖柄 / 鼠标右键按住拖动 / `Alt + 左键` 任意位置移动窗口；右键轻点打开快捷菜单；内置 Windows 系统托盘 / macOS 菜单栏常驻图标。
+- **快捷键**：`Tab` 展开/收起完整造景模式 · `C` 一键全收瓶内露珠 · `B` 切换透明玻璃瓶/阳光窗台背景 · `T` 始终置顶 · `M` 一键静音 · `Ctrl+1/2/3` 切换 S/M/L 尺寸 · `Ctrl+H` 隐藏到托盘。
 
 ## 核心亮点
 
@@ -48,9 +54,9 @@ PocketTerrarium/
 ### 1. 运行游戏
 使用 **Godot 4.3+** 打开本项目根目录下的 `project.godot` 即可直接运行（默认 720×1280 9:16 竖屏）。
 
-### 2. 运行全部 8 组自动化测试
+### 2. 运行全部 9 组自动化测试（562 项断言）
 ```bash
-for t in tests/verify_m1_m4.gd tests/verify_phase1.gd tests/verify_phase2.gd tests/verify_phase3.gd tests/verify_phase4.gd tests/verify_phase5.gd tests/verify_balance_gacha.gd tests/verify_random_events.gd; do
+for t in tests/verify_m1_m4.gd tests/verify_phase1.gd tests/verify_phase2.gd tests/verify_phase3.gd tests/verify_phase4.gd tests/verify_phase5.gd tests/verify_balance_gacha.gd tests/verify_random_events.gd tests/verify_desktop_pet.gd; do
   godot4 --headless --path . --script "res://$t"
 done
 ```

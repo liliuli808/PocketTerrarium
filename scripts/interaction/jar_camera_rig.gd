@@ -55,6 +55,8 @@ var _pan_bound_scale: float = 1.0
 var _aspect_dist_mult: float = 1.0
 var _aspect_y_offset: float = 0.0
 var _base_fov: float = 34.0
+var _right_mouse_pan_enabled: bool = true
+var _widget_compact_mode: bool = false
 
 var _active_touches: Dictionary = {} # finger_index -> Vector2
 var _active_finger: int = -1
@@ -83,6 +85,21 @@ func set_single_finger_orbit_enabled(enabled: bool) -> void:
 		_frame_drag_delta = Vector2.ZERO
 		_yaw_velocity = 0.0
 		_pitch_velocity = 0.0
+
+
+## 桌面挂件模式可禁用右键平移（右键用于拖动无边框窗口 / 弹出快捷菜单），仍保留中键平移
+func set_right_mouse_pan_enabled(enabled: bool) -> void:
+	_right_mouse_pan_enabled = enabled
+	if not enabled:
+		_is_mouse_panning = false
+
+
+## 桌面精简桌宠态构图：收起全屏 HUD 后让玻璃瓶在透明小窗中居中饱满展示
+func set_widget_compact_mode(enabled: bool) -> void:
+	if _widget_compact_mode == enabled:
+		return
+	_widget_compact_mode = enabled
+	_update_viewport_framing()
 
 
 func is_multi_touch_active() -> bool:
@@ -218,7 +235,12 @@ func _update_viewport_framing() -> void:
 	if sz.x <= 1.0 or sz.y <= 1.0:
 		return
 	var aspect: float = sz.x / sz.y
-	if aspect > 0.62:
+	if _widget_compact_mode:
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		camera.fov = 44.5
+		_aspect_dist_mult = 1.0
+		_aspect_y_offset = -0.15
+	elif aspect > 0.62:
 		camera.keep_aspect = Camera3D.KEEP_HEIGHT
 		camera.fov = 56.0
 		_aspect_dist_mult = 1.0
@@ -244,7 +266,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not _is_point_blocked_by_ui(mb.position):
 				apply_zoom_delta(wheel_zoom_step)
 			return
-		elif mb.button_index == MOUSE_BUTTON_RIGHT or mb.button_index == MOUSE_BUTTON_MIDDLE:
+		elif (mb.button_index == MOUSE_BUTTON_RIGHT and _right_mouse_pan_enabled) or mb.button_index == MOUSE_BUTTON_MIDDLE:
 			if mb.pressed:
 				if not _is_point_blocked_by_ui(mb.position):
 					_is_mouse_panning = true

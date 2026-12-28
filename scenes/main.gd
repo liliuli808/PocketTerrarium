@@ -25,6 +25,7 @@ extends Node3D
 @onready var atmosphere_manager: AtmosphereManager = $AtmosphereManager
 @onready var shake_detector: ShakeDetector = $ShakeDetector
 @onready var save_manager: SaveManager = $SaveManager
+@onready var desktop_pet_manager: DesktopPetManager = $DesktopPetManager
 @onready var jar_camera_rig: JarCameraRig = $JarCameraRig
 @onready var raycast_selector: RaycastSelector = $RaycastSelector
 @onready var tool_controller: ToolController = $ToolController
@@ -42,6 +43,7 @@ extends Node3D
 @onready var bubble_swipe_collector: BubbleSwipeCollector = $UIRoot/BubbleSwipeCollector
 @onready var gacha_modal_ui: GachaModalUI = $UIRoot/GachaModalUI
 @onready var random_event_ui: RandomEventUI = $UIRoot/RandomEventUI
+@onready var desktop_pet_overlay_ui: DesktopPetOverlayUI = $UIRoot/DesktopPetOverlayUI
 
 @export var custom_save_path: String = ""
 @export var disable_persistence: bool = false
@@ -67,9 +69,8 @@ var _photo_tap_finger: int = -1
 var _photo_tap_drag_dist: float = 0.0
 
 
-## 桌面端本地预览画质补偿：手机端 3D 实际按 1440x3200*0.75 渲染，而桌面默认窗口只有 450x800，
-## 再叠加 0.75 渲染缩放后仅约 337x600，像素量相差十几倍导致明显发糊。这里在非移动端取消 3D 降采样、
-## 开启 2x MSAA，并自适应放大窗口到接近 720x1280，让本地观感接近手机；移动端保持原性能配置不变。
+## 桌面端本地渲染画质补偿：桌面端取消 3D 降采样并开启 2x MSAA；
+## 窗口尺寸与定位由 DesktopPetManager 统一管理（若未激活则回退居中预览窗口），移动端保持原性能配置不变。
 func _apply_desktop_render_quality() -> void:
 	if OS.has_feature("mobile") or DisplayServer.get_name() == "headless":
 		return
@@ -77,6 +78,8 @@ func _apply_desktop_render_quality() -> void:
 	if vp != null:
 		vp.scaling_3d_scale = 1.0
 		vp.msaa_3d = Viewport.MSAA_2X
+	if desktop_pet_manager != null and desktop_pet_manager.is_active():
+		return
 	var win: Window = get_window()
 	if win == null or (win.has_method("is_embedded") and win.is_embedded()):
 		return
@@ -138,7 +141,7 @@ func _ready() -> void:
 	)
 	idle_bubble_system.bubble_ready.connect(_on_bubble_ready)
 	idle_bubble_system.tile_bubble_ready.connect(_on_tile_bubble_ready)
-	idle_bubble_system.dew_per_min_updated.connect(top_bar_ui.update_dew_rate)
+	idle_bubble_system.dew_per_min_updated.connect(_on_dew_rate_updated)
 	plant_growth_system.plant_matured.connect(_on_plant_matured)
 	plant_growth_system.golden_rain_triggered.connect(_on_golden_rain_triggered)
 	gacha_draft_system.gacha_state_changed.connect(_sync_gacha_badge)
@@ -282,6 +285,7 @@ func _ready() -> void:
 		])
 
 	_is_initializing = false
+	_setup_desktop_pet_integration()
 	if offline_harvested > 0:
 		_set_status("离线期间星光储露瓶积攒了 +%d 露珠！回到瓶中继续滑屏收集泡泡吧" % offline_harvested)
 	_refresh_depleted_banner()
@@ -365,6 +369,9 @@ func _refresh_ui_blockers() -> void:
 	if random_event_ui != null:
 		for ctrl: Control in random_event_ui.get_ui_blockers():
 			blockers.append(ctrl)
+	if desktop_pet_overlay_ui != null:
+		for ctrl: Control in desktop_pet_overlay_ui.get_ui_blockers():
+			blockers.append(ctrl)
 	jar_camera_rig.set_ui_blockers(blockers)
 	raycast_selector.set_ui_blockers(blockers)
 	tool_controller.set_ui_blockers(blockers)
@@ -392,7 +399,8 @@ func _sync_all_hud() -> void:
 
 func _sync_right_layer_bar() -> void:
 	var supports_v: bool = grid_manager.use_expansion_mode
-	right_layer_bar_ui.visible = supports_v and (not top_bar_ui.is_photo_mode())
+	var hide_for_pet: bool = desktop_pet_manager != null and desktop_pet_manager.is_active() and desktop_pet_manager.compact_mode
+	right_layer_bar_ui.visible = supports_v and (not top_bar_ui.is_photo_mode()) and (not hide_for_pet)
 	right_layer_bar_ui.update_state(
 		grid_manager.focused_layer,
 		grid_manager.unlocked_layers,
@@ -956,7 +964,16 @@ func _refresh_depleted_banner() -> void:
 
 
 func _on_dew_changed(new_amount: int, delta: int) -> void:
-	top_bar_ui.update_dew_count(new_amount, delta != 0 and not _is_initializing)
+	var animate: bool = delta != 0 and not _is_initializing
+	top_bar_ui.update_dew_count(new_amount, animate)
+	if desktop_pet_overlay_ui != null:
+		desktop_pet_overlay_ui.update_dew(new_amount, -1.0, animate)
+
+
+func _on_dew_rate_updated(per_min: float) -> void:
+	top_bar_ui.update_dew_rate(per_min)
+	if desktop_pet_overlay_ui != null:
+		desktop_pet_overlay_ui.update_dew(economy_manager.dew, per_min, false)
 
 
 func _on_wishes_updated(active_wishes: Array[Dictionary]) -> void:
@@ -1068,6 +1085,8 @@ func _on_mood_cycle_requested() -> void:
 
 func _on_atmosphere_mood_changed(mood: int, mood_name: String) -> void:
 	top_bar_ui.update_mood_state(mood)
+	if desktop_pet_overlay_ui != null:
+		desktop_pet_overlay_ui.update_mood(mood)
 	idle_bubble_system.set_mood(mood)
 	if not _is_initializing:
 		_set_status("切换氛围：%s" % mood_name)
@@ -1463,5 +1482,118 @@ func _autosave() -> void:
 
 
 func _set_status(text: String) -> void:
-	if top_bar_ui != null and not _is_initializing:
+	if _is_initializing:
+		return
+	if desktop_pet_manager != null and desktop_pet_manager.is_active() and desktop_pet_manager.compact_mode:
+		if desktop_pet_overlay_ui != null:
+			desktop_pet_overlay_ui.show_pet_toast(text)
+		return
+	if top_bar_ui != null:
 		top_bar_ui.show_brief_status(text)
+
+
+# ============================================================
+# 桌面常驻挂件 / 桌宠形态编排（仅桌面端或测试显式激活时生效）
+# ============================================================
+
+func _setup_desktop_pet_integration() -> void:
+	if desktop_pet_manager == null or desktop_pet_overlay_ui == null:
+		return
+	desktop_pet_overlay_ui.setup(desktop_pet_manager)
+	desktop_pet_overlay_ui.update_dew(economy_manager.dew, idle_bubble_system.get_total_dew_per_min(), false)
+	desktop_pet_overlay_ui.update_mood(atmosphere_manager.get_current_mood())
+
+	desktop_pet_manager.compact_mode_changed.connect(_on_desktop_compact_mode_changed)
+	desktop_pet_manager.transparent_bg_changed.connect(_on_desktop_transparent_changed)
+	desktop_pet_manager.always_on_top_changed.connect(_on_desktop_always_on_top_changed)
+	desktop_pet_manager.muted_changed.connect(_on_desktop_muted_changed)
+	desktop_pet_manager.size_preset_changed.connect(_on_desktop_size_preset_changed)
+	desktop_pet_manager.collect_all_dew_requested.connect(_on_dew_pill_tapped)
+	desktop_pet_manager.mood_cycle_requested.connect(_on_mood_cycle_requested)
+	desktop_pet_manager.shake_requested.connect(func() -> void: atmosphere_manager.trigger_seasonal_burst())
+	desktop_pet_manager.quit_requested.connect(_on_desktop_quit_requested)
+
+	if desktop_pet_manager.is_active():
+		_apply_desktop_pet_layout()
+		_on_desktop_transparent_changed(desktop_pet_manager.transparent_bg)
+
+
+func _on_desktop_compact_mode_changed(_compact: bool) -> void:
+	_apply_desktop_pet_layout()
+	if not _is_initializing:
+		if desktop_pet_manager.compact_mode:
+			_set_status("已切换为透明桌宠挂件（右键拖拽移位 / Tab 展开造景）")
+		else:
+			_set_status("已展开完整造景模式（Tab 可随时收起回桌宠）")
+
+
+func _apply_desktop_pet_layout() -> void:
+	if desktop_pet_manager == null or not desktop_pet_manager.is_active():
+		return
+	var is_compact: bool = desktop_pet_manager.compact_mode
+	jar_camera_rig.set_right_mouse_pan_enabled(false)
+	jar_camera_rig.set_widget_compact_mode(is_compact)
+	bubble_swipe_collector.set_compact_widget_mode(is_compact)
+	bubble_swipe_collector.set_hud_dew_target_override(
+		Callable(desktop_pet_overlay_ui, "get_compact_dew_target") if is_compact else Callable()
+	)
+
+	if is_compact:
+		UITheme.desktop_top_inset = 0.0
+		if top_bar_ui.is_photo_mode():
+			top_bar_ui.set_photo_mode(false)
+		tool_controller.set_active_tool(ToolController.ToolType.NONE)
+		bottom_dock_ui.deselect_all()
+		grid_manager.set_placement_grid_visible(false, 0.12)
+		raycast_selector.clear_selection()
+		raycast_selector.interaction_enabled = true
+		codex_popup_ui.close_modal()
+		gacha_modal_ui.close_modal()
+		shelf_home_ui.close_modal()
+		top_bar_ui.visible = false
+		bottom_dock_ui.visible = false
+		left_tool_bar_ui.visible = false
+		right_layer_bar_ui.visible = false
+		wish_bubble_ui.set_suppressed(true)
+	else:
+		UITheme.desktop_top_inset = 46.0
+		top_bar_ui.visible = true
+		var in_photo: bool = top_bar_ui.is_photo_mode()
+		bottom_dock_ui.visible = not in_photo
+		left_tool_bar_ui.visible = not in_photo
+		_sync_right_layer_bar()
+		wish_bubble_ui.set_suppressed(in_photo)
+		top_bar_ui.call("_apply_safe_layout")
+		bottom_dock_ui.call("_apply_safe_layout")
+		left_tool_bar_ui.call("_apply_safe_layout")
+		right_layer_bar_ui.call("_apply_safe_layout")
+
+	_refresh_ui_blockers()
+
+
+func _on_desktop_transparent_changed(enabled: bool) -> void:
+	atmosphere_manager.set_desktop_transparent_mode(enabled)
+	if not _is_initializing:
+		_set_status("已切换：透明玻璃瓶背景" if enabled else "已切换：柔和阳光窗台背景")
+
+
+func _on_desktop_always_on_top_changed(enabled: bool) -> void:
+	if not _is_initializing:
+		_set_status("已始终置顶窗口" if enabled else "已取消窗口置顶")
+
+
+func _on_desktop_muted_changed(is_muted: bool) -> void:
+	if not _is_initializing:
+		_set_status("已开启静音（摸鱼挂机模式）" if is_muted else "已恢复环境音与音效")
+
+
+func _on_desktop_size_preset_changed(preset: String) -> void:
+	if not _is_initializing:
+		var lbl: String = "小巧 (S)" if preset == "S" else ("大瓶 (L)" if preset == "L" else "适中 (M)")
+		_set_status("桌宠窗口尺寸：%s" % lbl)
+
+
+func _on_desktop_quit_requested() -> void:
+	_flush_pending_autosave()
+	_autosave()
+	get_tree().quit()

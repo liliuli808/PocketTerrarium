@@ -36,6 +36,8 @@ var _current_bottle_mesh_id: String = "grand_jar"
 var _shaped_accent_group: Node3D = null
 var _scale_tween: Tween = null
 var _cork_tween: Tween = null
+var _desktop_transparent_mode: bool = false
+var _last_cloud_alpha: float = 0.86
 
 
 func _ready() -> void:
@@ -115,15 +117,29 @@ func set_glass_atmosphere(
 
 ## 供 AtmosphereManager 同步远景 3D 蓬松云朵与原木桌面的昼夜色温
 func set_environment_atmosphere(cloud_tint: Color, cloud_alpha: float, _cloud_emission: float, table_tint: Color) -> void:
+	_last_cloud_alpha = cloud_alpha
 	if _sky_clouds_group != null:
-		# 星夜模式隐藏 3D 蓬松白云，仅保留背景 Shader 细腻夜云，避免半透明重叠圆痕
-		_sky_clouds_group.visible = cloud_alpha >= 0.50
+		# 星夜模式或桌面透明挂件模式隐藏 3D 蓬松白云，避免半透明重叠圆痕或遮挡桌面
+		_sky_clouds_group.visible = (not _desktop_transparent_mode) and (cloud_alpha >= 0.50)
 	if _sky_cloud_mat != null:
 		_sky_cloud_mat.albedo_color = Color(cloud_tint.r, cloud_tint.g, cloud_tint.b, 1.0)
 	if _tabletop_mat != null:
 		_tabletop_mat.albedo_color = table_tint
 	if _tabletop_shader_mat != null:
 		_tabletop_shader_mat.set_shader_parameter("table_tint", table_tint)
+
+
+## 桌面常驻透明玻璃瓶模式：隐藏广角原木桌面与远景 3D 白云，仅保留胡桃木圆盘底座、柔和落地投影与玻璃生态瓶本体
+func set_desktop_transparent_mode(enabled: bool) -> void:
+	_desktop_transparent_mode = enabled
+	if _tabletop_pivot != null:
+		_tabletop_pivot.visible = not enabled
+	if _sky_clouds_group != null:
+		_sky_clouds_group.visible = (not enabled) and (_last_cloud_alpha >= 0.50)
+
+
+func is_desktop_transparent_mode() -> bool:
+	return _desktop_transparent_mode
 
 
 ## 扩圈时平滑放大瓶身与木底座（保持瓶底玻璃唇精确嵌合木座卡槽，绝不穿模）

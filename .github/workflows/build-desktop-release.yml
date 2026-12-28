@@ -1,0 +1,260 @@
+name: Build & Release Desktop (Windows & macOS)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional GitHub Release tag to publish assets to (e.g. v1.0.5). Leave blank to only upload workflow artifacts."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.3-stable"
+  GODOT_TEMPLATE_DIR: "4.3.stable"
+
+jobs:
+  test:
+    name: Headless Automated Tests (9 Suites)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot 4.3 Linux binary
+        id: cache-godot-linux
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-ci/linux
+          key: godot-linux-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot 4.3 Linux headless
+        if: steps.cache-godot-linux.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-ci/linux
+          curl -fL --retry 3 -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -o /tmp/godot.zip -d ~/.cache/godot-ci/linux
+          chmod +x ~/.cache/godot-ci/linux/Godot_v${GODOT_VERSION}_linux.x86_64
+          rm -f /tmp/godot.zip
+
+      - name: Import project & run all 9 test suites
+        run: |
+          GODOT="$HOME/.cache/godot-ci/linux/Godot_v${GODOT_VERSION}_linux.x86_64"
+          "$GODOT" --headless --import --path .
+          for t in \
+            tests/verify_m1_m4.gd \
+            tests/verify_phase1.gd \
+            tests/verify_phase2.gd \
+            tests/verify_phase3.gd \
+            tests/verify_phase4.gd \
+            tests/verify_phase5.gd \
+            tests/verify_balance_gacha.gd \
+            tests/verify_random_events.gd \
+            tests/verify_desktop_pet.gd; do
+            echo "=== Running $t ==="
+            "$GODOT" --headless --path . --script "res://$t"
+          done
+
+  build-windows:
+    name: Build Windows Desktop (x64)
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot 4.3 Linux binary
+        id: cache-godot-linux
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-ci/linux
+          key: godot-linux-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot 4.3 Linux
+        if: steps.cache-godot-linux.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-ci/linux
+          curl -fL --retry 3 -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -o /tmp/godot.zip -d ~/.cache/godot-ci/linux
+          chmod +x ~/.cache/godot-ci/linux/Godot_v${GODOT_VERSION}_linux.x86_64
+          rm -f /tmp/godot.zip
+
+      - name: Cache Windows export templates
+        id: cache-tpl-win
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
+          key: godot-tpl-win-${{ env.GODOT_VERSION }}
+
+      - name: Download Windows export templates
+        if: steps.cache-tpl-win.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}
+          curl -fL --retry 3 -o /tmp/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          python3 - <<'PY'
+          import zipfile, os, shutil
+          dest = os.path.expanduser("~/.local/share/godot/export_templates/4.3.stable")
+          want = {
+              "templates/windows_debug_x86_64.exe",
+              "templates/windows_release_x86_64.exe",
+              "templates/windows_debug_x86_64_console.exe",
+              "templates/windows_release_x86_64_console.exe",
+              "templates/version.txt",
+          }
+          with zipfile.ZipFile("/tmp/templates.tpz", "r") as zf:
+              for name in zf.namelist():
+                  if name in want:
+                      out = os.path.join(dest, os.path.basename(name))
+                      with zf.open(name) as r, open(out, "wb") as w:
+                          shutil.copyfileobj(r, w)
+          PY
+          rm -f /tmp/templates.tpz
+
+      - name: Export Windows Release (.exe & .zip)
+        run: |
+          GODOT="$HOME/.cache/godot-ci/linux/Godot_v${GODOT_VERSION}_linux.x86_64"
+          "$GODOT" --headless --import --path .
+          mkdir -p dist/windows build/desktop/windows
+          "$GODOT" --headless --path . --export-release "Windows Desktop" build/desktop/windows/PocketTerrarium.exe
+          (cd build/desktop/windows && zip -9 "../../../dist/windows/PocketTerrarium-Windows-x64.zip" PocketTerrarium.exe)
+          ls -lh dist/windows/
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-windows
+          path: dist/windows/PocketTerrarium-Windows-x64.zip
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS Desktop (Universal .zip & .dmg)
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot 4.3 macOS binary
+        id: cache-godot-mac
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-ci/macos
+          key: godot-macos-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot 4.3 macOS
+        if: steps.cache-godot-mac.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-ci/macos
+          curl -fL --retry 3 -o /tmp/godot_mac.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_macos.universal.zip"
+          unzip -o /tmp/godot_mac.zip -d ~/.cache/godot-ci/macos
+          rm -f /tmp/godot_mac.zip
+
+      - name: Cache macOS export template
+        id: cache-tpl-mac
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Application Support/Godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
+          key: godot-tpl-mac-${{ env.GODOT_VERSION }}
+
+      - name: Download macOS export template
+        if: steps.cache-tpl-mac.outputs.cache-hit != 'true'
+        run: |
+          DEST="$HOME/Library/Application Support/Godot/export_templates/${GODOT_TEMPLATE_DIR}"
+          mkdir -p "$DEST"
+          curl -fL --retry 3 -o /tmp/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          python3 - <<'PY'
+          import zipfile, os, shutil
+          dest = os.path.expanduser("~/Library/Application Support/Godot/export_templates/4.3.stable")
+          want = {"templates/macos.zip", "templates/version.txt"}
+          with zipfile.ZipFile("/tmp/templates.tpz", "r") as zf:
+              for name in zf.namelist():
+                  if name in want:
+                      out = os.path.join(dest, os.path.basename(name))
+                      with zf.open(name) as r, open(out, "wb") as w:
+                          shutil.copyfileobj(r, w)
+          PY
+          rm -f /tmp/templates.tpz
+
+      - name: Export macOS Universal (.app, .zip & .dmg)
+        run: |
+          GODOT="$HOME/.cache/godot-ci/macos/Godot.app/Contents/MacOS/Godot"
+          "$GODOT" --headless --import --path .
+          mkdir -p dist/macos build/desktop/macos dmg_stage
+          "$GODOT" --headless --path . --export-release "macOS" build/desktop/macos/PocketTerrarium-raw.zip
+          ditto -x -k build/desktop/macos/PocketTerrarium-raw.zip dmg_stage
+          APP_PATH=$(find dmg_stage -maxdepth 1 -name "*.app" | head -n 1)
+          echo "Built macOS bundle: $APP_PATH"
+          codesign --force --deep --sign - "$APP_PATH"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP_PATH" \
+            dist/macos/PocketTerrarium-macOS-Universal.zip
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create \
+            -volname "Pocket Terrarium" \
+            -srcfolder dmg_stage \
+            -ov -format UDZO \
+            dist/macos/PocketTerrarium-macOS-Universal.dmg
+          ls -lh dist/macos/
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-macos
+          path: |
+            dist/macos/PocketTerrarium-macOS-Universal.zip
+            dist/macos/PocketTerrarium-macOS-Universal.dmg
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish Desktop Packages to GitHub Release
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd release-assets
+          sha256sum PocketTerrarium-Windows-x64.zip PocketTerrarium-macOS-Universal.zip PocketTerrarium-macOS-Universal.dmg > SHA256SUMS-desktop.txt
+          cat SHA256SUMS-desktop.txt
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}
+        run: |
+          if ! gh release view "$TAG_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Pocket Terrarium $TAG_NAME — 桌面常驻透明桌宠版 (Windows & macOS)" \
+              --notes "自动构建发布 Windows x64 与 macOS Universal 桌面常驻透明玻璃瓶桌宠版本。"
+          fi
+          gh release upload "$TAG_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber \
+            release-assets/PocketTerrarium-Windows-x64.zip \
+            release-assets/PocketTerrarium-macOS-Universal.zip \
+            release-assets/PocketTerrarium-macOS-Universal.dmg \
+            release-assets/SHA256SUMS-desktop.txt

@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=52 format=3]
 
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/core/grid_manager.gd" id="2_grid"]
@@ -46,6 +46,8 @@
 [ext_resource type="Script" path="res://ui/gacha_modal_ui.gd" id="44_gacha_ui"]
 [ext_resource type="Script" path="res://scripts/progression/random_event_manager.gd" id="45_rand_evt_mgr"]
 [ext_resource type="Script" path="res://ui/random_event_ui.gd" id="46_rand_evt_ui"]
+[ext_resource type="Script" path="res://scripts/desktop/desktop_pet_manager.gd" id="47_desktop_pet"]
+[ext_resource type="Script" path="res://ui/desktop_pet_overlay_ui.gd" id="48_desktop_ui"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -267,6 +269,9 @@ script = ExtResource("13_shake")
 [node name="SaveManager" type="Node" parent="."]
 script = ExtResource("9_save")
 
+[node name="DesktopPetManager" type="Node" parent="."]
+script = ExtResource("47_desktop_pet")
+
 [node name="WateringCanTool" type="Node" parent="." node_paths=PackedStringArray("grid_manager", "growth_tick_system", "feedback_manager", "plant_growth_system", "gacha_draft_system")]
 script = ExtResource("29_water_tool")
 grid_manager = NodePath("../GridManager")
@@ -463,3 +468,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("44_gacha_ui")
+
+[node name="DesktopPetOverlayUI" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("48_desktop_ui")
