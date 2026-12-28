@@ -1556,7 +1556,7 @@ func _apply_desktop_pet_layout() -> void:
 		right_layer_bar_ui.visible = false
 		wish_bubble_ui.set_suppressed(true)
 	else:
-		UITheme.desktop_top_inset = 46.0
+		UITheme.desktop_top_inset = 64.0
 		top_bar_ui.visible = true
 		var in_photo: bool = top_bar_ui.is_photo_mode()
 		bottom_dock_ui.visible = not in_photo

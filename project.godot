@@ -25,8 +25,8 @@ AudioCompat="*res://scripts/atmosphere/audio_compat.gd"
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
-window/size/window_width_override=380
-window/size/window_height_override=500
+window/size/window_width_override=480
+window/size/window_height_override=854
 window/size/borderless.pc=true
 window/size/always_on_top.pc=true
 window/size/transparent.pc=true
@@ -46,7 +46,7 @@ pointing/emulate_touch_from_mouse=true
 
 [rendering]
 
-renderer/rendering_method="mobile"
+renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="mobile"
 viewport/transparent_background.pc=true
 textures/vram_compression/import_etc2_astc=true

@@ -70,17 +70,21 @@ func _run_all_tests() -> void:
 	_assert(top_bar.visible and bottom_dock.visible, "Standard HUD remains visible when desktop pet is dormant")
 	_assert(is_zero_approx(UITheme.desktop_top_inset), "UITheme.desktop_top_inset is 0 when dormant")
 
-	# 2. 激活桌面常驻挂件模式（默认：精简透明玻璃瓶置顶）
-	print("\n-- [2] Activate Desktop Pet Compact Transparent Mode --")
+	# 2. 激活桌面常驻挂件模式（默认：透明玻璃瓶置顶 + 完整交互造景 UI，按钮全适配可见）
+	print("\n-- [2] Activate Desktop Transparent Mode (Full Adapted UI Default) --")
 	pet_mgr.activate_for_test(TEST_PREFS_PATH)
 	await process_frame
 
 	_assert(pet_mgr.is_active(), "DesktopPetManager activated for test")
-	_assert(pet_mgr.compact_mode and pet_mgr.transparent_bg and pet_mgr.always_on_top,
-		"Default widget state: compact=true, transparent_bg=true, always_on_top=true")
+	_assert((not pet_mgr.compact_mode) and pet_mgr.transparent_bg and pet_mgr.always_on_top,
+		"Default desktop state: compact=false (full UI visible), transparent_bg=true, always_on_top=true")
 	_assert(pet_ui.visible, "DesktopPetOverlayUI becomes visible")
-	_assert(not top_bar.visible and not bottom_dock.visible and not left_bar.visible and not right_bar.visible,
-		"Compact pet mode hides full mobile HUD panels")
+	_assert(top_bar.visible and bottom_dock.visible and left_bar.visible and right_bar.visible,
+		"Default desktop transparent mode keeps all game HUD buttons visible")
+	_assert(UITheme.desktop_top_inset >= 60.0,
+		"UITheme.desktop_top_inset reserves space for desktop title bar (%.1f)" % UITheme.desktop_top_inset)
+	var insets: Dictionary = UITheme.get_safe_insets(root)
+	_assert(float(insets["top"]) >= 60.0, "get_safe_insets reflects desktop_top_inset")
 	_assert(atmo.is_desktop_transparent_mode() and jar.is_desktop_transparent_mode(),
 		"AtmosphereManager and TerrariumJar switched into desktop transparent mode")
 	_assert(not backdrop.visible, "StudioBackdrop mesh hidden in transparent glass bottle mode")
@@ -108,24 +112,27 @@ func _run_all_tests() -> void:
 	_assert(atmo.is_desktop_transparent_mode() and not backdrop.visible,
 		"Re-enabling transparent_bg hides StudioBackdrop again")
 
-	# 4. 展开完整造景模式 ⇄ 收起回精简桌宠模式
-	print("\n-- [4] Toggle Compact Pet Mode <-> Full Expanded Mode --")
-	pet_mgr.set_compact_mode(false)
-	await process_frame
-	_assert(not pet_mgr.compact_mode, "Switched to expanded build mode")
-	_assert(top_bar.visible and bottom_dock.visible and left_bar.visible,
-		"Expanded mode restores full HUD controls")
-	_assert(UITheme.desktop_top_inset >= 40.0,
-		"UITheme.desktop_top_inset reserves space for desktop title bar (%.1f)" % UITheme.desktop_top_inset)
-	var insets: Dictionary = UITheme.get_safe_insets(root)
-	_assert(float(insets["top"]) >= 40.0, "get_safe_insets reflects desktop_top_inset")
-
+	# 4. 完整透明造景态 ⇄ 纯净精简桌宠挂件态（含独立 content_scale_size 适配）
+	print("\n-- [4] Toggle Full Transparent Mode <-> Compact Pet Widget Mode --")
+	_assert(pet_mgr.get_target_content_scale_size() == DesktopPetManager.EXPANDED_CONTENT_SCALE_SIZE,
+		"Expanded desktop mode uses 720x1280 content scale")
 	pet_mgr.set_compact_mode(true)
 	await process_frame
-	_assert(pet_mgr.compact_mode and not top_bar.visible and not bottom_dock.visible,
-		"Collapsing back to compact pet mode hides full HUD")
+	_assert(pet_mgr.compact_mode and not top_bar.visible and not bottom_dock.visible and not left_bar.visible and not right_bar.visible,
+		"Compact pet mode hides full mobile HUD panels")
 	_assert(is_zero_approx(UITheme.desktop_top_inset),
 		"UITheme.desktop_top_inset resets to 0 in compact pet mode")
+	_assert(pet_mgr.get_target_content_scale_size() == DesktopPetManager.COMPACT_CONTENT_SCALE_SIZE,
+		"Compact pet mode switches content scale to 420x560 for crisp desktop buttons")
+
+	pet_mgr.set_compact_mode(false)
+	await process_frame
+	_assert(not pet_mgr.compact_mode and top_bar.visible and bottom_dock.visible and left_bar.visible,
+		"Expanding back restores all HUD controls")
+
+	# 切回精简态测试挂机收露珠、尺寸与失焦降帧
+	pet_mgr.set_compact_mode(true)
+	await process_frame
 
 	# 5. 摸鱼挂机收露珠、尺寸预设、静音与失焦省电帧率
 	print("\n-- [5] Idle Dew Collection, Sizes, Mute & Power-Save FPS --")
@@ -141,7 +148,7 @@ func _run_all_tests() -> void:
 	_assert(bubbles.get_visible_bubble_count() == 0, "All bubbles cleared after harvest")
 
 	pet_mgr.set_size_preset("S")
-	_assert(pet_mgr.get_compact_window_size() == Vector2i(300, 390), "Size preset S = 300x390")
+	_assert(pet_mgr.get_compact_window_size() == Vector2i(320, 420), "Size preset S = 320x420")
 	pet_mgr.set_size_preset("L")
 	_assert(pet_mgr.get_compact_window_size() == Vector2i(460, 600), "Size preset L = 460x600")
 	pet_mgr.set_size_preset("M")

@@ -131,19 +131,19 @@
   // 2.5 Smart OS Detection for Hero Primary CTA & Recommended Platform Card
   const PLATFORM_DL = {
     windows: {
-      href: "/download/PocketTerrarium-v1.0.5-Windows-x64.zip",
-      filename: "PocketTerrarium-v1.0.5-Windows-x64.zip",
-      label: "下载 Windows 桌宠 (v1.0.5 · 36 MB)",
+      href: "/download/PocketTerrarium-v1.0.6-Windows-x64.zip",
+      filename: "PocketTerrarium-v1.0.6-Windows-x64.zip",
+      label: "下载 Windows 桌宠 (v1.0.6 · 36 MB)",
     },
     macos: {
-      href: "/download/PocketTerrarium-v1.0.5-macOS-Universal.zip",
-      filename: "PocketTerrarium-v1.0.5-macOS-Universal.zip",
-      label: "下载 macOS 桌宠 (v1.0.5 · 57 MB)",
+      href: "/download/PocketTerrarium-v1.0.6-macOS-Universal.zip",
+      filename: "PocketTerrarium-v1.0.6-macOS-Universal.zip",
+      label: "下载 macOS 桌宠 (v1.0.6 · 57 MB)",
     },
     android: {
-      href: "/download/PocketTerrarium-v1.0.5.apk",
-      filename: "PocketTerrarium-v1.0.5.apk",
-      label: "下载安卓 APK (v1.0.5 · 78.5 MB)",
+      href: "/download/PocketTerrarium-v1.0.6.apk",
+      filename: "PocketTerrarium-v1.0.6.apk",
+      label: "下载安卓 APK (v1.0.6 · 78.5 MB)",
     },
   };
 

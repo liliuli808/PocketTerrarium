@@ -1,6 +1,6 @@
 // Cloudflare Worker — streams Android APK and Windows/macOS Desktop Pet packages over Cloudflare's edge
 const RELEASE_BASE =
-  "https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.5";
+  "https://github.com/liliuli808/PocketTerrarium/releases/download/v1.0.6";
 
 const DOWNLOAD_ROUTES = [
   {
@@ -11,37 +11,41 @@ const DOWNLOAD_ROUTES = [
       "/download/PocketTerrarium-v1.0.3.apk",
       "/download/PocketTerrarium-v1.0.4.apk",
       "/download/PocketTerrarium-v1.0.5.apk",
+      "/download/PocketTerrarium-v1.0.6.apk",
       "/PocketTerrarium.apk",
     ],
     upstream: `${RELEASE_BASE}/PocketTerrarium.apk`,
-    filename: "PocketTerrarium-v1.0.5.apk",
+    filename: "PocketTerrarium-v1.0.6.apk",
     contentType: "application/vnd.android.package-archive",
   },
   {
     paths: [
       "/download/PocketTerrarium-Windows-x64.zip",
       "/download/PocketTerrarium-v1.0.5-Windows-x64.zip",
+      "/download/PocketTerrarium-v1.0.6-Windows-x64.zip",
     ],
     upstream: `${RELEASE_BASE}/PocketTerrarium-Windows-x64.zip`,
-    filename: "PocketTerrarium-v1.0.5-Windows-x64.zip",
+    filename: "PocketTerrarium-v1.0.6-Windows-x64.zip",
     contentType: "application/zip",
   },
   {
     paths: [
       "/download/PocketTerrarium-macOS-Universal.zip",
       "/download/PocketTerrarium-v1.0.5-macOS-Universal.zip",
+      "/download/PocketTerrarium-v1.0.6-macOS-Universal.zip",
     ],
     upstream: `${RELEASE_BASE}/PocketTerrarium-macOS-Universal.zip`,
-    filename: "PocketTerrarium-v1.0.5-macOS-Universal.zip",
+    filename: "PocketTerrarium-v1.0.6-macOS-Universal.zip",
     contentType: "application/zip",
   },
   {
     paths: [
       "/download/PocketTerrarium-macOS-Universal.dmg",
       "/download/PocketTerrarium-v1.0.5-macOS-Universal.dmg",
+      "/download/PocketTerrarium-v1.0.6-macOS-Universal.dmg",
     ],
     upstream: `${RELEASE_BASE}/PocketTerrarium-macOS-Universal.dmg`,
-    filename: "PocketTerrarium-v1.0.5-macOS-Universal.dmg",
+    filename: "PocketTerrarium-v1.0.6-macOS-Universal.dmg",
     contentType: "application/x-apple-diskimage",
   },
 ];

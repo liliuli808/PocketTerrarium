@@ -11,6 +11,7 @@ uniform float rim_alpha : hint_range(0.0, 0.90) = 0.52;
 uniform float rim_emission_strength : hint_range(0.0, 1.0) = 0.30;
 uniform float spec_strength : hint_range(0.0, 1.5) = 1.0;
 uniform float glass_roughness : hint_range(0.01, 0.25) = 0.02;
+uniform float desktop_transparent_mode : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
 	vec3 n = normalize(NORMAL);
@@ -18,9 +19,11 @@ void fragment() {
 	float ndotv = clamp(dot(n, v), 0.0, 1.0);
 
 	// 1. 细腻厚壁玻璃轮廓暗带
-	float dark_band = smoothstep(0.46, 0.15, ndotv) * (1.0 - smoothstep(0.09, 0.01, ndotv));
+	float dark_band = smoothstep(0.50, 0.16, ndotv) * (1.0 - smoothstep(0.08, 0.01, ndotv));
 	// 2. 清晰亮白外轮廓高光
 	float bright_rim = pow(1.0 - ndotv, fresnel_power);
+	// 桌面透明态专用：极外沿清晰玻璃折射细边（在纯白网页与深色壁纸上都清晰立体）
+	float outer_contour = smoothstep(0.32, 0.04, ndotv);
 
 	// 3. 左肩柔和竖条摄影窗反射 + 右肩细亮丝（夜晚自动柔和为清冷月色高光，不抢主视觉）
 	vec3 win_l = normalize(vec3(-0.62, 0.38, 0.68));
@@ -34,12 +37,21 @@ void fragment() {
 
 	float spec_total = spec_l + spec_r + lip_glint;
 
-	vec3 body_col = mix(tint_color.rgb, edge_dark_color.rgb, clamp(dark_band * 0.72, 0.0, 1.0));
-	float highlight_mix = clamp(bright_rim * 0.78 + spec_total * 1.15, 0.0, 1.0);
+	vec3 desk_glass_tint = mix(tint_color.rgb, vec3(0.70, 0.86, 0.92), 0.55);
+	vec3 eff_tint = mix(tint_color.rgb, desk_glass_tint, desktop_transparent_mode);
+	vec3 desk_edge = mix(edge_dark_color.rgb, vec3(0.24, 0.34, 0.40), 0.45);
+	vec3 eff_edge = mix(edge_dark_color.rgb, desk_edge, desktop_transparent_mode);
+
+	float dark_mix = clamp(dark_band * mix(0.72, 0.92, desktop_transparent_mode) + outer_contour * 0.32 * desktop_transparent_mode, 0.0, 1.0);
+	vec3 body_col = mix(eff_tint, eff_edge, dark_mix);
+	float highlight_mix = clamp(bright_rim * mix(0.78, 0.46, desktop_transparent_mode) + spec_total * mix(1.15, 0.95, desktop_transparent_mode), 0.0, 1.0);
 	ALBEDO = mix(body_col, rim_color.rgb, highlight_mix);
 	ROUGHNESS = glass_roughness;
 	METALLIC = 0.02;
 	SPECULAR = 0.96;
-	EMISSION = rim_color.rgb * (bright_rim * rim_emission_strength + spec_l * 0.68 + spec_r * 0.34 + lip_glint * 0.50);
-	ALPHA = clamp(base_alpha + dark_band * 0.32 + bright_rim * rim_alpha + spec_total * 0.56, 0.0, 0.86);
+	float em_scale = mix(1.0, 0.68, desktop_transparent_mode);
+	EMISSION = rim_color.rgb * (bright_rim * rim_emission_strength + spec_l * 0.68 + spec_r * 0.34 + lip_glint * 0.50) * em_scale;
+	float eff_base_alpha = max(base_alpha, 0.095 * desktop_transparent_mode);
+	float eff_dark_alpha = dark_band * mix(0.32, 0.46, desktop_transparent_mode) + outer_contour * 0.22 * desktop_transparent_mode;
+	ALPHA = clamp(eff_base_alpha + eff_dark_alpha + bright_rim * rim_alpha + spec_total * 0.56, 0.0, 0.88);
 }

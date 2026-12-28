@@ -12,11 +12,11 @@
 ## 线上主页与全平台下载（Windows / macOS 桌面桌宠 + Android）
 
 - **官方宣传主页（Cloudflare 全球部署）**：https://susie.one
-- **v1.0.5 全平台安装包（桌面常驻透明玻璃瓶桌宠 + 成熟凝露 + 骨骼动画）**：
-  - **Windows 桌面版（x64 单文件免安装 · 36 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5-Windows-x64.zip
-  - **macOS 桌面版（Universal M系列/Intel · 57 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5-macOS-Universal.zip
-  - **Android 手机版（arm64-v8a · 78.5 MB）**：https://susie.one/download/PocketTerrarium-v1.0.5.apk
-  - **GitHub Releases 备用直链**：https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.5
+- **v1.0.6 全平台安装包（桌面常驻透明玻璃瓶桌宠 + 成熟凝露 + 骨骼动画）**：
+  - **Windows 桌面版（x64 单文件免安装 · 36 MB）**：https://susie.one/download/PocketTerrarium-v1.0.6-Windows-x64.zip
+  - **macOS 桌面版（Universal M系列/Intel · 57 MB）**：https://susie.one/download/PocketTerrarium-v1.0.6-macOS-Universal.zip
+  - **Android 手机版（arm64-v8a · 78.5 MB）**：https://susie.one/download/PocketTerrarium-v1.0.6.apk
+  - **GitHub Releases 备用直链**：https://github.com/liliuli808/PocketTerrarium/releases/tag/v1.0.6
 
 ### 桌面常驻桌宠快捷操作
 - **默认形态**：无边框透明玻璃瓶置顶停靠屏幕右下角，隐藏全屏 HUD，鼠标悬停顶部柔和淡入微控制条；失焦挂机自动降至 30 FPS 省电。

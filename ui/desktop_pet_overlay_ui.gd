@@ -244,27 +244,27 @@ func _build_compact_dock() -> void:
 	_compact_dock.anchor_right = 0.5
 	_compact_dock.anchor_top = 0.0
 	_compact_dock.anchor_bottom = 0.0
-	_compact_dock.offset_left = -225.0
-	_compact_dock.offset_right = 225.0
-	_compact_dock.offset_top = 12.0
-	_compact_dock.offset_bottom = 66.0
+	_compact_dock.offset_left = -196.0
+	_compact_dock.offset_right = 196.0
+	_compact_dock.offset_top = 10.0
+	_compact_dock.offset_bottom = 58.0
 	_compact_dock.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_compact_dock.mouse_filter = Control.MOUSE_FILTER_STOP
-	_compact_dock.add_theme_stylebox_override("panel", UITheme.v3_panel(27, true, 12))
+	_compact_dock.add_theme_stylebox_override("panel", UITheme.v3_panel(24, true, 10))
 	_compact_dock.gui_input.connect(_on_drag_bar_gui_input)
 	add_child(_compact_dock)
 
 	var pad := MarginContainer.new()
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pad.add_theme_constant_override("margin_left", 10)
-	pad.add_theme_constant_override("margin_right", 10)
+	pad.add_theme_constant_override("margin_left", 8)
+	pad.add_theme_constant_override("margin_right", 8)
 	pad.add_theme_constant_override("margin_top", 5)
 	pad.add_theme_constant_override("margin_bottom", 5)
 	_compact_dock.add_child(pad)
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 5)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.add_child(row)
 
@@ -272,13 +272,13 @@ func _build_compact_dock() -> void:
 	var grip := Label.new()
 	grip.text = "⋮⋮"
 	grip.tooltip_text = "按住拖动生态瓶（或右键拖动）"
-	grip.custom_minimum_size = Vector2(22.0, 38.0)
+	grip.custom_minimum_size = Vector2(18.0, 34.0)
 	grip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	grip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	grip.mouse_filter = Control.MOUSE_FILTER_STOP
 	grip.mouse_default_cursor_shape = Control.CURSOR_MOVE
 	grip.add_theme_font_override("font", _bold_font)
-	grip.add_theme_font_size_override("font_size", 18)
+	grip.add_theme_font_size_override("font_size", 16)
 	grip.add_theme_color_override("font_color", UITheme.V3_INK_SOFT)
 	grip.gui_input.connect(_on_drag_bar_gui_input)
 	row.add_child(grip)
@@ -286,12 +286,12 @@ func _build_compact_dock() -> void:
 	# 露珠胶囊按钮（点击一键全收瓶内凝露）
 	_compact_dew_btn = Button.new()
 	_compact_dew_btn.name = "Btn_PetDewCollect"
-	_compact_dew_btn.custom_minimum_size = Vector2(106.0, 40.0)
+	_compact_dew_btn.custom_minimum_size = Vector2(78.0, 34.0)
 	_compact_dew_btn.focus_mode = Control.FOCUS_NONE
 	_compact_dew_btn.text = ""
 	_compact_dew_btn.tooltip_text = "一键收取瓶内露珠 (C)"
-	_compact_dew_btn.add_theme_stylebox_override("normal", UITheme.style(Color("#FFF7E6"), UITheme.OUTLINE_VARIANT, 20, 1, 2, 3, 0.12, 2.0))
-	_compact_dew_btn.add_theme_stylebox_override("hover", UITheme.style(Color("#FFFDF5"), UITheme.CLAY_HONEY, 20, 1, 2, 5, 0.18, 2.0))
+	_compact_dew_btn.add_theme_stylebox_override("normal", UITheme.style(Color("#FFF7E6"), UITheme.OUTLINE_VARIANT, 17, 1, 2, 3, 0.12, 2.0))
+	_compact_dew_btn.add_theme_stylebox_override("hover", UITheme.style(Color("#FFFDF5"), UITheme.CLAY_HONEY, 17, 1, 2, 5, 0.18, 2.0))
 	_compact_dew_btn.add_theme_stylebox_override("pressed", UITheme.v3_circle_pressed())
 	_compact_dew_btn.pressed.connect(func() -> void:
 		if _pet_mgr != null:
@@ -310,25 +310,27 @@ func _build_compact_dock() -> void:
 	dew_row.add_theme_constant_override("separation", 4)
 	dew_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dew_cc.add_child(dew_row)
-	dew_row.add_child(UITheme.clay_icon("clay_dew", 22.0))
+	dew_row.add_child(UITheme.clay_icon("clay_dew", 19.0))
 
 	_compact_dew_label = Label.new()
 	_compact_dew_label.text = "0"
 	_compact_dew_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_compact_dew_label.add_theme_font_override("font", _bold_font)
-	_compact_dew_label.add_theme_font_size_override("font_size", 16)
+	_compact_dew_label.add_theme_font_size_override("font_size", 14)
 	_compact_dew_label.add_theme_color_override("font_color", UITheme.V3_INK)
 	dew_row.add_child(_compact_dew_label)
 
-	# 展开完整造景按钮
-	var expand_btn: Button = _make_icon_btn("Btn_PetExpand", "clay_expand", "展开完整造景模式 (Tab)", 40.0, func() -> void:
+	# 展开完整造景按钮（醒目蜂蜜金文字按钮，一眼看懂）
+	var expand_btn: Button = _make_text_chip("Btn_PetExpand", "造景", "展开全部 UI 与造景模式 (Tab)", 56.0, 34.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.set_compact_mode(false)
-	)
+	, 13)
+	expand_btn.add_theme_stylebox_override("normal", UITheme.style(Color("#F6D488"), UITheme.CLAY_HONEY, 17, 1, 2, 4, 0.22, 2.0))
+	expand_btn.add_theme_stylebox_override("hover", UITheme.style(Color("#F9DF9C"), UITheme.CLAY_HONEY, 17, 1, 2, 6, 0.25, 2.0))
 	row.add_child(expand_btn)
 
 	# 昼夜天气按钮
-	var mood_btn: Button = _make_icon_btn("Btn_PetMood", "clay_weather_sun", "切换昼夜天气", 40.0, func() -> void:
+	var mood_btn: Button = _make_icon_btn("Btn_PetMood", "clay_weather_sun", "切换昼夜天气", 34.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.mood_cycle_requested.emit()
 	)
@@ -336,21 +338,21 @@ func _build_compact_dock() -> void:
 	row.add_child(mood_btn)
 
 	# 置顶开关
-	_compact_pin_btn = _make_text_chip("Btn_PetPin", "顶", "始终置顶窗口 (T)", 38.0, 38.0, func() -> void:
+	_compact_pin_btn = _make_text_chip("Btn_PetPin", "顶", "始终置顶窗口 (T)", 32.0, 34.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.toggle_always_on_top()
-	)
+	, 13)
 	row.add_child(_compact_pin_btn)
 
 	# 摸鱼一键静音
-	_compact_mute_btn = _make_text_chip("Btn_PetMute", "静", "一键静音 (M)", 38.0, 38.0, func() -> void:
+	_compact_mute_btn = _make_text_chip("Btn_PetMute", "静", "一键静音 (M)", 32.0, 34.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.toggle_muted()
-	)
+	, 13)
 	row.add_child(_compact_mute_btn)
 
 	# 更多菜单按钮
-	var menu_btn: Button = _make_icon_btn("Btn_PetMenu", "clay_menu", "桌宠设置与尺寸（右键亦可打开）", 40.0, func() -> void:
+	var menu_btn: Button = _make_icon_btn("Btn_PetMenu", "clay_menu", "桌宠设置与尺寸（右键亦可打开）", 34.0, func() -> void:
 		open_context_menu(Vector2.ZERO)
 	)
 	row.add_child(menu_btn)
@@ -360,71 +362,73 @@ func _build_expanded_bar() -> void:
 	_expanded_bar = PanelContainer.new()
 	_expanded_bar.name = "DesktopExpandedTitleBar"
 	_expanded_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_expanded_bar.offset_left = 12.0
-	_expanded_bar.offset_right = -12.0
-	_expanded_bar.offset_top = 6.0
-	_expanded_bar.offset_bottom = 42.0
+	_expanded_bar.offset_left = 14.0
+	_expanded_bar.offset_right = -14.0
+	_expanded_bar.offset_top = 10.0
+	_expanded_bar.offset_bottom = 62.0
 	_expanded_bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	_expanded_bar.mouse_default_cursor_shape = Control.CURSOR_MOVE
-	_expanded_bar.add_theme_stylebox_override("panel", UITheme.v3_panel(18, true, 8))
+	_expanded_bar.add_theme_stylebox_override("panel", UITheme.v3_panel(24, true, 10))
 	_expanded_bar.gui_input.connect(_on_drag_bar_gui_input)
 	_expanded_bar.visible = false
 	add_child(_expanded_bar)
 
 	var pad := MarginContainer.new()
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pad.add_theme_constant_override("margin_left", 10)
-	pad.add_theme_constant_override("margin_right", 8)
-	pad.add_theme_constant_override("margin_top", 2)
-	pad.add_theme_constant_override("margin_bottom", 2)
+	pad.add_theme_constant_override("margin_left", 14)
+	pad.add_theme_constant_override("margin_right", 10)
+	pad.add_theme_constant_override("margin_top", 6)
+	pad.add_theme_constant_override("margin_bottom", 6)
 	_expanded_bar.add_child(pad)
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.add_child(row)
 
-	row.add_child(UITheme.clay_icon("clay_bottle_jar", 20.0))
+	row.add_child(UITheme.clay_icon("clay_bottle_jar", 26.0))
 
-	var title := UITheme.v3_label("掌中生态瓶 · 桌宠", 13, UITheme.V3_INK, true)
+	var title := UITheme.v3_label("掌中生态瓶", 16, UITheme.V3_INK, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(title)
 
-	var shrink_btn: Button = _make_text_chip("Btn_ExpCompact", "收起桌宠", "收起为透明桌宠小窗 (Tab)", 82.0, 28.0, func() -> void:
+	var shrink_btn: Button = _make_text_chip("Btn_ExpCompact", "精简挂件", "收起造景 UI，切为纯净桌宠挂件 (Tab)", 96.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.set_compact_mode(true)
-	)
+	, 14)
+	shrink_btn.add_theme_stylebox_override("normal", UITheme.style(Color("#F6D488"), UITheme.CLAY_HONEY, 19, 1, 2, 4, 0.22, 2.0))
+	shrink_btn.add_theme_stylebox_override("hover", UITheme.style(Color("#F9DF9C"), UITheme.CLAY_HONEY, 19, 1, 2, 6, 0.25, 2.0))
 	row.add_child(shrink_btn)
 
-	_exp_bg_btn = _make_text_chip("Btn_ExpBg", "透明", "切换透明玻璃瓶 / 窗台背景 (B)", 52.0, 28.0, func() -> void:
+	_exp_bg_btn = _make_text_chip("Btn_ExpBg", "透明", "切换透明玻璃瓶 / 窗台背景 (B)", 68.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.toggle_transparent_bg()
-	)
+	, 14)
 	row.add_child(_exp_bg_btn)
 
-	_exp_pin_btn = _make_text_chip("Btn_ExpPin", "置顶", "切换窗口置顶 (T)", 52.0, 28.0, func() -> void:
+	_exp_pin_btn = _make_text_chip("Btn_ExpPin", "置顶", "切换窗口置顶 (T)", 64.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.toggle_always_on_top()
-	)
+	, 14)
 	row.add_child(_exp_pin_btn)
 
-	_exp_mute_btn = _make_text_chip("Btn_ExpMute", "静音", "一键静音 (M)", 52.0, 28.0, func() -> void:
+	_exp_mute_btn = _make_text_chip("Btn_ExpMute", "静音", "一键静音 (M)", 64.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.toggle_muted()
-	)
+	, 14)
 	row.add_child(_exp_mute_btn)
 
-	var hide_btn: Button = _make_text_chip("Btn_ExpHide", "—", "隐藏到系统托盘 (Ctrl+H)", 30.0, 28.0, func() -> void:
+	var hide_btn: Button = _make_text_chip("Btn_ExpHide", "—", "隐藏到系统托盘 (Ctrl+H)", 38.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.set_hidden_to_tray(true)
-	)
+	, 16)
 	row.add_child(hide_btn)
 
-	var quit_btn: Button = _make_text_chip("Btn_ExpQuit", "×", "退出掌中生态瓶", 30.0, 28.0, func() -> void:
+	var quit_btn: Button = _make_text_chip("Btn_ExpQuit", "×", "退出掌中生态瓶", 38.0, 38.0, func() -> void:
 		if _pet_mgr != null:
 			_pet_mgr.request_quit()
-	)
+	, 18)
 	row.add_child(quit_btn)
 
 
@@ -574,7 +578,7 @@ func _make_icon_btn(node_name: String, icon_name: String, tip: String, sz: float
 	return btn
 
 
-func _make_text_chip(node_name: String, txt: String, tip: String, w: float, h: float, on_pressed: Callable) -> Button:
+func _make_text_chip(node_name: String, txt: String, tip: String, w: float, h: float, on_pressed: Callable, font_sz: int = 12) -> Button:
 	var btn := Button.new()
 	btn.name = node_name
 	btn.custom_minimum_size = Vector2(w, h)
@@ -582,7 +586,7 @@ func _make_text_chip(node_name: String, txt: String, tip: String, w: float, h: f
 	btn.text = txt
 	btn.tooltip_text = tip
 	btn.add_theme_font_override("font", _bold_font)
-	btn.add_theme_font_size_override("font_size", 12)
+	btn.add_theme_font_size_override("font_size", font_sz)
 	btn.add_theme_color_override("font_color", UITheme.V3_INK)
 	btn.add_theme_color_override("font_hover_color", UITheme.V3_INK)
 	btn.add_theme_color_override("font_pressed_color", UITheme.V3_INK)

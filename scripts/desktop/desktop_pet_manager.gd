@@ -25,12 +25,15 @@ signal quit_requested()
 const PREFS_PATH: String = "user://desktop_widget_prefs.json"
 
 const COMPACT_SIZES: Dictionary = {
-	"S": Vector2i(300, 390),
+	"S": Vector2i(320, 420),
 	"M": Vector2i(380, 500),
 	"L": Vector2i(460, 600),
 }
 
-const EXPANDED_DEFAULT_SIZE: Vector2i = Vector2i(468, 832)
+const COMPACT_CONTENT_SCALE_SIZE: Vector2i = Vector2i(420, 560)
+const EXPANDED_CONTENT_SCALE_SIZE: Vector2i = Vector2i(720, 1280)
+const EXPANDED_DEFAULT_SIZE: Vector2i = Vector2i(480, 854)
+const PREFS_VERSION: int = 2
 const DRAG_THRESHOLD_PX: float = 6.0
 const SAVE_DEBOUNCE_SEC: float = 0.45
 const IDLE_FPS: int = 30
@@ -56,7 +59,7 @@ enum TrayMenuId {
 var _active: bool = false
 var _window_ops_enabled: bool = false
 
-var compact_mode: bool = true
+var compact_mode: bool = false
 var always_on_top: bool = true
 var transparent_bg: bool = true
 var size_preset: String = "M"
@@ -156,9 +159,13 @@ func get_expanded_window_size() -> Vector2i:
 	var usable: Rect2i = DisplayServer.screen_get_usable_rect(win.current_screen)
 	if usable.size.x <= 0 or usable.size.y <= 0:
 		return EXPANDED_DEFAULT_SIZE
-	var target_h: int = clampi(usable.size.y - 64, 720, 920)
-	var target_w: int = clampi(int(round(float(target_h) * 9.0 / 16.0)), 410, usable.size.x - 40)
+	var target_h: int = clampi(usable.size.y - 72, 740, 940)
+	var target_w: int = clampi(int(round(float(target_h) * 9.0 / 16.0)), 420, usable.size.x - 40)
 	return Vector2i(target_w, target_h)
+
+
+func get_target_content_scale_size() -> Vector2i:
+	return COMPACT_CONTENT_SCALE_SIZE if compact_mode else EXPANDED_CONTENT_SCALE_SIZE
 
 
 func get_target_window_size() -> Vector2i:
@@ -505,6 +512,7 @@ func _apply_window_flags_and_geometry(initial: bool) -> void:
 	win.borderless = true
 	win.unresizable = true
 	win.always_on_top = always_on_top
+	win.content_scale_size = get_target_content_scale_size()
 	_apply_transparency_to_window()
 
 	var target_sz: Vector2i = get_target_window_size()
@@ -536,6 +544,7 @@ func _apply_window_resize_keep_anchor() -> void:
 		old_pos.x + (old_sz.x - new_sz.x),
 		old_pos.y + (old_sz.y - new_sz.y)
 	)
+	win.content_scale_size = get_target_content_scale_size()
 	win.size = new_sz
 	win.position = _clamp_pos_to_usable(anchored_pos, new_sz, usable)
 	_saved_pos = win.position
@@ -598,9 +607,9 @@ func _setup_status_indicator() -> void:
 	_status_indicator.name = "PocketTerrariumTrayIcon"
 	_status_indicator.tooltip = "掌中生态瓶 · 桌面微缩生态挂件"
 	_status_indicator.icon = _load_tray_icon()
-	_status_indicator.menu = _tray_menu.get_path()
 	_status_indicator.pressed.connect(_on_tray_icon_pressed)
 	add_child(_status_indicator)
+	_status_indicator.menu = _tray_menu.get_path()
 	_sync_tray_menu_checks()
 
 
@@ -719,7 +728,7 @@ func _schedule_save_prefs() -> void:
 func save_prefs(custom_path: String = "") -> bool:
 	var target: String = prefs_path if custom_path.is_empty() else custom_path
 	var payload: Dictionary = {
-		"version": 1,
+		"version": PREFS_VERSION,
 		"compact_mode": compact_mode,
 		"always_on_top": always_on_top,
 		"transparent_bg": transparent_bg,
@@ -751,7 +760,8 @@ func load_prefs(custom_path: String = "") -> bool:
 	if not (parsed is Dictionary):
 		return false
 	var d: Dictionary = parsed as Dictionary
-	compact_mode = bool(d.get("compact_mode", true))
+	var ver: int = int(d.get("version", 1))
+	compact_mode = bool(d.get("compact_mode", false)) if ver >= PREFS_VERSION else false
 	always_on_top = bool(d.get("always_on_top", true))
 	transparent_bg = bool(d.get("transparent_bg", true))
 	var sz_str: String = str(d.get("size_preset", "M"))

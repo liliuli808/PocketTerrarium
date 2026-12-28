@@ -38,6 +38,8 @@ var _scale_tween: Tween = null
 var _cork_tween: Tween = null
 var _desktop_transparent_mode: bool = false
 var _last_cloud_alpha: float = 0.86
+var _pedestal_shadow_node: MeshInstance3D = null
+var _pedestal_shadow_mat: StandardMaterial3D = null
 
 
 func _ready() -> void:
@@ -136,6 +138,13 @@ func set_desktop_transparent_mode(enabled: bool) -> void:
 		_tabletop_pivot.visible = not enabled
 	if _sky_clouds_group != null:
 		_sky_clouds_group.visible = (not enabled) and (_last_cloud_alpha >= 0.50)
+	if _glass_material != null:
+		_glass_material.set_shader_parameter("desktop_transparent_mode", 1.0 if enabled else 0.0)
+	if _pedestal_shadow_mat != null:
+		_pedestal_shadow_mat.albedo_color = Color(1.0, 1.0, 1.0, 0.52 if enabled else 0.92)
+	if _pedestal_shadow_node != null:
+		var r: float = 6.2 if enabled else 7.35
+		_pedestal_shadow_node.scale = Vector3(r, 1.0, r)
 
 
 func is_desktop_transparent_mode() -> bool:
@@ -470,6 +479,9 @@ func _build_wooden_base() -> void:
 
 	# 摄影棚台面浓郁柔和落地投影
 	var drop_shadow: MeshInstance3D = ClayMaterialUtils.create_pedestal_drop_shadow(7.35, 0.92, Vector3(0.28, -1.28, -0.18))
+	_pedestal_shadow_node = drop_shadow
+	if drop_shadow.material_override is StandardMaterial3D:
+		_pedestal_shadow_mat = drop_shadow.material_override as StandardMaterial3D
 	_base_group.add_child(drop_shadow)
 
 
